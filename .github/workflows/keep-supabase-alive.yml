@@ -11,9 +11,13 @@ jobs:
     steps:
       - name: Update keep_alive table
         run: |
-          curl -f -X PATCH "${{ secrets.SUPABASE_URL }}/rest/v1/keep_alive?id=eq.1" \
+          URL="${{ secrets.SUPABASE_URL }}"
+          URL="${URL%/}"
+          STATUS=$(curl -s -L -o /dev/null -w "%{http_code}" -X PATCH "${URL}/rest/v1/keep_alive?id=eq.1" \
             -H "apikey: ${{ secrets.SUPABASE_KEY }}" \
             -H "Authorization: Bearer ${{ secrets.SUPABASE_KEY }}" \
             -H "Content-Type: application/json" \
             -H "Prefer: return=minimal" \
-            -d "{\"last_ping\": \"$(date -u +"%Y-%m-%dT%H:%M:%SZ")\"}"
+            -d "{\"last_ping\": \"$(date -u +"%Y-%m-%dT%H:%M:%SZ")\"}")
+          echo "HTTP Status: $STATUS"
+          test "$STATUS" -eq 204 -o "$STATUS" -eq 200
