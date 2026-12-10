@@ -1,17 +1,17 @@
-# Graph Report - LudoSport  (2026-11-19)
+# Graph Report - LudoSport  (2026-12-10)
 
 ## Corpus Check
-- 21 files · ~138,837 words
+- 24 files · ~146,674 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 4 file(s) not represented in the graph (top: (none) 1, .gs 1, .toml 1)
 
 ## Summary
-- 659 nodes · 925 edges · 40 communities (11 shown, 29 thin omitted)
+- 704 nodes · 989 edges · 42 communities (14 shown, 28 thin omitted)
 - Extraction: 100% EXTRACTED · 0% INFERRED · 0% AMBIGUOUS · INFERRED: 1 edges (avg confidence: 0.85)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `9a87e04e`
+- Built from commit: `5b1ea387`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -31,13 +31,13 @@
 - TestLaserHoverEffectsAndKeyframes
 - test_fencer_academy.js
 - TestScrollClearanceAndDockOverlap
-- TestR4TableMetricsAndScrollClearance
+- test_cards_feature.js
 - TestR3TextContrast
 - TestR5AccidentalTouchPrevention
 - TestFencerAcademySupabaseSync
 - TestTableRenderingStressHarness
 - TestTableMetricsAndScrollClearance
-- TestR1ShooterCardWrapping
+- test_challenger_marcador_ui.js
 - test_challenger_marcador_ui.py
 - TestR1NameWrappingAdversarial
 - TestR4VisualHierarchyAdversarial
@@ -49,12 +49,14 @@
 - TestScoreButtonsTimerContracts
 - MockElement
 - ClassListMock
-- TestR6TactileHitAreas
+- keep-supabase-alive.yml
 - ClassListMock
 - getOrCreateMockElement
+- TestAdversarialEdgeCases
+- TestFencerAcademyModalUI
 
 ## God Nodes (most connected - your core abstractions)
-1. `LudoSportApp` - 85 edges
+1. `LudoSportApp` - 90 edges
 2. `TestMonthlyBadgesSystem` - 16 edges
 3. `MockElement` - 11 edges
 4. `MockElement` - 10 edges
@@ -72,19 +74,19 @@
 ## Import Cycles
 - None detected.
 
-## Communities (40 total, 29 thin omitted)
+## Communities (42 total, 28 thin omitted)
 
 ### Community 0 - "LudoSportApp"
 Cohesion: 0.07
 Nodes (4): DEFAULT_FENCERS, LudoSportApp, MONTH_NAMES, normalizeSupabaseUrl()
 
 ### Community 1 - "test_challenger_marcador_ui.py"
-Cohesion: 0.06
-Nodes (7): TestAdversarialEdgeCases, channel_luminance(), composite_alpha(), contrast_ratio(), relative_luminance(), TestMedalleroAndWcagContrastStress, TestFencerAcademyModalUI
+Cohesion: 0.05
+Nodes (8): channel_luminance(), composite_alpha(), contrast_ratio(), relative_luminance(), TestMedalleroAndWcagContrastStress, TestR1ShooterCardWrapping, TestR6TactileHitAreas, TestR4TableMetricsAndScrollClearance
 
 ### Community 5 - "test_empirical_timer_r2_r5.js"
-Cohesion: 0.05
-Nodes (19): assert, cssContent, fs, htmlContent, jsContent, MockElement, path, relativeLuminance() (+11 more)
+Cohesion: 0.09
+Nodes (9): appModule, appSource, ClassListMock, failureList, fs, getOrCreateMockElement(), MockElement, mockElements (+1 more)
 
 ### Community 6 - "vercel.json"
 Cohesion: 0.50
@@ -102,6 +104,14 @@ Nodes (11): formatMonthName(), LeagueBadgesService, appModule, appSource, channe
 Cohesion: 0.06
 Nodes (29): academyInput, app, appJs, appModule, appSource, assert, blockedFencer, createdFencer (+21 more)
 
+### Community 18 - "test_cards_feature.js"
+Cohesion: 0.08
+Nodes (16): app, appModule, appSource, assert, ClassListMock, dbRowLegacy, fs, getOrCreateMockElement() (+8 more)
+
+### Community 24 - "test_challenger_marcador_ui.js"
+Cohesion: 0.12
+Nodes (10): assert, cssContent, fs, htmlContent, jsContent, MockElement, path, relativeLuminance() (+2 more)
+
 ### Community 25 - "test_challenger_marcador_ui.py"
 Cohesion: 0.07
 Nodes (7): alpha_composite(), contrast_ratio(), relative_luminance(), srgb_channel_to_linear(), TestR3WCAGContrastAdversarial, TestR5AndR2DefensiveGuards, TestR6TactileHitAreasAdversarial
@@ -114,26 +124,30 @@ Nodes (41): a1Stats, a2Stats, allStandings, almeriaStandings, app, appModule, ap
 Cohesion: 0.07
 Nodes (17): app, appModule, appSource, assert, btnADec, btnAInc, btnBDec, btnBInc (+9 more)
 
+### Community 36 - "keep-supabase-alive.yml"
+Cohesion: 0.17
+Nodes (11): jobs, ping, name, on, schedule, workflow_dispatch, runs-on, steps (+3 more)
+
 ### Community 38 - "getOrCreateMockElement"
 Cohesion: 0.67
 Nodes (3): createApp(), getOrCreateMockElement(), testCombatRecording()
 
 ## Knowledge Gaps
-- **29 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **28 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `TestFencerAcademySupabaseSync` connect `TestFencerAcademySupabaseSync` to `test_challenger_marcador_ui.py`?**
-  _High betweenness centrality (0.025) - this node is a cross-community bridge._
-- **Should `LudoSportApp` be split into smaller, more focused modules?**
-  _Cohesion score 0.0735444330949949 - nodes in this community are weakly interconnected._
-- **Why does `TestR1NameWrappingAdversarial` connect `TestR1NameWrappingAdversarial` to `test_challenger_marcador_ui.py`?**
   _High betweenness centrality (0.022) - this node is a cross-community bridge._
+- **Should `LudoSportApp` be split into smaller, more focused modules?**
+  _Cohesion score 0.07069320521619767 - nodes in this community are weakly interconnected._
+- **Why does `TestR1NameWrappingAdversarial` connect `TestR1NameWrappingAdversarial` to `test_challenger_marcador_ui.py`?**
+  _High betweenness centrality (0.019) - this node is a cross-community bridge._
 - **Should `test_challenger_marcador_ui.py` be split into smaller, more focused modules?**
-  _Cohesion score 0.058279370952821465 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.053877551020408164 - nodes in this community are weakly interconnected._
 - **Should `test_empirical_timer_r2_r5.js` be split into smaller, more focused modules?**
-  _Cohesion score 0.05204872646733112 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.09057971014492754 - nodes in this community are weakly interconnected._
 - **Should `.calculate_badges` be split into smaller, more focused modules?**
   _Cohesion score 0.12 - nodes in this community are weakly interconnected._
 - **Should `TestR2OfficialTimerLogic` be split into smaller, more focused modules?**

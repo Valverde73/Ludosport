@@ -60,6 +60,8 @@ class LudoSportApp {
     this.liveFighterBId = '';
     this.liveScoreA = 0;
     this.liveScoreB = 0;
+    this.liveCardsA = { blancas: 0, amarillas: 0 };
+    this.liveCardsB = { blancas: 0, amarillas: 0 };
     this.timerBaseSeconds = 90; // 01:30 base official bout duration
     this.timerSeconds = 90;
     this.timerInterval = null;
@@ -177,6 +179,23 @@ class LudoSportApp {
     };
   }
 
+  normalizeMatchCards(raw) {
+    if (!raw || typeof raw !== 'object') return null;
+    const toCount = (val) => Math.max(0, parseInt(val, 10) || 0);
+    const alfa = {
+      blancas: toCount(raw.alfa?.blancas),
+      amarillas: toCount(raw.alfa?.amarillas)
+    };
+    const beta = {
+      blancas: toCount(raw.beta?.blancas),
+      amarillas: toCount(raw.beta?.amarillas)
+    };
+    if (alfa.blancas + alfa.amarillas + beta.blancas + beta.amarillas === 0) {
+      return null;
+    }
+    return { alfa, beta };
+  }
+
   matchToDb(m) {
     return {
       id: String(m.id),
@@ -195,6 +214,7 @@ class LudoSportApp {
       score_a: Number(m.scoreA !== undefined ? m.scoreA : 0),
       score_b: Number(m.scoreB !== undefined ? m.scoreB : 0),
       score_text: String(m.scoreText || `${m.scoreA || 0} - ${m.scoreB || 0}`),
+      tarjetas: this.normalizeMatchCards(m.tarjetas),
       month_key: String(m.monthKey || this.getActiveDbMonthKey()),
       timestamp: String(m.timestamp || new Date().toISOString())
     };
@@ -219,6 +239,7 @@ class LudoSportApp {
       scoreA: Number(row.score_a !== undefined ? row.score_a : (row.result === 'VICTORY_A' ? 1 : 0)),
       scoreB: Number(row.score_b !== undefined ? row.score_b : (row.result === 'VICTORY_B' ? 1 : 0)),
       scoreText: String(row.score_text || `${row.score_a || 0} - ${row.score_b || 0}`),
+      tarjetas: this.normalizeMatchCards(row.tarjetas),
       monthKey: String(row.month_key || '')
     };
   }
@@ -639,7 +660,10 @@ class LudoSportApp {
         pointsFor: 0,
         pointsAgainst: 0,
         diff: 0,
-        points: 0
+        points: 0,
+        whiteCards: 0,
+        yellowCards: 0,
+        totalCards: 0
       };
     });
 
@@ -654,15 +678,27 @@ class LudoSportApp {
       const sA = (typeof m.scoreA === 'number') ? m.scoreA : (m.result === 'VICTORY_A' ? 1 : 0);
       const sB = (typeof m.scoreB === 'number') ? m.scoreB : (m.result === 'VICTORY_B' ? 1 : 0);
 
+      const cards = this.normalizeMatchCards(m.tarjetas);
+
       if (statsA) {
         statsA.pointsFor += sA;
         statsA.pointsAgainst += sB;
         statsA.diff = statsA.pointsFor - statsA.pointsAgainst;
+        if (cards) {
+          statsA.whiteCards += cards.alfa.blancas;
+          statsA.yellowCards += cards.alfa.amarillas;
+          statsA.totalCards = statsA.whiteCards + statsA.yellowCards;
+        }
       }
       if (statsB) {
         statsB.pointsFor += sB;
         statsB.pointsAgainst += sA;
         statsB.diff = statsB.pointsFor - statsB.pointsAgainst;
+        if (cards) {
+          statsB.whiteCards += cards.beta.blancas;
+          statsB.yellowCards += cards.beta.amarillas;
+          statsB.totalCards = statsB.whiteCards + statsB.yellowCards;
+        }
       }
 
       if (m.result === 'VICTORY_A') {
@@ -699,13 +735,16 @@ class LudoSportApp {
     // 3. Goal/Point difference descending (DIF)
     // 4. Points scored descending (PF)
     // 5. Matches played ascending
-    // 6. Name alphabetically
+    // 6. Fewer total cards ascending (fewer yellow cards on tie)
+    // 7. Name alphabetically
     const standings = Object.values(statsMap).sort((a, b) => {
       if (b.points !== a.points) return b.points - a.points;
       if (b.won !== a.won) return b.won - a.won;
       if (b.diff !== a.diff) return b.diff - a.diff;
       if (b.pointsFor !== a.pointsFor) return b.pointsFor - a.pointsFor;
       if (a.matchesPlayed !== b.matchesPlayed) return a.matchesPlayed - b.matchesPlayed;
+      if (a.totalCards !== b.totalCards) return a.totalCards - b.totalCards;
+      if (a.yellowCards !== b.yellowCards) return a.yellowCards - b.yellowCards;
       return a.fencer.name.localeCompare(b.fencer.name);
     });
 
@@ -1103,6 +1142,13 @@ class LudoSportApp {
           iconBg: 'bg-rose-500/20 text-rose-300 border-rose-500/40',
           badgeText: 'text-rose-300',
           statText: 'text-rose-400'
+        },
+        yellow: {
+          border: 'border-yellow-400/35 hover:border-yellow-400/65',
+          bg: 'from-yellow-400/12 via-atlasSurface to-atlasSurface',
+          iconBg: 'bg-yellow-400/20 text-yellow-300 border-yellow-400/40',
+          badgeText: 'text-yellow-300',
+          statText: 'text-yellow-400'
         }
       }[badge.color] || {
         border: 'border-atlasBorder hover:border-white/50',
@@ -1218,7 +1264,7 @@ class LudoSportApp {
               <p class="text-[10px] text-white/70">Premios automáticos calculados en vivo según rendimiento de la liga</p>
             </div>
           </div>
-          <span class="text-[10px] text-white/60 font-combat">5 Categorías</span>
+          <span class="text-[10px] text-white/60 font-combat">${badges.length} Categorías</span>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5">
@@ -1420,6 +1466,7 @@ class LudoSportApp {
       pointsA: pointsA,
       pointsB: pointsB,
       notes: notes,
+      tarjetas: null,
       timestamp: new Date().toISOString()
     };
 
@@ -2368,9 +2415,77 @@ class LudoSportApp {
     } catch (e) {}
   }
 
+  buildLiveCardsPayload() {
+    return this.normalizeMatchCards({
+      alfa: this.liveCardsA,
+      beta: this.liveCardsB
+    });
+  }
+
+  updateLiveCardsUI() {
+    const map = [
+      { countId: 'liveCardAWhiteCount', decId: 'liveCardAWhiteDec', btnId: 'liveCardAWhiteBtn', val: this.liveCardsA.blancas },
+      { countId: 'liveCardAYellowCount', decId: 'liveCardAYellowDec', btnId: 'liveCardAYellowBtn', val: this.liveCardsA.amarillas },
+      { countId: 'liveCardBWhiteCount', decId: 'liveCardBWhiteDec', btnId: 'liveCardBWhiteBtn', val: this.liveCardsB.blancas },
+      { countId: 'liveCardBYellowCount', decId: 'liveCardBYellowDec', btnId: 'liveCardBYellowBtn', val: this.liveCardsB.amarillas }
+    ];
+    map.forEach(({ countId, decId, btnId, val }) => {
+      const countEl = document.getElementById(countId);
+      if (countEl) countEl.textContent = String(val);
+      const decEl = document.getElementById(decId);
+      if (decEl) {
+        decEl.disabled = this.timerRunning || val <= 0;
+        decEl.classList.toggle('hidden', val <= 0);
+      }
+      const btnEl = document.getElementById(btnId);
+      if (btnEl) btnEl.disabled = this.timerRunning;
+    });
+  }
+
+  resetLiveCards() {
+    this.liveCardsA = { blancas: 0, amarillas: 0 };
+    this.liveCardsB = { blancas: 0, amarillas: 0 };
+    this.updateLiveCardsUI();
+  }
+
+  adjustLiveCard(side, type, delta) {
+    if (this.timerRunning) return;
+    const target = side === 'A' ? this.liveCardsA : this.liveCardsB;
+    const current = target[type] || 0;
+    if (delta < 0 && current <= 0) return;
+
+    target[type] = Math.max(0, current + delta);
+    const fencerId = side === 'A' ? this.liveFighterAId : this.liveFighterBId;
+    const fencer = this.fencers.find(f => f.id === fencerId);
+    const label = fencer ? fencer.name.split(' ')[0] : (side === 'A' ? 'Alfa' : 'Beta');
+
+    if (type === 'amarillas') {
+      if (side === 'A') {
+        this.adjustLiveScoreB(delta);
+      } else {
+        this.adjustLiveScoreA(delta);
+      }
+      if (delta > 0) {
+        this.showToast(`🟨 Tarjeta Amarilla a ${label} → +1 OH al rival`, 'amber');
+      } else {
+        this.showToast(`↩️ Tarjeta Amarilla corregida a ${label} (-1 OH al rival)`, 'cyan');
+      }
+    } else {
+      this.playBeep(delta > 0 ? 480 : 360, 0.08);
+      if (delta > 0) {
+        this.showToast(`⬜ Tarjeta Blanca a ${label} (sin punto)`, 'cyan');
+      } else {
+        this.showToast(`↩️ Tarjeta Blanca retirada a ${label}`, 'cyan');
+      }
+    }
+
+    this.updateLiveCardsUI();
+  }
+
   initLiveScoreboard() {
     this.renderLiveScoreboardOptions();
     this.updateLiveFightersUI();
+    this.updateLiveCardsUI();
     this.updateLiveTimerDisplay();
   }
 
@@ -2506,6 +2621,10 @@ class LudoSportApp {
       if (btn) btn.disabled = this.timerRunning;
     });
 
+    if (typeof this.updateLiveCardsUI === 'function') {
+      this.updateLiveCardsUI();
+    }
+
     if (display) {
       const mins = Math.floor(this.timerSeconds / 60);
       const secs = this.timerSeconds % 60;
@@ -2613,6 +2732,9 @@ class LudoSportApp {
     this.pauseLiveTimer();
     this.timerStarted = false;
     this.timerSeconds = Math.max(90, this.timerBaseSeconds || 90);
+    if (typeof this.resetLiveCards === 'function') {
+      this.resetLiveCards();
+    }
     this.updateLiveTimerDisplay();
     this.playBeep(500, 0.1);
   }
@@ -2707,6 +2829,7 @@ class LudoSportApp {
       pointsA: pointsA,
       pointsB: pointsB,
       notes: 'Marcador en Directo (Pista)',
+      tarjetas: this.buildLiveCardsPayload(),
       timestamp: new Date().toISOString()
     };
 
@@ -2725,6 +2848,7 @@ class LudoSportApp {
     // Reset Live Board for next bout
     this.liveScoreA = 0;
     this.liveScoreB = 0;
+    this.resetLiveCards();
     const dispA = document.getElementById('liveScoreADisplay');
     const dispB = document.getElementById('liveScoreBDisplay');
     if (dispA) dispA.textContent = '0';
@@ -3201,6 +3325,15 @@ class LudoSportApp {
     document.getElementById('liveBtnScoreADec')?.addEventListener('click', () => this.adjustLiveScoreA(-1));
     document.getElementById('liveBtnScoreBInc')?.addEventListener('click', () => this.adjustLiveScoreB(1));
     document.getElementById('liveBtnScoreBDec')?.addEventListener('click', () => this.adjustLiveScoreB(-1));
+
+    document.getElementById('liveCardAWhiteBtn')?.addEventListener('click', () => this.adjustLiveCard('A', 'blancas', 1));
+    document.getElementById('liveCardAWhiteDec')?.addEventListener('click', () => this.adjustLiveCard('A', 'blancas', -1));
+    document.getElementById('liveCardAYellowBtn')?.addEventListener('click', () => this.adjustLiveCard('A', 'amarillas', 1));
+    document.getElementById('liveCardAYellowDec')?.addEventListener('click', () => this.adjustLiveCard('A', 'amarillas', -1));
+    document.getElementById('liveCardBWhiteBtn')?.addEventListener('click', () => this.adjustLiveCard('B', 'blancas', 1));
+    document.getElementById('liveCardBWhiteDec')?.addEventListener('click', () => this.adjustLiveCard('B', 'blancas', -1));
+    document.getElementById('liveCardBYellowBtn')?.addEventListener('click', () => this.adjustLiveCard('B', 'amarillas', 1));
+    document.getElementById('liveCardBYellowDec')?.addEventListener('click', () => this.adjustLiveCard('B', 'amarillas', -1));
 
     document.getElementById('liveTimerToggleBtn')?.addEventListener('click', () => this.toggleLiveTimer());
     document.getElementById('liveTimerResetBtn')?.addEventListener('click', () => this.resetLiveTimer());

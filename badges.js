@@ -66,6 +66,17 @@
       glowClass: 'shadow-rose-500/10',
       description: 'Secuencia más larga de victorias consecutivas en el mes (mínimo 2 consecutivas).',
       minStreak: 2
+    },
+    MOST_CARDS: {
+      id: 'most_cards',
+      title: 'El más Tarjetero',
+      emoji: '🟨',
+      icon: 'alert-triangle',
+      color: 'yellow',
+      accentClass: 'border-yellow-400/40 bg-yellow-400/10 text-yellow-300',
+      glowClass: 'shadow-yellow-400/10',
+      description: 'Mayor número total de tarjetas arbitrales (blancas y amarillas) acumuladas en el mes.',
+      minCards: 1
     }
   };
 
@@ -102,6 +113,9 @@
           lost: 0,
           pointsFor: 0,
           pointsAgainst: 0,
+          whiteCards: 0,
+          yellowCards: 0,
+          totalCards: 0,
           personalMatches: []
         };
       });
@@ -113,10 +127,21 @@
         const sA = (typeof m.scoreA === 'number') ? m.scoreA : (m.result === 'VICTORY_A' ? 1 : 0);
         const sB = (typeof m.scoreB === 'number') ? m.scoreB : (m.result === 'VICTORY_B' ? 1 : 0);
 
+        const cards = (m && m.tarjetas && typeof m.tarjetas === 'object') ? m.tarjetas : null;
+        const cardsA = (cards && cards.alfa && typeof cards.alfa === 'object') ? cards.alfa : null;
+        const cardsB = (cards && cards.beta && typeof cards.beta === 'object') ? cards.beta : null;
+
         if (fA) {
           fA.matchesPlayed++;
           fA.pointsFor += sA;
           fA.pointsAgainst += sB;
+          if (cardsA) {
+            const wA = Math.max(0, parseInt(cardsA.blancas, 10) || 0);
+            const yA = Math.max(0, parseInt(cardsA.amarillas, 10) || 0);
+            fA.whiteCards += wA;
+            fA.yellowCards += yA;
+            fA.totalCards = fA.whiteCards + fA.yellowCards;
+          }
           fA.personalMatches.push({ ...m, isFighterA: true, scoreFor: sA, scoreAgainst: sB });
           if (m.result === 'VICTORY_A') fA.won++;
           else if (m.result === 'DRAW') fA.drawn++;
@@ -127,6 +152,13 @@
           fB.matchesPlayed++;
           fB.pointsFor += sB;
           fB.pointsAgainst += sA;
+          if (cardsB) {
+            const wB = Math.max(0, parseInt(cardsB.blancas, 10) || 0);
+            const yB = Math.max(0, parseInt(cardsB.amarillas, 10) || 0);
+            fB.whiteCards += wB;
+            fB.yellowCards += yB;
+            fB.totalCards = fB.whiteCards + fB.yellowCards;
+          }
           fB.personalMatches.push({ ...m, isFighterA: false, scoreFor: sB, scoreAgainst: sA });
           if (m.result === 'VICTORY_B') fB.won++;
           else if (m.result === 'DRAW') fB.drawn++;
@@ -292,6 +324,26 @@
           }));
       }
 
+      // 6. EL MÁS TARJETERO (Mayor número total de tarjetas en el mes)
+      const mostCardsDef = BADGE_DEFINITIONS.MOST_CARDS;
+      let maxCards = 0;
+      fencerList.forEach(item => {
+        if (item.totalCards > maxCards) maxCards = item.totalCards;
+      });
+
+      let mostCardsWinners = [];
+      if (maxCards >= mostCardsDef.minCards) {
+        mostCardsWinners = fencerList
+          .filter(item => item.totalCards === maxCards)
+          .map(item => ({
+            fencerId: item.fencer.id,
+            fencer: item.fencer,
+            value: maxCards,
+            formattedValue: `${maxCards} ${maxCards === 1 ? 'tarjeta' : 'tarjetas'} (${item.yellowCards}🟨 ${item.whiteCards}⬜)`,
+            detail: `${item.totalCards} tarjetas acumuladas (${item.yellowCards} amarillas, ${item.whiteCards} blancas)`
+          }));
+      }
+
       // Build structured return array
       const badges = [
         {
@@ -338,6 +390,15 @@
           hasWinner: streakWinners.length > 0,
           isTie: streakWinners.length > 1,
           emptyStateText: `En disputa (mínimo ${streakDef.minStreak} victorias consecutivas)`
+        },
+        {
+          ...mostCardsDef,
+          monthKey,
+          monthLabel,
+          winners: mostCardsWinners,
+          hasWinner: mostCardsWinners.length > 0,
+          isTie: mostCardsWinners.length > 1,
+          emptyStateText: 'En disputa (sin tarjetas registradas aún)'
         }
       ];
 

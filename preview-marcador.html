@@ -167,6 +167,7 @@
           <div class="inline-flex items-center gap-1 rounded-lg bg-atlasSurface px-1.5 py-0.5 border border-atlasBorder">
             <span class="text-[10px] text-white/50 font-semibold uppercase px-1">Mock:</span>
             <button type="button" data-preset="tie" class="preset-btn px-2 py-1 rounded text-[10px] font-bold bg-white/10 hover:bg-white/20 text-white transition-colors">Empate 2-2</button>
+            <button type="button" data-preset="cards" class="preset-btn px-2 py-1 rounded text-[10px] font-bold bg-yellow-400/20 hover:bg-yellow-400/30 text-yellow-200 border border-yellow-400/40 transition-colors">Tarjetas (1⬜ 1🟨)</button>
             <button type="button" data-preset="alfa" class="preset-btn px-2 py-1 rounded text-[10px] font-bold bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-300 transition-colors">Alfa 4-1</button>
             <button type="button" data-preset="beta" class="preset-btn px-2 py-1 rounded text-[10px] font-bold bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 transition-colors">Beta 1-3</button>
             <button type="button" data-preset="zero" class="preset-btn px-2 py-1 rounded text-[10px] font-bold bg-white/5 hover:bg-white/15 text-white/80 transition-colors">0-0</button>
@@ -348,11 +349,31 @@
                 </div>
               </div>
 
-              <div class="my-2 select-none">
+              <div class="live-score-panel my-1.5 select-none">
                 <div id="liveScoreADisplay" class="font-combat font-black text-7xl sm:text-8xl md:text-9xl text-cyan-400 tracking-tight drop-shadow-[0_0_25px_rgba(0,229,255,0.4)]">
                   0
                 </div>
                 <span class="text-[10px] uppercase font-bold text-white/70 tracking-widest">OHs Anotados</span>
+              </div>
+
+              <div class="live-cards-section w-full">
+                <span class="live-cards-label hidden">Tarjetas</span>
+                <div class="live-cards-row w-full grid grid-cols-2 gap-1.5 my-1">
+                  <div class="live-card-chip flex items-stretch rounded-xl bg-white/10 border border-white/30 overflow-hidden">
+                    <button type="button" id="liveCardAWhiteBtn" class="flex-1 min-h-[36px] px-2 py-1 flex items-center justify-center gap-1.5 text-[11px] font-bold text-white hover:bg-white/15 active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed disabled:pointer-events-none transition-all" title="Tarjeta Blanca (sin punto)">
+                      <span class="w-2.5 h-3.5 rounded-[2px] bg-white border border-black/30 shadow-sm shrink-0"></span>
+                      <span id="liveCardAWhiteCount" class="font-combat text-sm leading-none">0</span>
+                    </button>
+                    <button type="button" id="liveCardAWhiteDec" class="hidden min-w-[28px] px-1.5 bg-black/35 hover:bg-black/55 text-white/80 font-black text-xs border-l border-white/20 flex items-center justify-center disabled:opacity-40 disabled:pointer-events-none" title="Deshacer Tarjeta Blanca">−</button>
+                  </div>
+                  <div class="live-card-chip flex items-stretch rounded-xl bg-yellow-400/15 border border-yellow-400/45 overflow-hidden">
+                    <button type="button" id="liveCardAYellowBtn" class="flex-1 min-h-[36px] px-2 py-1 flex items-center justify-center gap-1.5 text-[11px] font-bold text-yellow-300 hover:bg-yellow-400/20 active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed disabled:pointer-events-none transition-all" title="Tarjeta Amarilla (+1 OH automático al rival)">
+                      <span class="w-2.5 h-3.5 rounded-[2px] bg-yellow-400 border border-black/30 shadow-sm shrink-0"></span>
+                      <span id="liveCardAYellowCount" class="font-combat text-sm leading-none">0</span>
+                    </button>
+                    <button type="button" id="liveCardAYellowDec" class="hidden min-w-[28px] px-1.5 bg-black/35 hover:bg-black/55 text-yellow-200 font-black text-xs border-l border-yellow-400/30 flex items-center justify-center disabled:opacity-40 disabled:pointer-events-none" title="Deshacer Tarjeta Amarilla (-1 OH al rival)">−</button>
+                  </div>
+                </div>
               </div>
 
               <div class="live-score-controls w-full grid grid-cols-2 gap-2 mt-2">
@@ -423,11 +444,31 @@
                 </div>
               </div>
 
-              <div class="my-2 select-none">
+              <div class="live-score-panel my-1.5 select-none">
                 <div id="liveScoreBDisplay" class="font-combat font-black text-7xl sm:text-8xl md:text-9xl text-amber-400 tracking-tight drop-shadow-[0_0_25px_rgba(245,158,11,0.4)]">
                   0
                 </div>
                 <span class="text-[10px] uppercase font-bold text-white/70 tracking-widest">OHs Anotados</span>
+              </div>
+
+              <div class="live-cards-section w-full">
+                <span class="live-cards-label hidden">Tarjetas</span>
+                <div class="live-cards-row w-full grid grid-cols-2 gap-1.5 my-1">
+                  <div class="live-card-chip flex items-stretch rounded-xl bg-white/10 border border-white/30 overflow-hidden">
+                    <button type="button" id="liveCardBWhiteBtn" class="flex-1 min-h-[36px] px-2 py-1 flex items-center justify-center gap-1.5 text-[11px] font-bold text-white hover:bg-white/15 active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed disabled:pointer-events-none transition-all" title="Tarjeta Blanca (sin punto)">
+                      <span class="w-2.5 h-3.5 rounded-[2px] bg-white border border-black/30 shadow-sm shrink-0"></span>
+                      <span id="liveCardBWhiteCount" class="font-combat text-sm leading-none">0</span>
+                    </button>
+                    <button type="button" id="liveCardBWhiteDec" class="hidden min-w-[28px] px-1.5 bg-black/35 hover:bg-black/55 text-white/80 font-black text-xs border-l border-white/20 flex items-center justify-center disabled:opacity-40 disabled:pointer-events-none" title="Deshacer Tarjeta Blanca">−</button>
+                  </div>
+                  <div class="live-card-chip flex items-stretch rounded-xl bg-yellow-400/15 border border-yellow-400/45 overflow-hidden">
+                    <button type="button" id="liveCardBYellowBtn" class="flex-1 min-h-[36px] px-2 py-1 flex items-center justify-center gap-1.5 text-[11px] font-bold text-yellow-300 hover:bg-yellow-400/20 active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed disabled:pointer-events-none transition-all" title="Tarjeta Amarilla (+1 OH automático al rival)">
+                      <span class="w-2.5 h-3.5 rounded-[2px] bg-yellow-400 border border-black/30 shadow-sm shrink-0"></span>
+                      <span id="liveCardBYellowCount" class="font-combat text-sm leading-none">0</span>
+                    </button>
+                    <button type="button" id="liveCardBYellowDec" class="hidden min-w-[28px] px-1.5 bg-black/35 hover:bg-black/55 text-yellow-200 font-black text-xs border-l border-yellow-400/30 flex items-center justify-center disabled:opacity-40 disabled:pointer-events-none" title="Deshacer Tarjeta Amarilla (-1 OH al rival)">−</button>
+                  </div>
+                </div>
               </div>
 
               <div class="live-score-controls w-full grid grid-cols-2 gap-2 mt-2">
@@ -627,7 +668,10 @@
             }
           } else if (data.type === 'SIMULATED_SAVE') {
             const p = data.payload;
-            saveLogText.textContent = `🧪 [SIMULADO EN CONSOLA - SIN BD] ${p.fighterAName} (${p.scoreA}) vs ${p.fighterBName} (${p.scoreB}) • Resultado: ${p.result} • Duración restante: ${p.remainingTime}`;
+            const cardsSummary = p.tarjetas
+              ? ` • Tarjetas: Alfa(${p.tarjetas.alfa.blancas}⬜/${p.tarjetas.alfa.amarillas}🟨) Beta(${p.tarjetas.beta.blancas}⬜/${p.tarjetas.beta.amarillas}🟨)`
+              : ' • tarjetas: null';
+            saveLogText.textContent = `🧪 [SIMULADO SIN BD] ${p.fighterAName.split(' ')[0]} ${p.scoreA}-${p.scoreB} ${p.fighterBName.split(' ')[0]} (${p.result})${cardsSummary}`;
           }
         });
 
@@ -700,6 +744,8 @@
           liveFighterBId: 'mock-2',
           liveScoreA: 2,
           liveScoreB: 2,
+          liveCardsA: { blancas: 1, amarillas: 0 },
+          liveCardsB: { blancas: 0, amarillas: 1 },
           timerBaseSeconds: 90,
           timerSeconds: 90,
           timerRunning: false,
@@ -835,6 +881,81 @@
           reportMetrics();
         }
 
+        function buildCardsPayload() {
+          const total =
+            state.liveCardsA.blancas + state.liveCardsA.amarillas +
+            state.liveCardsB.blancas + state.liveCardsB.amarillas;
+          if (total === 0) return null;
+          return {
+            alfa: { ...state.liveCardsA },
+            beta: { ...state.liveCardsB }
+          };
+        }
+
+        function updateCardsUI() {
+          const map = [
+            { countId: 'liveCardAWhiteCount', decId: 'liveCardAWhiteDec', btnId: 'liveCardAWhiteBtn', val: state.liveCardsA.blancas },
+            { countId: 'liveCardAYellowCount', decId: 'liveCardAYellowDec', btnId: 'liveCardAYellowBtn', val: state.liveCardsA.amarillas },
+            { countId: 'liveCardBWhiteCount', decId: 'liveCardBWhiteDec', btnId: 'liveCardBWhiteBtn', val: state.liveCardsB.blancas },
+            { countId: 'liveCardBYellowCount', decId: 'liveCardBYellowDec', btnId: 'liveCardBYellowBtn', val: state.liveCardsB.amarillas }
+          ];
+          map.forEach(({ countId, decId, btnId, val }) => {
+            const countEl = document.getElementById(countId);
+            if (countEl) countEl.textContent = String(val);
+            const decEl = document.getElementById(decId);
+            if (decEl) {
+              decEl.disabled = state.timerRunning || val <= 0;
+              decEl.classList.toggle('hidden', val <= 0);
+            }
+            const btnEl = document.getElementById(btnId);
+            if (btnEl) btnEl.disabled = state.timerRunning;
+          });
+        }
+
+        function resetCards() {
+          state.liveCardsA = { blancas: 0, amarillas: 0 };
+          state.liveCardsB = { blancas: 0, amarillas: 0 };
+          updateCardsUI();
+        }
+
+        function adjustCard(side, type, delta) {
+          if (state.timerRunning) return;
+          const target = side === 'A' ? state.liveCardsA : state.liveCardsB;
+          const current = target[type] || 0;
+          if (delta < 0 && current <= 0) return;
+          target[type] = Math.max(0, current + delta);
+
+          const fencerId = side === 'A' ? state.liveFighterAId : state.liveFighterBId;
+          const fencer = state.fencers.find(f => f.id === fencerId);
+          const label = fencer ? fencer.name.split(' ')[0] : (side === 'A' ? 'Alfa' : 'Beta');
+
+          if (type === 'amarillas') {
+            if (side === 'A') {
+              state.liveScoreB = Math.max(0, state.liveScoreB + delta);
+            } else {
+              state.liveScoreA = Math.max(0, state.liveScoreA + delta);
+            }
+            playBeep(delta > 0 ? 540 : 380, 0.1);
+            updateScoreDisplays();
+            showToast(
+              delta > 0
+                ? `🟨 Amarilla a ${label} → +1 OH al rival`
+                : `↩️ Amarilla corregida a ${label} (-1 OH al rival)`,
+              delta > 0 ? 'amber' : 'cyan'
+            );
+          } else {
+            playBeep(delta > 0 ? 480 : 360, 0.08);
+            showToast(
+              delta > 0
+                ? `⬜ Blanca a ${label} (sin punto)`
+                : `↩️ Blanca retirada a ${label}`,
+              'cyan'
+            );
+          }
+          updateCardsUI();
+          reportMetrics();
+        }
+
         function updateOutcomeBanner() {
           const banner = document.getElementById('liveOutcomeBanner');
           if (!banner) return;
@@ -871,6 +992,7 @@
             const btn = document.getElementById(id);
             if (btn) btn.disabled = state.timerRunning;
           });
+          updateCardsUI();
 
           const mins = Math.floor(state.timerSeconds / 60);
           const secs = state.timerSeconds % 60;
@@ -943,6 +1065,7 @@
           pauseTimer();
           state.timerStarted = false;
           state.timerSeconds = state.timerBaseSeconds;
+          resetCards();
           updateTimerDisplay();
           playBeep(500, 0.1);
         }
@@ -996,6 +1119,7 @@
             fighterBName: fB.name,
             scoreA: state.liveScoreA,
             scoreB: state.liveScoreB,
+            tarjetas: buildCardsPayload(),
             result,
             remainingTime: `${mins}:${secs}`,
             timestamp: new Date().toISOString()
@@ -1038,6 +1162,15 @@
           playBeep(520, 0.08);
           updateScoreDisplays();
         });
+
+        document.getElementById('liveCardAWhiteBtn').addEventListener('click', () => adjustCard('A', 'blancas', 1));
+        document.getElementById('liveCardAWhiteDec').addEventListener('click', () => adjustCard('A', 'blancas', -1));
+        document.getElementById('liveCardAYellowBtn').addEventListener('click', () => adjustCard('A', 'amarillas', 1));
+        document.getElementById('liveCardAYellowDec').addEventListener('click', () => adjustCard('A', 'amarillas', -1));
+        document.getElementById('liveCardBWhiteBtn').addEventListener('click', () => adjustCard('B', 'blancas', 1));
+        document.getElementById('liveCardBWhiteDec').addEventListener('click', () => adjustCard('B', 'blancas', -1));
+        document.getElementById('liveCardBYellowBtn').addEventListener('click', () => adjustCard('B', 'amarillas', 1));
+        document.getElementById('liveCardBYellowDec').addEventListener('click', () => adjustCard('B', 'amarillas', -1));
 
         document.getElementById('liveTimerToggleBtn').addEventListener('click', () => {
           if (state.timerRunning) {
@@ -1096,26 +1229,42 @@
               state.liveFighterBId = 'mock-2';
               state.liveScoreA = 2;
               state.liveScoreB = 2;
+              state.liveCardsA = { blancas: 0, amarillas: 0 };
+              state.liveCardsB = { blancas: 0, amarillas: 0 };
+            } else if (data.preset === 'cards') {
+              state.liveFighterAId = 'mock-1';
+              state.liveFighterBId = 'mock-2';
+              state.liveScoreA = 3;
+              state.liveScoreB = 2;
+              state.liveCardsA = { blancas: 1, amarillas: 0 };
+              state.liveCardsB = { blancas: 0, amarillas: 1 };
             } else if (data.preset === 'alfa') {
               state.liveFighterAId = 'mock-3';
               state.liveFighterBId = 'mock-4';
               state.liveScoreA = 4;
               state.liveScoreB = 1;
+              state.liveCardsA = { blancas: 0, amarillas: 0 };
+              state.liveCardsB = { blancas: 1, amarillas: 0 };
             } else if (data.preset === 'beta') {
               state.liveFighterAId = 'mock-5';
               state.liveFighterBId = 'mock-6';
               state.liveScoreA = 1;
               state.liveScoreB = 3;
+              state.liveCardsA = { blancas: 0, amarillas: 1 };
+              state.liveCardsB = { blancas: 0, amarillas: 0 };
             } else {
               state.liveFighterAId = 'mock-1';
               state.liveFighterBId = 'mock-2';
               state.liveScoreA = 0;
               state.liveScoreB = 0;
+              state.liveCardsA = { blancas: 0, amarillas: 0 };
+              state.liveCardsB = { blancas: 0, amarillas: 0 };
             }
             selA.value = state.liveFighterAId;
             selB.value = state.liveFighterBId;
             updateFightersUI();
             updateScoreDisplays();
+            updateCardsUI();
             updateTimerDisplay();
           }
         });
@@ -1126,6 +1275,7 @@
         renderSelectOptions();
         updateFightersUI();
         updateScoreDisplays();
+        updateCardsUI();
         updateTimerDisplay();
         setPisteMode(state.isPisteMode);
         renderIcons();

@@ -51,13 +51,15 @@ CREATE TABLE IF NOT EXISTS public.matches (
     score_a INTEGER NOT NULL DEFAULT 0,
     score_b INTEGER NOT NULL DEFAULT 0,
     score_text TEXT DEFAULT '',
+    tarjetas JSONB DEFAULT NULL,
     month_key TEXT NOT NULL,
     "timestamp" TEXT NOT NULL,
     created_at TIMESTAMPTZ DEFAULT timezone('utc'::text, now()) NOT NULL
 );
 
--- Migración idónea en caso de tabla preexistente sin columnas de academia
+-- Migración idónea en caso de tabla preexistente sin columnas de academia o tarjetas
 ALTER TABLE public.matches ADD COLUMN IF NOT EXISTS fighter_a_academy TEXT NOT NULL DEFAULT '', ADD COLUMN IF NOT EXISTS fighter_b_academy TEXT NOT NULL DEFAULT '';
+ALTER TABLE public.matches ADD COLUMN IF NOT EXISTS tarjetas JSONB DEFAULT NULL;
 
 -- Índices para optimizar consultas de liga mensual
 CREATE INDEX IF NOT EXISTS idx_matches_month_key ON public.matches (month_key);
