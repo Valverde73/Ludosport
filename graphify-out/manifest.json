@@ -36,9 +36,9 @@
     "semantic_hash": ""
   },
   "index.html": {
-    "mtime": 1795103286.5331757,
-    "seen": 1795104708.4320753,
-    "ast_hash": "657ce2966b1b2cc9bf9a02f20ed361c9",
+    "mtime": 1796921627.6386786,
+    "seen": 1796921708.109012,
+    "ast_hash": "8a660e5ee000aadfcc7ecf0d72c8b573",
     "semantic_hash": ""
   },
   "tests.html": {
@@ -852,9 +852,9 @@
     "semantic_hash": ""
   },
   "docs/designs/ludosport-atlas-brand-colors.md": {
-    "mtime": 1795101302.8588893,
-    "seen": 1795102601.6765842,
-    "ast_hash": "fcfde2a7c97a8b7236ec90097021e73a",
+    "mtime": 1795104959.6181066,
+    "seen": 1796921048.9057112,
+    "ast_hash": "fc7b4321d429c90492a69fdcaeb60da4",
     "semantic_hash": ""
   },
   "implementation_readiness_report.md": {
@@ -873,6 +873,12 @@
     "mtime": 1795018730.4397159,
     "seen": 1795102601.6765842,
     "ast_hash": "726099e25af3aa86af83f39f34e3396a",
+    "semantic_hash": ""
+  },
+  "preview-marcador.html": {
+    "mtime": 1796921654.8828485,
+    "seen": 1796921708.109012,
+    "ast_hash": "ecb34741cbf11c7ce08d28d2a623ce34",
     "semantic_hash": ""
   }
 }

@@ -430,13 +430,13 @@
     <section id="tab-live" class="tab-content hidden animate-fadeIn">
       
       <!-- Live Arbiter Header -->
-      <div class="flex items-center justify-between mb-3 mt-1 flex-wrap gap-2">
+      <div class="live-arbiter-header flex items-center justify-between mb-3 mt-1 flex-wrap gap-2">
         <div>
           <h2 class="font-display text-lg font-bold tracking-wide text-white flex items-center gap-2">
             <i data-lucide="timer" class="w-5 h-5 text-atlasAccentLight"></i>
             Marcador en Directo
           </h2>
-          <p class="text-xs text-white/70">Arbitraje táctil de asaltos a 01:30 &bull; Ideal en horizontal</p>
+          <p class="live-arbiter-subtitle text-xs text-white/70">Arbitraje táctil de asaltos a 01:30 &bull; Ideal en horizontal</p>
         </div>
 
         <div class="flex items-center gap-2">
@@ -459,26 +459,26 @@
         <div class="absolute -bottom-12 -right-12 w-48 h-48 bg-amber-500/10 rounded-full blur-3xl pointer-events-none"></div>
 
         <!-- Top live fighters bar & selectors -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 mb-4 p-3 rounded-2xl bg-atlasBg/70 border border-atlasBorder">
-          <div class="flex items-center gap-2">
+        <div class="live-fighters-bar grid grid-cols-1 md:grid-cols-2 gap-2.5 mb-4 p-3 rounded-2xl bg-atlasBg/70 border border-atlasBorder">
+          <div class="flex items-center gap-2 min-w-0">
             <span class="w-2.5 h-2.5 rounded-full bg-cyan-400 shrink-0"></span>
-            <select id="liveFighterASelect" class="flex-1 bg-atlasBg border border-cyan-500/40 rounded-xl p-2 text-xs text-white focus:outline-none focus:border-cyan-400">
+            <select id="liveFighterASelect" class="flex-1 min-w-0 bg-atlasBg border border-cyan-500/40 rounded-xl p-2 text-xs text-white focus:outline-none focus:border-cyan-400">
               <option value="">-- Tirador Alfa (Lado Azul) --</option>
             </select>
           </div>
-          <div class="flex items-center gap-2">
+          <div class="flex items-center gap-2 min-w-0">
             <span class="w-2.5 h-2.5 rounded-full bg-amber-400 shrink-0"></span>
-            <select id="liveFighterBSelect" class="flex-1 bg-atlasBg border border-amber-500/40 rounded-xl p-2 text-xs text-white focus:outline-none focus:border-amber-400">
+            <select id="liveFighterBSelect" class="flex-1 min-w-0 bg-atlasBg border border-amber-500/40 rounded-xl p-2 text-xs text-white focus:outline-none focus:border-amber-400">
               <option value="">-- Tirador Beta (Lado Ámbar/Rojo) --</option>
             </select>
           </div>
         </div>
 
         <!-- Main Scoreboard Arena (Grid 3 cols in landscape/tablet, 1 col in mobile portrait) -->
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 sm:gap-4 items-center">
+        <div class="live-arena-grid grid grid-cols-1 md:grid-cols-3 gap-3 sm:gap-4 items-center">
           
           <!-- CORNER ALFA (TIRADOR A) -->
-          <div class="live-corner-card p-4 rounded-2xl bg-atlasSurface/90 border-2 border-cyan-500/40 shadow-xl flex flex-col items-center justify-between text-center relative">
+          <div class="live-corner-card live-corner-alfa p-4 rounded-2xl bg-atlasSurface/90 border-2 border-cyan-500/40 shadow-xl flex flex-col items-center justify-between text-center relative">
             <div class="flex items-center gap-2 mb-2 w-full justify-center">
               <div id="liveAvatarContainerA" class="w-10 h-10 rounded-full border-2 border-cyan-400 bg-atlasBg flex items-center justify-center font-bold text-xs text-cyan-300 shadow-md shadow-atlasAccent/20 shrink-0">
                 A
@@ -498,7 +498,7 @@
             </div>
 
             <!-- Giant Touch Controls (+ / -) -->
-            <div class="w-full grid grid-cols-2 gap-2 mt-2">
+            <div class="live-score-controls w-full grid grid-cols-2 gap-2 mt-2">
               <button type="button" id="liveBtnScoreADec" class="min-h-[48px] min-w-[48px] py-3 sm:py-4 rounded-xl bg-atlasSurface hover:bg-white/15 active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed disabled:pointer-events-none disabled:shadow-none text-white font-black text-2xl border border-neutral-500 flex items-center justify-center select-none transition-all shadow-md" title="Restar OH">
                 −
               </button>
@@ -509,10 +509,10 @@
           </div>
 
           <!-- CENTER CONSOLE: TIMER & ARBITER CONTROL -->
-          <div class="p-4 rounded-2xl bg-atlasBg/80 border border-atlasBorder flex flex-col items-center justify-between text-center gap-3">
+          <div class="live-center-console p-4 rounded-2xl bg-atlasBg/80 border border-atlasBorder flex flex-col items-center justify-between text-center gap-3">
             
             <!-- Timer Box -->
-            <div class="w-full p-3 rounded-2xl bg-atlasSurface border border-atlasBorder shadow-inner">
+            <div class="live-timer-box w-full p-3 rounded-2xl bg-atlasSurface border border-atlasBorder shadow-inner">
               <span class="block text-[10px] font-bold uppercase tracking-widest text-white/70 mb-1 flex items-center justify-center gap-1">
                 <i data-lucide="clock" class="w-3.5 h-3.5 text-atlasAccentLight"></i>
                 Tiempo Oficial (01:30)
@@ -546,21 +546,23 @@
               </div>
             </div>
 
-            <!-- Live Score Status Preview Banner -->
-            <div id="liveOutcomeBanner" class="w-full p-2.5 rounded-xl border text-xs font-bold transition-all bg-amber-500/10 border-amber-500/30 text-amber-300 flex items-center justify-center gap-2">
-              <i data-lucide="scale" class="w-4 h-4"></i>
-              <span id="liveOutcomeText">Empate Técnico (0 - 0)</span>
-            </div>
+            <!-- Live Score Status Preview Banner & Finalize Action -->
+            <div class="live-bottom-actions w-full flex flex-col gap-3">
+              <div id="liveOutcomeBanner" class="w-full p-2.5 rounded-xl border text-xs font-bold transition-all bg-amber-500/10 border-amber-500/30 text-amber-300 flex items-center justify-center gap-2">
+                <i data-lucide="scale" class="w-4 h-4"></i>
+                <span id="liveOutcomeText">Empate Técnico (0 - 0)</span>
+              </div>
 
-            <!-- Finalize & Save Combat Button -->
-            <button type="button" id="liveFinishAndSaveBtn" class="w-full py-3 px-4 rounded-xl bg-atlasAccent hover:bg-atlasAccentLight hover:brightness-110 disabled:opacity-40 disabled:cursor-not-allowed disabled:pointer-events-none disabled:shadow-none disabled:brightness-75 text-black font-display font-bold text-xs uppercase tracking-wider shadow-lg shadow-atlasAccent/20 active:scale-95 transition-all flex items-center justify-center gap-2">
-              <i data-lucide="check-circle-2" class="w-4 h-4"></i>
-              Finalizar y Guardar Combate
-            </button>
+              <!-- Finalize & Save Combat Button -->
+              <button type="button" id="liveFinishAndSaveBtn" class="w-full py-3 px-4 rounded-xl bg-atlasAccent hover:bg-atlasAccentLight hover:brightness-110 disabled:opacity-40 disabled:cursor-not-allowed disabled:pointer-events-none disabled:shadow-none disabled:brightness-75 text-black font-display font-bold text-xs uppercase tracking-wider shadow-lg shadow-atlasAccent/20 active:scale-95 transition-all flex items-center justify-center gap-2">
+                <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                Finalizar y Guardar Combate
+              </button>
+            </div>
           </div>
 
           <!-- CORNER BETA (TIRADOR B) -->
-          <div class="live-corner-card p-4 rounded-2xl bg-atlasSurface/90 border-2 border-amber-500/40 shadow-xl flex flex-col items-center justify-between text-center relative">
+          <div class="live-corner-card live-corner-beta p-4 rounded-2xl bg-atlasSurface/90 border-2 border-amber-500/40 shadow-xl flex flex-col items-center justify-between text-center relative">
             <div class="flex items-center gap-2 mb-2 w-full justify-center">
               <div id="liveAvatarContainerB" class="w-10 h-10 rounded-full border-2 border-amber-400 bg-atlasBg flex items-center justify-center font-bold text-xs text-amber-300 shadow-md shadow-amber-500/20 shrink-0">
                 B
@@ -580,7 +582,7 @@
             </div>
 
             <!-- Giant Touch Controls (+ / -) -->
-            <div class="w-full grid grid-cols-2 gap-2 mt-2">
+            <div class="live-score-controls w-full grid grid-cols-2 gap-2 mt-2">
               <button type="button" id="liveBtnScoreBDec" class="min-h-[48px] min-w-[48px] py-3 sm:py-4 rounded-xl bg-atlasSurface hover:bg-white/15 active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed disabled:pointer-events-none disabled:shadow-none text-white font-black text-2xl border border-neutral-500 flex items-center justify-center select-none transition-all shadow-md" title="Restar OH">
                 −
               </button>

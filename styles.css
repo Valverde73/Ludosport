@@ -463,6 +463,243 @@ body:not(.piste-mode) {
   filter: grayscale(0.6) !important;
 }
 
+/* ==========================================================================
+   Modo Pista Portrait (<= 767px): Compact 100dvh Zero-Scroll CSS Grid Layout
+   ========================================================================== */
+@media (max-width: 767px) {
+  html:has(body.piste-mode),
+  body.piste-mode {
+    height: 100dvh !important;
+    max-height: 100dvh !important;
+    overflow: hidden !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  body.piste-mode main {
+    height: 100dvh !important;
+    max-width: 100% !important;
+    padding: 8px !important;
+    margin: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: space-between !important;
+    overflow: hidden !important;
+  }
+
+  body.piste-mode #tab-live {
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: space-between !important;
+    height: 100% !important;
+    min-height: 0 !important;
+    gap: 6px !important;
+    overflow: hidden !important;
+  }
+
+  body.piste-mode .live-arbiter-header {
+    margin: 0 !important;
+    flex-shrink: 0 !important;
+  }
+
+  body.piste-mode .live-arbiter-header h2 {
+    font-size: 0.95rem !important;
+  }
+
+  body.piste-mode .live-arbiter-subtitle {
+    display: none !important;
+  }
+
+  body.piste-mode #liveArenaContainer {
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: space-between !important;
+    gap: 8px !important;
+    padding: 8px !important;
+    border-radius: 1rem !important;
+    overflow: hidden !important;
+  }
+
+  /* Compact 2-column fighter selectors row */
+  body.piste-mode .live-fighters-bar {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 8px !important;
+    padding: 6px !important;
+    margin: 0 !important;
+    flex-shrink: 0 !important;
+  }
+
+  body.piste-mode .live-fighters-bar > div {
+    min-width: 0 !important;
+  }
+
+  body.piste-mode #liveFighterASelect,
+  body.piste-mode #liveFighterBSelect {
+    padding: 0.375rem 0.5rem !important;
+    font-size: 0.75rem !important;
+    line-height: 1rem !important;
+    min-width: 0 !important;
+  }
+
+  /* 2-col CSS Grid: Timer (top) -> Alfa & Beta side-by-side -> Bottom actions */
+  body.piste-mode .live-arena-grid {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    grid-template-rows: auto 1fr auto !important;
+    grid-template-areas:
+      "timer timer"
+      "alfa beta"
+      "actions actions" !important;
+    gap: 8px !important;
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    align-items: stretch !important;
+  }
+
+  body.piste-mode .live-center-console {
+    display: contents !important;
+  }
+
+  /* Compact top/center Timer block */
+  body.piste-mode .live-timer-box {
+    grid-area: timer !important;
+    padding: 8px 10px !important;
+    margin: 0 !important;
+  }
+
+  body.piste-mode #liveTimerDisplay {
+    font-size: 2.75rem !important;
+    line-height: 1.05 !important;
+  }
+
+  body.piste-mode #liveTimerStatusText {
+    margin-top: 2px !important;
+    font-size: 10px !important;
+  }
+
+  body.piste-mode .live-timer-box .mt-3 {
+    margin-top: 6px !important;
+    gap: 6px !important;
+  }
+
+  body.piste-mode #liveTimerToggleBtn {
+    padding-top: 0.5rem !important;
+    padding-bottom: 0.5rem !important;
+  }
+
+  body.piste-mode #liveTimerResetBtn,
+  body.piste-mode #liveTimerAdd30Btn {
+    padding-top: 0.375rem !important;
+    padding-bottom: 0.375rem !important;
+  }
+
+  /* Alfa & Beta side-by-side cards */
+  body.piste-mode .live-corner-alfa {
+    grid-area: alfa !important;
+  }
+
+  body.piste-mode .live-corner-beta {
+    grid-area: beta !important;
+  }
+
+  body.piste-mode .live-corner-card {
+    min-width: 0 !important;
+    min-height: 0 !important;
+    height: 100% !important;
+    padding: 10px 8px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: space-between !important;
+  }
+
+  body.piste-mode #liveAvatarContainerA,
+  body.piste-mode #liveAvatarContainerB {
+    display: none !important;
+  }
+
+  body.piste-mode .live-corner-card > div:first-child {
+    margin-bottom: 2px !important;
+  }
+
+  body.piste-mode .live-corner-card > div:first-child > div:last-child {
+    text-align: center !important;
+    width: 100% !important;
+  }
+
+  body.piste-mode #liveFighterAName,
+  body.piste-mode #liveFighterBName {
+    font-size: 0.75rem !important;
+    line-height: 1.2 !important;
+    text-align: center !important;
+  }
+
+  body.piste-mode #liveFighterARank,
+  body.piste-mode #liveFighterBRank {
+    text-align: center !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+  }
+
+  body.piste-mode .live-corner-card > div.my-2 {
+    margin-top: 2px !important;
+    margin-bottom: 2px !important;
+  }
+
+  body.piste-mode #liveScoreADisplay,
+  body.piste-mode #liveScoreBDisplay {
+    font-size: 3rem !important;
+    line-height: 1 !important;
+  }
+
+  body.piste-mode .live-score-controls {
+    display: grid !important;
+    grid-template-columns: 1fr 1.5fr !important;
+    gap: 6px !important;
+    margin-top: 4px !important;
+    width: 100% !important;
+  }
+
+  body.piste-mode #liveBtnScoreADec,
+  body.piste-mode #liveBtnScoreAInc,
+  body.piste-mode #liveBtnScoreBDec,
+  body.piste-mode #liveBtnScoreBInc {
+    height: 48px !important;
+    min-height: 48px !important;
+    min-width: 48px !important;
+    padding: 0 !important;
+  }
+
+  /* Bottom row: Empate + Finalizar y Guardar */
+  body.piste-mode .live-bottom-actions {
+    grid-area: actions !important;
+    display: grid !important;
+    grid-template-columns: 1fr 1.5fr !important;
+    gap: 8px !important;
+    width: 100% !important;
+    align-items: stretch !important;
+  }
+
+  body.piste-mode #liveOutcomeBanner,
+  body.piste-mode #liveFinishAndSaveBtn {
+    height: 40px !important;
+    min-height: 40px !important;
+    padding: 0 8px !important;
+    font-size: 11px !important;
+    line-height: 1.1 !important;
+    overflow: hidden !important;
+  }
+
+  body.piste-mode #liveOutcomeBanner span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
 
 
 

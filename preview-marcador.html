@@ -1,0 +1,1145 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Preview Marcador en Directo — Pixel 9 Pro XL (Mock Local)</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@500;700;800;900&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            atlasBg: '#000000',
+            atlasSurface: '#242323',
+            atlasBorder: '#3a3838',
+            atlasAccent: '#d3732b',
+            atlasAccentLight: '#e0823a'
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Orbitron', 'sans-serif'],
+            combat: ['Rajdhani', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="styles.css">
+
+  <style>
+    /* Desktop Simulator Shell Styles (only applied when NOT in ?embed=1) */
+    body.shell-mode {
+      margin: 0;
+      padding: 0 !important;
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 20% 15%, rgba(211, 115, 43, 0.12) 0%, transparent 45%),
+        radial-gradient(circle at 80% 85%, rgba(6, 182, 212, 0.08) 0%, transparent 45%),
+        #070709;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    .pixel-bezel {
+      background: linear-gradient(145deg, #1b1b1f 0%, #0e0e11 100%);
+      border: 2px solid rgba(255, 255, 255, 0.14);
+      box-shadow:
+        0 25px 65px rgba(0, 0, 0, 0.85),
+        0 0 0 1px rgba(255, 255, 255, 0.05),
+        inset 0 0 0 2px rgba(0, 0, 0, 0.7);
+      transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .pixel-bezel.no-frame {
+      background: transparent;
+      border: 1px dashed rgba(255, 255, 255, 0.22);
+      border-radius: 0.75rem !important;
+      padding: 0 !important;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+    }
+
+    .pixel-bezel.no-frame .pixel-status-bar,
+    .pixel-bezel.no-frame .pixel-nav-bar,
+    .pixel-bezel.no-frame .pixel-side-buttons {
+      display: none !important;
+    }
+
+    .pixel-screen-wrap {
+      background: #000000;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .pixel-bezel:not(.no-frame) .pixel-screen-wrap {
+      border-radius: 30px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .pixel-viewport-frame {
+      display: block;
+      border: 0;
+      background: #000000;
+    }
+
+    .shell-btn-active {
+      background: rgba(211, 115, 43, 0.22) !important;
+      border-color: rgba(224, 130, 58, 0.7) !important;
+      color: #ffffff !important;
+    }
+
+    .shell-btn-cyan {
+      background: rgba(6, 182, 212, 0.18) !important;
+      border-color: rgba(34, 211, 238, 0.65) !important;
+      color: #a5f3fc !important;
+    }
+  </style>
+</head>
+<body class="bg-atlasBg text-white font-sans min-h-screen selection:bg-atlasAccent selection:text-black">
+
+  <!-- =====================================================================
+       MODE A: DESKTOP SIMULATOR SHELL (Google Pixel 9 Pro XL 412x915)
+       ===================================================================== -->
+  <div id="simulatorShell" class="hidden flex-1 flex flex-col">
+    <!-- Compact Top Workbench Toolbar -->
+    <div class="sticky top-0 z-50 bg-black/90 backdrop-blur-md border-b border-atlasBorder px-3 py-2">
+      <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+
+        <!-- Title & Mock Badge -->
+        <div class="flex items-center gap-2">
+          <div class="w-7 h-7 rounded-lg bg-gradient-to-tr from-atlasAccent to-atlasAccentLight text-black flex items-center justify-center font-black shadow">
+            <i data-lucide="smartphone" class="w-4 h-4"></i>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-display font-bold text-xs tracking-wider uppercase text-white">Preview Pixel 9 Pro XL</span>
+              <span class="px-1.5 py-0.5 rounded bg-amber-500/15 border border-amber-500/40 text-amber-300 text-[10px] font-bold uppercase">Mock Aislado</span>
+            </div>
+            <p class="text-[10px] text-white/60 leading-tight">Sin escritura en BD &bull; Sin cambios en producción</p>
+          </div>
+        </div>
+
+        <!-- Controls Group -->
+        <div class="flex flex-wrap items-center gap-1.5">
+          <!-- Orientation Toggle -->
+          <div class="inline-flex rounded-lg bg-atlasSurface p-0.5 border border-atlasBorder">
+            <button id="shellPortraitBtn" type="button" class="shell-btn-active px-2.5 py-1 rounded-md text-[11px] font-semibold border border-transparent transition-all flex items-center gap-1">
+              <i data-lucide="smartphone" class="w-3.5 h-3.5"></i>
+              <span>Vertical 412×915</span>
+            </button>
+            <button id="shellLandscapeBtn" type="button" class="px-2.5 py-1 rounded-md text-[11px] font-semibold text-white/70 hover:text-white border border-transparent transition-all flex items-center gap-1">
+              <i data-lucide="smartphone" class="w-3.5 h-3.5 rotate-90"></i>
+              <span>Horizontal 915×412</span>
+            </button>
+          </div>
+
+          <!-- View Mode Toggle -->
+          <div class="inline-flex rounded-lg bg-atlasSurface p-0.5 border border-cyan-500/40 shadow-sm shadow-cyan-500/10">
+            <button id="shellNormalModeBtn" type="button" class="px-2.5 py-1 rounded-md text-[11px] font-semibold text-white/70 hover:text-white border border-transparent transition-all">
+              Vista Normal
+            </button>
+            <button id="shellPisteModeBtn" type="button" class="shell-btn-cyan px-2.5 py-1 rounded-md text-[11px] font-bold border border-transparent transition-all flex items-center gap-1">
+              <i data-lucide="maximize" class="w-3 h-3"></i>
+              <span>Modo Pista (Activo)</span>
+            </button>
+          </div>
+
+          <!-- Phone Frame & Auto-Scale Toggles -->
+          <button id="shellFrameToggleBtn" type="button" class="shell-btn-active px-2.5 py-1.5 rounded-lg bg-atlasSurface border border-atlasBorder text-[11px] font-semibold transition-all flex items-center gap-1" title="Mostrar u ocultar carcasa del Pixel 9 Pro XL">
+            <i data-lucide="frame" class="w-3.5 h-3.5"></i>
+            <span>Marco</span>
+          </button>
+
+          <button id="shellScaleToggleBtn" type="button" class="shell-btn-active px-2.5 py-1.5 rounded-lg bg-atlasSurface border border-atlasBorder text-[11px] font-semibold transition-all flex items-center gap-1" title="Escalar automáticamente si no cabe en pantalla o ver 1:1">
+            <i data-lucide="scaling" class="w-3.5 h-3.5"></i>
+            <span id="shellScaleLabel">Auto-ajustar</span>
+          </button>
+
+          <!-- Mock Scenario Presets -->
+          <div class="inline-flex items-center gap-1 rounded-lg bg-atlasSurface px-1.5 py-0.5 border border-atlasBorder">
+            <span class="text-[10px] text-white/50 font-semibold uppercase px-1">Mock:</span>
+            <button type="button" data-preset="tie" class="preset-btn px-2 py-1 rounded text-[10px] font-bold bg-white/10 hover:bg-white/20 text-white transition-colors">Empate 2-2</button>
+            <button type="button" data-preset="alfa" class="preset-btn px-2 py-1 rounded text-[10px] font-bold bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-300 transition-colors">Alfa 4-1</button>
+            <button type="button" data-preset="beta" class="preset-btn px-2 py-1 rounded text-[10px] font-bold bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 transition-colors">Beta 1-3</button>
+            <button type="button" data-preset="zero" class="preset-btn px-2 py-1 rounded text-[10px] font-bold bg-white/5 hover:bg-white/15 text-white/80 transition-colors">0-0</button>
+          </div>
+
+          <!-- Scroll Health Indicator -->
+          <div id="shellScrollStatus" class="px-2.5 py-1.5 rounded-lg border border-emerald-500/40 bg-emerald-500/10 text-emerald-300 text-[11px] font-bold flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+            <span>Midiendo encuadre...</span>
+          </div>
+
+          <!-- Direct ?embed=1 Link for DevTools Device Toolbar -->
+          <a href="?embed=1" target="_blank" rel="noopener" class="px-2.5 py-1.5 rounded-lg bg-atlasSurface hover:bg-white/10 border border-atlasBorder text-white/80 hover:text-white text-[11px] font-semibold flex items-center gap-1 transition-colors" title="Abrir vista aislada sin carcasa para inspeccionar en Chrome DevTools (412×915)">
+            <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+            <span>Solo viewport</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Centered Phone Stage -->
+    <div id="shellStage" class="flex-1 flex flex-col items-center justify-center p-4 overflow-auto">
+      <div id="pixelScaleBox" class="origin-center transition-transform duration-200">
+        <div id="pixelBezel" class="pixel-bezel rounded-[42px] p-3 relative">
+          <!-- Simulated hardware side buttons (power & volume) -->
+          <div class="pixel-side-buttons hidden md:block">
+            <div class="absolute -right-[4px] top-28 w-[3px] h-11 bg-white/20 rounded-r"></div>
+            <div class="absolute -right-[4px] top-44 w-[3px] h-20 bg-white/20 rounded-r"></div>
+          </div>
+
+          <div class="pixel-screen-wrap flex flex-col">
+            <!-- Simulated Pixel 9 Pro XL Status Bar (Portrait / Landscape) -->
+            <div class="pixel-status-bar bg-black text-white/85 px-5 py-1.5 flex items-center justify-between text-[11px] font-semibold select-none border-b border-white/5 shrink-0 relative">
+              <span>17:35</span>
+              <!-- Punch-hole camera -->
+              <span class="w-3 h-3 rounded-full bg-[#111] border border-white/15 shadow-inner absolute left-1/2 -translate-x-1/2"></span>
+              <div class="flex items-center gap-2 text-[10px]">
+                <span class="tracking-tight font-bold">5G</span>
+                <span>92%</span>
+                <span class="w-4 h-2 rounded-sm border border-white/50 p-[1px] inline-flex items-center">
+                  <span class="w-3 h-full bg-emerald-400 rounded-[1px]"></span>
+                </span>
+              </div>
+            </div>
+
+            <!-- Actual Isolated Viewport Iframe (412x915 or 915x412 CSS px) -->
+            <iframe
+              id="previewIframe"
+              src="?embed=1"
+              title="Vista Marcador en Directo Pixel 9 Pro XL"
+              class="pixel-viewport-frame"
+              style="width: 412px; height: 915px;"
+            ></iframe>
+
+            <!-- Simulated Android Gesture Navigation Bar -->
+            <div class="pixel-nav-bar bg-black py-2 flex items-center justify-center border-t border-white/5 shrink-0">
+              <span class="w-28 h-1 rounded-full bg-white/35"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Simulated Save Log / Isolation Status Banner -->
+      <div id="shellSaveLog" class="mt-3 max-w-3xl w-full px-3 py-2 rounded-xl bg-atlasSurface/80 border border-atlasBorder text-[11px] text-white/75 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2 min-w-0">
+          <i data-lucide="shield-check" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+          <span id="shellSaveLogText" class="truncate">Aislamiento activo: pulsar «Finalizar y Guardar Combate» solo simula el guardado en consola y en este aviso.</span>
+        </div>
+        <span id="shellDimsLabel" class="font-combat font-bold text-xs text-atlasAccentLight shrink-0">412×915 CSS px • Escala 100%</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODE B: EMBEDDED ISOLATED LIVE SCOREBOARD (?embed=1)
+       Exact markup & IDs from index.html + styles.css
+       ===================================================================== -->
+  <div id="embedApp" class="hidden">
+    <!-- Top App Bar -->
+    <header class="sticky top-0 z-40 bg-atlasBg/90 backdrop-blur-md border-b border-atlasBorder px-4 py-3">
+      <div class="max-w-2xl mx-auto flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <div class="relative w-9 h-9 rounded-lg bg-gradient-to-tr from-atlasAccent to-atlasAccentLight flex items-center justify-center shadow-lg shadow-atlasAccent/20 text-black font-black text-lg">
+            <i data-lucide="swords" class="w-5 h-5 text-black"></i>
+            <span class="absolute -bottom-1 -right-1 w-2.5 h-2.5 rounded-full bg-atlasAccent animate-ping"></span>
+          </div>
+          <div>
+            <h1 class="font-display font-bold text-base tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-white via-orange-200 to-atlasAccentLight uppercase leading-none">
+              LudoSport ATLAS
+            </h1>
+            <span class="text-[10px] font-combat tracking-widest text-atlasAccentLight/80 font-bold uppercase">Liga Mensual Oficial</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-1.5 sm:gap-2">
+          <span class="flex items-center gap-1 px-2 py-1 rounded-full text-xs font-semibold border border-amber-500/40 bg-amber-500/15 text-amber-300">
+            <i data-lucide="flask-conical" class="w-3.5 h-3.5"></i>
+            <span>Mock</span>
+          </span>
+          <span class="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-atlasSurface border border-atlasBorder text-xs font-semibold text-white/80">
+            <i data-lucide="calendar" class="w-3.5 h-3.5 text-atlasAccentLight"></i>
+            <span>Dic 2026</span>
+          </span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Live Sync Bar -->
+    <div id="syncBar" class="max-w-2xl mx-auto px-4 py-1.5 text-[11px] flex items-center justify-between text-white/70">
+      <div class="flex items-center gap-1.5">
+        <span id="syncIndicatorDot" class="w-2 h-2 rounded-full bg-amber-400"></span>
+        <span id="syncStatusLabel">Preview Local (Mock • Sin BD)</span>
+      </div>
+      <div id="quickStatsBar" class="text-white/70 font-combat tracking-wider text-xs">
+        6 Tiradores Mock
+      </div>
+    </div>
+
+    <!-- Main Container -->
+    <main class="max-w-2xl mx-auto px-4 mt-2">
+      <!-- TAB LIVE: MARCADOR EN DIRECTO -->
+      <section id="tab-live" class="tab-content block animate-fadeIn">
+
+        <!-- Live Arbiter Header -->
+        <div class="live-arbiter-header flex items-center justify-between mb-3 mt-1 flex-wrap gap-2">
+          <div>
+            <h2 class="font-display text-lg font-bold tracking-wide text-white flex items-center gap-2">
+              <i data-lucide="timer" class="w-5 h-5 text-atlasAccentLight"></i>
+              Marcador en Directo
+            </h2>
+            <p class="live-arbiter-subtitle text-xs text-white/70">Arbitraje táctil de asaltos a 01:30 &bull; Ideal en horizontal</p>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <button id="liveSoundToggleBtn" type="button" class="p-2 rounded-xl bg-atlasSurface hover:bg-atlasSurface border border-atlasBorder text-atlasAccentLight hover:text-atlasAccentLight transition-colors" title="Sonido del cronómetro">
+              <i data-lucide="volume-2" class="w-4 h-4" id="liveSoundIcon"></i>
+            </button>
+
+            <button id="liveFullscreenBtn" type="button" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-atlasAccent/10 hover:bg-atlasAccent/20 border border-atlasAccent/30 text-white font-bold text-xs transition-colors" title="Modo Pantalla Completa para Pista">
+              <i data-lucide="maximize" class="w-3.5 h-3.5" id="liveFullscreenIcon"></i>
+              <span id="liveFullscreenLabel">Modo Pista</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Arena Scoreboard Container -->
+        <div id="liveArenaContainer" class="bg-atlasSurface border border-atlasBorder rounded-3xl p-3 sm:p-5 shadow-2xl relative overflow-hidden">
+          <div class="absolute -top-12 -left-12 w-48 h-48 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none"></div>
+          <div class="absolute -bottom-12 -right-12 w-48 h-48 bg-amber-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+          <!-- Top live fighters bar & selectors -->
+          <div class="live-fighters-bar grid grid-cols-1 md:grid-cols-2 gap-2.5 mb-4 p-3 rounded-2xl bg-atlasBg/70 border border-atlasBorder">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="w-2.5 h-2.5 rounded-full bg-cyan-400 shrink-0"></span>
+              <select id="liveFighterASelect" class="flex-1 min-w-0 bg-atlasBg border border-cyan-500/40 rounded-xl p-2 text-xs text-white focus:outline-none focus:border-cyan-400">
+                <option value="">-- Tirador Alfa (Lado Azul) --</option>
+              </select>
+            </div>
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="w-2.5 h-2.5 rounded-full bg-amber-400 shrink-0"></span>
+              <select id="liveFighterBSelect" class="flex-1 min-w-0 bg-atlasBg border border-amber-500/40 rounded-xl p-2 text-xs text-white focus:outline-none focus:border-amber-400">
+                <option value="">-- Tirador Beta (Lado Ámbar/Rojo) --</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Main Scoreboard Arena -->
+          <div class="live-arena-grid grid grid-cols-1 md:grid-cols-3 gap-3 sm:gap-4 items-center">
+
+            <!-- CORNER ALFA (TIRADOR A) -->
+            <div class="live-corner-card live-corner-alfa p-4 rounded-2xl bg-atlasSurface/90 border-2 border-cyan-500/40 shadow-xl flex flex-col items-center justify-between text-center relative">
+              <div class="flex items-center gap-2 mb-2 w-full justify-center">
+                <div id="liveAvatarContainerA" class="w-10 h-10 rounded-full border-2 border-cyan-400 bg-atlasBg flex items-center justify-center font-bold text-xs text-cyan-300 shadow-md shadow-atlasAccent/20 shrink-0">
+                  A
+                </div>
+                <div class="min-w-0 text-left">
+                  <h3 id="liveFighterAName" class="font-display font-bold text-sm text-cyan-300 whitespace-normal leading-tight line-clamp-2">Tirador Alfa</h3>
+                  <div id="liveFighterARank" class="text-[10px] text-white/70">Seleccionar alumno</div>
+                </div>
+              </div>
+
+              <div class="my-2 select-none">
+                <div id="liveScoreADisplay" class="font-combat font-black text-7xl sm:text-8xl md:text-9xl text-cyan-400 tracking-tight drop-shadow-[0_0_25px_rgba(0,229,255,0.4)]">
+                  0
+                </div>
+                <span class="text-[10px] uppercase font-bold text-white/70 tracking-widest">OHs Anotados</span>
+              </div>
+
+              <div class="live-score-controls w-full grid grid-cols-2 gap-2 mt-2">
+                <button type="button" id="liveBtnScoreADec" class="min-h-[48px] min-w-[48px] py-3 sm:py-4 rounded-xl bg-atlasSurface hover:bg-white/15 active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed disabled:pointer-events-none disabled:shadow-none text-white font-black text-2xl border border-neutral-500 flex items-center justify-center select-none transition-all shadow-md" title="Restar OH">
+                  −
+                </button>
+                <button type="button" id="liveBtnScoreAInc" class="min-h-[48px] min-w-[48px] py-3 sm:py-4 rounded-xl bg-gradient-to-r from-cyan-600 to-cyan-500 hover:brightness-110 active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed disabled:pointer-events-none disabled:shadow-none text-black font-black text-3xl flex items-center justify-center select-none transition-all shadow-lg shadow-cyan-500/30" title="Sumar OH">
+                  +
+                </button>
+              </div>
+            </div>
+
+            <!-- CENTER CONSOLE: TIMER & ARBITER CONTROL -->
+            <div class="live-center-console p-4 rounded-2xl bg-atlasBg/80 border border-atlasBorder flex flex-col items-center justify-between text-center gap-3">
+              <div class="live-timer-box w-full p-3 rounded-2xl bg-atlasSurface border border-atlasBorder shadow-inner">
+                <span class="block text-[10px] font-bold uppercase tracking-widest text-white/70 mb-1 flex items-center justify-center gap-1">
+                  <i data-lucide="clock" class="w-3.5 h-3.5 text-atlasAccentLight"></i>
+                  Tiempo Oficial (01:30)
+                </span>
+                <div id="liveTimerDisplay" class="font-combat font-black text-5xl sm:text-6xl text-white tracking-wider tabular-nums select-none">
+                  01:30
+                </div>
+                <div id="liveTimerStatusText" class="text-[11px] font-semibold text-white/70 mt-1">
+                  Listo para iniciar
+                </div>
+
+                <div class="mt-3 flex flex-col gap-2 w-full">
+                  <button type="button" id="liveTimerToggleBtn" class="w-full py-2.5 px-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-black font-display font-black text-xs uppercase tracking-wider flex items-center justify-center gap-1.5 shadow-lg shadow-emerald-500/20 active:scale-95 transition-all">
+                    <i data-lucide="play" class="w-4 h-4" id="liveTimerIcon"></i>
+                    <span id="liveTimerActionLabel">Iniciar</span>
+                  </button>
+
+                  <div class="grid grid-cols-2 gap-2 w-full">
+                    <button type="button" id="liveTimerResetBtn" class="py-2 px-2.5 rounded-xl bg-transparent hover:bg-atlasSurface/60 text-white/70 hover:text-white text-xs font-semibold border border-neutral-500 hover:border-white/50 active:scale-95 transition-all flex items-center justify-center gap-1.5" title="Reiniciar a 01:30">
+                      <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                      <span>Reset</span>
+                    </button>
+                    <button type="button" id="liveTimerAdd30Btn" class="py-2 px-2.5 rounded-xl bg-transparent hover:bg-atlasSurface/60 text-white/70 hover:text-white text-xs font-combat font-semibold border border-neutral-500 hover:border-white/50 active:scale-95 transition-all flex items-center justify-center gap-1" title="Añadir 30 segundos">
+                      <i data-lucide="plus" class="w-3 h-3 text-atlasAccentLight"></i>
+                      <span>+30s</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="live-bottom-actions w-full flex flex-col gap-3">
+                <div id="liveOutcomeBanner" class="w-full p-2.5 rounded-xl border text-xs font-bold transition-all bg-atlasSurface border-atlasBorder text-white/80 flex items-center justify-center gap-2">
+                  <i data-lucide="scale" class="w-4 h-4"></i>
+                  <span id="liveOutcomeText">Empate Técnico (0 - 0)</span>
+                </div>
+
+                <button type="button" id="liveFinishAndSaveBtn" class="w-full py-3 px-4 rounded-xl bg-atlasAccent hover:bg-atlasAccentLight hover:brightness-110 disabled:opacity-40 disabled:cursor-not-allowed disabled:pointer-events-none disabled:shadow-none disabled:brightness-75 text-black font-display font-bold text-xs uppercase tracking-wider shadow-lg shadow-atlasAccent/20 active:scale-95 transition-all flex items-center justify-center gap-2">
+                  <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                  Finalizar y Guardar Combate
+                </button>
+              </div>
+            </div>
+
+            <!-- CORNER BETA (TIRADOR B) -->
+            <div class="live-corner-card live-corner-beta p-4 rounded-2xl bg-atlasSurface/90 border-2 border-amber-500/40 shadow-xl flex flex-col items-center justify-between text-center relative">
+              <div class="flex items-center gap-2 mb-2 w-full justify-center">
+                <div id="liveAvatarContainerB" class="w-10 h-10 rounded-full border-2 border-amber-400 bg-atlasBg flex items-center justify-center font-bold text-xs text-amber-300 shadow-md shadow-amber-500/20 shrink-0">
+                  B
+                </div>
+                <div class="min-w-0 text-left">
+                  <h3 id="liveFighterBName" class="font-display font-bold text-sm text-amber-300 whitespace-normal leading-tight line-clamp-2">Tirador Beta</h3>
+                  <div id="liveFighterBRank" class="text-[10px] text-white/70">Seleccionar alumno</div>
+                </div>
+              </div>
+
+              <div class="my-2 select-none">
+                <div id="liveScoreBDisplay" class="font-combat font-black text-7xl sm:text-8xl md:text-9xl text-amber-400 tracking-tight drop-shadow-[0_0_25px_rgba(245,158,11,0.4)]">
+                  0
+                </div>
+                <span class="text-[10px] uppercase font-bold text-white/70 tracking-widest">OHs Anotados</span>
+              </div>
+
+              <div class="live-score-controls w-full grid grid-cols-2 gap-2 mt-2">
+                <button type="button" id="liveBtnScoreBDec" class="min-h-[48px] min-w-[48px] py-3 sm:py-4 rounded-xl bg-atlasSurface hover:bg-white/15 active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed disabled:pointer-events-none disabled:shadow-none text-white font-black text-2xl border border-neutral-500 flex items-center justify-center select-none transition-all shadow-md" title="Restar OH">
+                  −
+                </button>
+                <button type="button" id="liveBtnScoreBInc" class="min-h-[48px] min-w-[48px] py-3 sm:py-4 rounded-xl bg-gradient-to-r from-amber-600 to-amber-500 hover:brightness-110 active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed disabled:pointer-events-none disabled:shadow-none text-black font-black text-3xl flex items-center justify-center select-none transition-all shadow-lg shadow-amber-500/30" title="Sumar OH">
+                  +
+                </button>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Mobile Bottom Navigation Bar (App Dock) -->
+    <nav class="fixed bottom-0 left-0 right-0 z-40 bg-atlasBg/95 backdrop-blur-lg border-t border-atlasBorder px-2 py-1.5">
+      <div class="max-w-2xl mx-auto flex items-center justify-around">
+        <button type="button" data-mock-tab="Ranking" class="nav-tab flex flex-col items-center justify-center py-1 px-2.5 rounded-xl text-white/70 hover:text-atlasAccentLight transition-all">
+          <i data-lucide="trophy" class="w-5 h-5 mb-0.5"></i>
+          <span class="text-[10px] font-semibold">Ranking</span>
+        </button>
+
+        <button type="button" data-mock-tab="Duelo" class="nav-tab flex flex-col items-center justify-center py-1 px-2.5 rounded-xl text-white/70 hover:text-atlasAccentLight transition-all relative">
+          <div class="w-9 h-9 -mt-4 rounded-full bg-gradient-to-tr from-atlasAccent to-atlasAccentLight text-black flex items-center justify-center shadow-lg shadow-atlasAccent/30 pulse-laser-accent border border-atlasAccentLight/50">
+            <i data-lucide="swords" class="w-4 h-4"></i>
+          </div>
+          <span class="text-[10px] font-semibold mt-0.5">Duelo</span>
+        </button>
+
+        <button type="button" data-mock-tab="En Directo" class="nav-tab active flex flex-col items-center justify-center py-1 px-2.5 rounded-xl text-white/70 hover:text-atlasAccentLight transition-all">
+          <i data-lucide="timer" class="w-5 h-5 mb-0.5"></i>
+          <span class="text-[10px] font-semibold">En Directo</span>
+        </button>
+
+        <button type="button" data-mock-tab="Historial" class="nav-tab flex flex-col items-center justify-center py-1 px-2.5 rounded-xl text-white/70 hover:text-atlasAccentLight transition-all">
+          <i data-lucide="history" class="w-5 h-5 mb-0.5"></i>
+          <span class="text-[10px] font-semibold">Historial</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Toast Container -->
+    <div id="toastContainer" class="fixed top-4 right-4 z-50 space-y-2 pointer-events-none"></div>
+  </div>
+
+  <script>
+    (function () {
+      const params = new URLSearchParams(window.location.search);
+      const isEmbed = params.get('embed') === '1';
+
+      if (isEmbed) {
+        initEmbeddedPreview();
+      } else {
+        initDesktopShell();
+      }
+
+      /* =====================================================================
+         MODE A: DESKTOP PIXEL 9 PRO XL SIMULATOR SHELL
+         ===================================================================== */
+      function initDesktopShell() {
+        document.body.classList.add('shell-mode');
+        document.getElementById('simulatorShell').classList.remove('hidden');
+
+        const iframe = document.getElementById('previewIframe');
+        const pixelBezel = document.getElementById('pixelBezel');
+        const pixelScaleBox = document.getElementById('pixelScaleBox');
+        const shellStage = document.getElementById('shellStage');
+
+        const portraitBtn = document.getElementById('shellPortraitBtn');
+        const landscapeBtn = document.getElementById('shellLandscapeBtn');
+        const normalBtn = document.getElementById('shellNormalModeBtn');
+        const pisteBtn = document.getElementById('shellPisteModeBtn');
+        const frameToggleBtn = document.getElementById('shellFrameToggleBtn');
+        const scaleToggleBtn = document.getElementById('shellScaleToggleBtn');
+        const scaleLabel = document.getElementById('shellScaleLabel');
+        const scrollStatus = document.getElementById('shellScrollStatus');
+        const saveLogText = document.getElementById('shellSaveLogText');
+        const dimsLabel = document.getElementById('shellDimsLabel');
+
+        let orientation = 'portrait'; // 'portrait' (412x915) | 'landscape' (915x412)
+        let isPisteMode = params.get('piste') !== '0';
+        let showFrame = true;
+        let autoScale = true;
+
+        function postToIframe(message) {
+          if (iframe && iframe.contentWindow) {
+            iframe.contentWindow.postMessage(message, '*');
+          }
+        }
+
+        function applyViewportDimensions() {
+          const width = orientation === 'portrait' ? 412 : 915;
+          const height = orientation === 'portrait' ? 915 : 412;
+
+          iframe.style.width = width + 'px';
+          iframe.style.height = height + 'px';
+
+          portraitBtn.classList.toggle('shell-btn-active', orientation === 'portrait');
+          portraitBtn.classList.toggle('text-white/70', orientation !== 'portrait');
+          landscapeBtn.classList.toggle('shell-btn-active', orientation === 'landscape');
+          landscapeBtn.classList.toggle('text-white/70', orientation !== 'landscape');
+
+          updateScale();
+        }
+
+        function updateScale() {
+          const width = orientation === 'portrait' ? 412 : 915;
+          const height = orientation === 'portrait' ? 915 : 412;
+          let scale = 1;
+
+          if (autoScale) {
+            const availW = Math.max(320, shellStage.clientWidth - 48);
+            const availH = Math.max(320, window.innerHeight - 165);
+            const frameExtraW = showFrame ? 28 : 4;
+            const frameExtraH = showFrame ? 84 : 4;
+            const ratioW = availW / (width + frameExtraW);
+            const ratioH = availH / (height + frameExtraH);
+            scale = Math.min(1, ratioW, ratioH);
+          }
+
+          pixelScaleBox.style.transform = scale < 0.995 ? `scale(${scale.toFixed(3)})` : 'none';
+          const pct = Math.round(scale * 100);
+          dimsLabel.textContent = `${width}×${height} CSS px • Escala ${pct}%`;
+        }
+
+        function updateModeButtons() {
+          normalBtn.classList.toggle('shell-btn-active', !isPisteMode);
+          normalBtn.classList.toggle('text-white/70', isPisteMode);
+          pisteBtn.classList.toggle('shell-btn-cyan', isPisteMode);
+          pisteBtn.classList.toggle('text-white/70', !isPisteMode);
+          const pisteSpan = pisteBtn.querySelector('span');
+          if (pisteSpan) {
+            pisteSpan.textContent = isPisteMode ? 'Modo Pista (Activo)' : 'Modo Pista';
+          }
+        }
+
+        portraitBtn.addEventListener('click', () => {
+          orientation = 'portrait';
+          applyViewportDimensions();
+          postToIframe({ type: 'REQUEST_METRICS' });
+        });
+
+        landscapeBtn.addEventListener('click', () => {
+          orientation = 'landscape';
+          applyViewportDimensions();
+          postToIframe({ type: 'REQUEST_METRICS' });
+        });
+
+        normalBtn.addEventListener('click', () => {
+          isPisteMode = false;
+          updateModeButtons();
+          postToIframe({ type: 'SET_PISTE_MODE', value: false });
+        });
+
+        pisteBtn.addEventListener('click', () => {
+          isPisteMode = true;
+          updateModeButtons();
+          postToIframe({ type: 'SET_PISTE_MODE', value: true });
+        });
+
+        frameToggleBtn.addEventListener('click', () => {
+          showFrame = !showFrame;
+          pixelBezel.classList.toggle('no-frame', !showFrame);
+          frameToggleBtn.classList.toggle('shell-btn-active', showFrame);
+          updateScale();
+        });
+
+        scaleToggleBtn.addEventListener('click', () => {
+          autoScale = !autoScale;
+          scaleToggleBtn.classList.toggle('shell-btn-active', autoScale);
+          scaleLabel.textContent = autoScale ? 'Auto-ajustar' : 'Escala 1:1';
+          updateScale();
+        });
+
+        document.querySelectorAll('.preset-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            postToIframe({ type: 'APPLY_PRESET', preset: btn.getAttribute('data-preset') });
+          });
+        });
+
+        window.addEventListener('message', (event) => {
+          const data = event.data || {};
+          if (data.type === 'METRICS') {
+            isPisteMode = !!data.isPisteMode;
+            updateModeButtons();
+
+            const overflow = Math.max(0, Math.round(data.scrollHeight - data.clientHeight));
+            if (overflow <= 1) {
+              scrollStatus.className = 'px-2.5 py-1.5 rounded-lg border border-emerald-500/40 bg-emerald-500/10 text-emerald-300 text-[11px] font-bold flex items-center gap-1.5';
+              scrollStatus.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400"></span><span>Sin scroll ✓ (${data.clientHeight}px)</span>`;
+            } else {
+              scrollStatus.className = 'px-2.5 py-1.5 rounded-lg border border-amber-500/40 bg-amber-500/15 text-amber-300 text-[11px] font-bold flex items-center gap-1.5';
+              scrollStatus.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-400"></span><span>Scroll vertical (+${overflow}px)</span>`;
+            }
+          } else if (data.type === 'SIMULATED_SAVE') {
+            const p = data.payload;
+            saveLogText.textContent = `🧪 [SIMULADO EN CONSOLA - SIN BD] ${p.fighterAName} (${p.scoreA}) vs ${p.fighterBName} (${p.scoreB}) • Resultado: ${p.result} • Duración restante: ${p.remainingTime}`;
+          }
+        });
+
+        iframe.addEventListener('load', () => {
+          postToIframe({ type: 'SET_PISTE_MODE', value: isPisteMode });
+          postToIframe({ type: 'REQUEST_METRICS' });
+        });
+
+        window.addEventListener('resize', updateScale);
+        applyViewportDimensions();
+        updateModeButtons();
+        renderIcons();
+      }
+
+      /* =====================================================================
+         MODE B: EMBEDDED ISOLATED LIVE SCOREBOARD (?embed=1)
+         ===================================================================== */
+      function initEmbeddedPreview() {
+        document.getElementById('embedApp').classList.remove('hidden');
+
+        // Realistic Mock Fencers (Long names + all 6 saber colors in styles.css)
+        const MOCK_FENCERS = [
+          {
+            id: 'mock-1',
+            name: 'Alejandro Maximiliano de la Torre-Villanueva',
+            rank: 'Maestro',
+            color: 'cyan',
+            academy: 'Almería'
+          },
+          {
+            id: 'mock-2',
+            name: 'María Guadalupe Fernández-Castellanos',
+            rank: 'Cavaliere',
+            color: 'rose',
+            academy: 'Madrid'
+          },
+          {
+            id: 'mock-3',
+            name: 'Cristóbal Sebastián Montalvo del Castillo',
+            rank: 'Inizziato',
+            color: 'emerald',
+            academy: 'Barcelona'
+          },
+          {
+            id: 'mock-4',
+            name: 'Valentina Esperanza Rodríguez-Valderrama',
+            rank: 'Rector',
+            color: 'purple',
+            academy: 'Valencia'
+          },
+          {
+            id: 'mock-5',
+            name: 'Francisco Javier Santamaría-Hinojosa',
+            rank: 'Cavaliere',
+            color: 'amber',
+            academy: 'Sevilla'
+          },
+          {
+            id: 'mock-6',
+            name: 'Sofía Alejandra Domínguez-Benavides',
+            rank: 'Inizziato',
+            color: 'white',
+            academy: 'Almería'
+          }
+        ];
+
+        const state = {
+          fencers: MOCK_FENCERS,
+          liveFighterAId: 'mock-1',
+          liveFighterBId: 'mock-2',
+          liveScoreA: 2,
+          liveScoreB: 2,
+          timerBaseSeconds: 90,
+          timerSeconds: 90,
+          timerRunning: false,
+          timerStarted: false,
+          timerInterval: null,
+          isSoundEnabled: true,
+          isPisteMode: params.get('piste') !== '0'
+        };
+
+        const selA = document.getElementById('liveFighterASelect');
+        const selB = document.getElementById('liveFighterBSelect');
+
+        function getSaberColorName(color) {
+          switch (color) {
+            case 'cyan': return 'Azul';
+            case 'emerald': return 'Verde';
+            case 'amber': return 'Amarillo / Ámbar';
+            case 'purple': return 'Púrpura';
+            case 'rose': return 'Rojo';
+            case 'white': return 'Blanco / Plata';
+            default: return color || 'Azul';
+          }
+        }
+
+        function getInitials(name) {
+          return String(name || '')
+            .trim()
+            .split(/\s+/)
+            .slice(0, 2)
+            .map(w => w[0] || '')
+            .join('')
+            .toUpperCase() || '?';
+        }
+
+        function getFencerAvatarHtml(fencer, size = 'w-10 h-10', borderGlow = true) {
+          if (!fencer) {
+            return `<div class="${size} rounded-full bg-atlasSurface border border-atlasBorder flex items-center justify-center font-bold text-xs text-white/70">?</div>`;
+          }
+          const ringColor = fencer.color || 'cyan';
+          const ringClass = borderGlow ? `border-2 saber-ring-${ringColor}` : 'border border-atlasBorder';
+          const initials = getInitials(fencer.name);
+          return `
+            <div class="${size} rounded-full ${ringClass} bg-atlasSurface flex items-center justify-center font-bold text-white text-xs shrink-0 select-none">
+              ${initials}
+            </div>
+          `;
+        }
+
+        function showToast(message, tone = 'emerald') {
+          const container = document.getElementById('toastContainer');
+          if (!container) return;
+          const toneClasses = {
+            emerald: 'bg-emerald-950/95 border-emerald-500/60 text-emerald-200',
+            amber: 'bg-amber-950/95 border-amber-500/60 text-amber-200',
+            rose: 'bg-rose-950/95 border-rose-500/60 text-rose-200',
+            cyan: 'bg-cyan-950/95 border-cyan-500/60 text-cyan-200'
+          };
+          const el = document.createElement('div');
+          el.className = `pointer-events-auto px-3.5 py-2.5 rounded-xl border text-xs font-semibold shadow-2xl animate-fadeIn max-w-[300px] ${toneClasses[tone] || toneClasses.emerald}`;
+          el.textContent = message;
+          container.appendChild(el);
+          setTimeout(() => {
+            el.remove();
+          }, 3200);
+        }
+
+        function playBeep(freq = 600, duration = 0.15) {
+          if (!state.isSoundEnabled) return;
+          try {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (!AudioCtx) return;
+            const ctx = new AudioCtx();
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, ctx.currentTime);
+            gain.gain.setValueAtTime(0.1, ctx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + duration);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start();
+            osc.stop(ctx.currentTime + duration);
+          } catch (e) {}
+        }
+
+        function reportMetrics() {
+          if (window.parent && window.parent !== window) {
+            requestAnimationFrame(() => {
+              const docEl = document.documentElement;
+              window.parent.postMessage({
+                type: 'METRICS',
+                scrollHeight: docEl.scrollHeight,
+                clientHeight: docEl.clientHeight,
+                isPisteMode: state.isPisteMode
+              }, '*');
+            });
+          }
+        }
+
+        function renderSelectOptions() {
+          selA.innerHTML = `<option value="">-- Tirador Alfa (Lado Azul) --</option>` +
+            state.fencers.map(f => `<option value="${f.id}">${f.name} (${f.rank})</option>`).join('');
+          selB.innerHTML = `<option value="">-- Tirador Beta (Lado Ámbar/Rojo) --</option>` +
+            state.fencers.map(f => `<option value="${f.id}">${f.name} (${f.rank})</option>`).join('');
+
+          selA.value = state.liveFighterAId;
+          selB.value = state.liveFighterBId;
+        }
+
+        function updateFightersUI() {
+          state.liveFighterAId = selA.value;
+          state.liveFighterBId = selB.value;
+
+          const fA = state.fencers.find(f => f.id === state.liveFighterAId);
+          const fB = state.fencers.find(f => f.id === state.liveFighterBId);
+
+          document.getElementById('liveFighterAName').textContent = fA ? fA.name : 'Tirador Alfa';
+          document.getElementById('liveFighterARank').textContent = fA ? `${fA.rank} • Sable ${getSaberColorName(fA.color)}` : 'Seleccionar alumno';
+          document.getElementById('liveAvatarContainerA').innerHTML = getFencerAvatarHtml(fA, 'w-10 h-10', true);
+
+          document.getElementById('liveFighterBName').textContent = fB ? fB.name : 'Tirador Beta';
+          document.getElementById('liveFighterBRank').textContent = fB ? `${fB.rank} • Sable ${getSaberColorName(fB.color)}` : 'Seleccionar alumno';
+          document.getElementById('liveAvatarContainerB').innerHTML = getFencerAvatarHtml(fB, 'w-10 h-10', true);
+
+          updateOutcomeBanner();
+          reportMetrics();
+        }
+
+        function updateScoreDisplays() {
+          document.getElementById('liveScoreADisplay').textContent = state.liveScoreA;
+          document.getElementById('liveScoreBDisplay').textContent = state.liveScoreB;
+          updateOutcomeBanner();
+          reportMetrics();
+        }
+
+        function updateOutcomeBanner() {
+          const banner = document.getElementById('liveOutcomeBanner');
+          if (!banner) return;
+          const fA = state.fencers.find(f => f.id === state.liveFighterAId);
+          const fB = state.fencers.find(f => f.id === state.liveFighterBId);
+          const nameA = fA ? fA.name : 'Tirador Alfa';
+          const nameB = fB ? fB.name : 'Tirador Beta';
+          const sA = state.liveScoreA;
+          const sB = state.liveScoreB;
+
+          if (sA > sB) {
+            banner.className = 'w-full p-2.5 rounded-xl border text-xs font-bold transition-all bg-cyan-500/10 border-cyan-500/40 text-cyan-300 flex items-center justify-center gap-2';
+            banner.innerHTML = `<i data-lucide="award" class="w-4 h-4 text-cyan-400 shrink-0"></i><span class="truncate">Victoria para ${nameA} (+${sA - sB}) &bull; [${sA} - ${sB}]</span>`;
+          } else if (sB > sA) {
+            banner.className = 'w-full p-2.5 rounded-xl border text-xs font-bold transition-all bg-amber-500/10 border-amber-500/40 text-amber-300 flex items-center justify-center gap-2';
+            banner.innerHTML = `<i data-lucide="award" class="w-4 h-4 text-amber-400 shrink-0"></i><span class="truncate">Victoria para ${nameB} (+${sB - sA}) &bull; [${sA} - ${sB}]</span>`;
+          } else {
+            banner.className = 'w-full p-2.5 rounded-xl border text-xs font-bold transition-all bg-atlasSurface border-atlasBorder text-white/80 flex items-center justify-center gap-2';
+            banner.innerHTML = `<i data-lucide="scale" class="w-4 h-4 text-white/70 shrink-0"></i><span>Empate Técnico &bull; [${sA} - ${sB}]</span>`;
+          }
+          renderIcons();
+        }
+
+        function updateTimerDisplay() {
+          const display = document.getElementById('liveTimerDisplay');
+          const statusText = document.getElementById('liveTimerStatusText');
+          const toggleBtn = document.getElementById('liveTimerToggleBtn');
+          const icon = document.getElementById('liveTimerIcon');
+          const label = document.getElementById('liveTimerActionLabel');
+          const finishBtn = document.getElementById('liveFinishAndSaveBtn');
+
+          if (finishBtn) finishBtn.disabled = state.timerRunning;
+          ['liveBtnScoreADec', 'liveBtnScoreAInc', 'liveBtnScoreBDec', 'liveBtnScoreBInc'].forEach(id => {
+            const btn = document.getElementById(id);
+            if (btn) btn.disabled = state.timerRunning;
+          });
+
+          const mins = Math.floor(state.timerSeconds / 60);
+          const secs = state.timerSeconds % 60;
+          display.textContent = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+          display.classList.toggle('timer-critical', state.timerSeconds <= 10 && state.timerSeconds > 0);
+
+          if (state.timerRunning) {
+            label.textContent = 'Pausar';
+            toggleBtn.className = 'w-full py-2.5 px-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-black font-display font-black text-xs uppercase tracking-wider flex items-center justify-center gap-1.5 shadow-lg shadow-amber-500/20 active:scale-95 transition-all';
+            icon.setAttribute('data-lucide', 'pause');
+            statusText.textContent = 'Combate en curso';
+            statusText.className = 'text-[11px] font-semibold text-emerald-400 mt-1';
+          } else {
+            label.textContent = state.timerSeconds === 0 ? 'Reiniciar' : 'Iniciar';
+            toggleBtn.className = 'w-full py-2.5 px-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-black font-display font-black text-xs uppercase tracking-wider flex items-center justify-center gap-1.5 shadow-lg shadow-emerald-500/20 active:scale-95 transition-all';
+            icon.setAttribute('data-lucide', 'play');
+            if (state.timerSeconds === 0) {
+              statusText.textContent = '¡Tiempo agotado!';
+              statusText.className = 'text-[11px] font-bold text-rose-400 mt-1';
+            } else if (state.timerStarted) {
+              statusText.textContent = 'Combate en pausa';
+              statusText.className = 'text-[11px] font-semibold text-amber-400 mt-1';
+            } else {
+              statusText.textContent = 'Listo para iniciar';
+              statusText.className = 'text-[11px] font-semibold text-white/70 mt-1';
+            }
+          }
+          renderIcons();
+        }
+
+        function startTimer() {
+          if (state.timerInterval) clearInterval(state.timerInterval);
+          if (state.timerSeconds === 0) {
+            state.timerSeconds = state.timerBaseSeconds;
+          }
+          state.timerRunning = true;
+          state.timerStarted = true;
+          playBeep(750, 0.15);
+          updateTimerDisplay();
+
+          state.timerInterval = setInterval(() => {
+            if (state.timerSeconds > 0) {
+              state.timerSeconds--;
+              if (state.timerSeconds <= 5 && state.timerSeconds > 0) {
+                playBeep(600, 0.08);
+              }
+              if (state.timerSeconds === 0) {
+                pauseTimer();
+                playBeep(880, 0.25);
+                showToast('🔔 ¡Tiempo de asalto finalizado!', 'rose');
+              } else {
+                updateTimerDisplay();
+              }
+            } else {
+              pauseTimer();
+            }
+          }, 1000);
+        }
+
+        function pauseTimer() {
+          if (state.timerInterval) {
+            clearInterval(state.timerInterval);
+            state.timerInterval = null;
+          }
+          state.timerRunning = false;
+          updateTimerDisplay();
+        }
+
+        function resetTimer() {
+          pauseTimer();
+          state.timerStarted = false;
+          state.timerSeconds = state.timerBaseSeconds;
+          updateTimerDisplay();
+          playBeep(500, 0.1);
+        }
+
+        function setPisteMode(active) {
+          state.isPisteMode = !!active;
+          document.body.classList.toggle('piste-mode', state.isPisteMode);
+          const icon = document.getElementById('liveFullscreenIcon');
+          const label = document.getElementById('liveFullscreenLabel');
+          if (state.isPisteMode) {
+            if (icon) icon.setAttribute('data-lucide', 'minimize');
+            if (label) label.textContent = 'Salir Pista';
+          } else {
+            if (icon) icon.setAttribute('data-lucide', 'maximize');
+            if (label) label.textContent = 'Modo Pista';
+          }
+          renderIcons();
+          reportMetrics();
+        }
+
+        function simulateFinishAndSave() {
+          if (state.timerRunning) {
+            showToast('Pausa el cronómetro antes de finalizar el combate', 'amber');
+            return;
+          }
+          const fA = state.fencers.find(f => f.id === state.liveFighterAId);
+          const fB = state.fencers.find(f => f.id === state.liveFighterBId);
+          if (!fA || !fB) {
+            showToast('Selecciona a ambos tiradores antes de simular', 'amber');
+            return;
+          }
+          if (fA.id === fB.id) {
+            showToast('Selecciona dos tiradores distintos', 'rose');
+            return;
+          }
+
+          const mins = String(Math.floor(state.timerSeconds / 60)).padStart(2, '0');
+          const secs = String(state.timerSeconds % 60).padStart(2, '0');
+          const result = state.liveScoreA > state.liveScoreB
+            ? `VICTORIA ${fA.name}`
+            : state.liveScoreB > state.liveScoreA
+              ? `VICTORIA ${fB.name}`
+              : 'EMPATE TÉCNICO';
+
+          const payload = {
+            simulated: true,
+            persistedToDatabase: false,
+            fighterAId: fA.id,
+            fighterAName: fA.name,
+            fighterBId: fB.id,
+            fighterBName: fB.name,
+            scoreA: state.liveScoreA,
+            scoreB: state.liveScoreB,
+            result,
+            remainingTime: `${mins}:${secs}`,
+            timestamp: new Date().toISOString()
+          };
+
+          console.log('[PREVIEW MOCK] Combate simulado (NO guardado en BD):', payload);
+          playBeep(880, 0.18);
+          showToast(`🧪 [SIMULADO] ${fA.name.split(' ')[0]} ${state.liveScoreA} - ${state.liveScoreB} ${fB.name.split(' ')[0]} (solo consola, sin BD)`, 'emerald');
+
+          if (window.parent && window.parent !== window) {
+            window.parent.postMessage({ type: 'SIMULATED_SAVE', payload }, '*');
+          }
+        }
+
+        // Event bindings
+        selA.addEventListener('change', updateFightersUI);
+        selB.addEventListener('change', updateFightersUI);
+
+        document.getElementById('liveBtnScoreADec').addEventListener('click', () => {
+          if (state.timerRunning) return;
+          state.liveScoreA = Math.max(0, state.liveScoreA - 1);
+          playBeep(380, 0.08);
+          updateScoreDisplays();
+        });
+        document.getElementById('liveBtnScoreAInc').addEventListener('click', () => {
+          if (state.timerRunning) return;
+          state.liveScoreA += 1;
+          playBeep(520, 0.08);
+          updateScoreDisplays();
+        });
+        document.getElementById('liveBtnScoreBDec').addEventListener('click', () => {
+          if (state.timerRunning) return;
+          state.liveScoreB = Math.max(0, state.liveScoreB - 1);
+          playBeep(380, 0.08);
+          updateScoreDisplays();
+        });
+        document.getElementById('liveBtnScoreBInc').addEventListener('click', () => {
+          if (state.timerRunning) return;
+          state.liveScoreB += 1;
+          playBeep(520, 0.08);
+          updateScoreDisplays();
+        });
+
+        document.getElementById('liveTimerToggleBtn').addEventListener('click', () => {
+          if (state.timerRunning) {
+            pauseTimer();
+            playBeep(450, 0.1);
+          } else {
+            startTimer();
+          }
+        });
+        document.getElementById('liveTimerResetBtn').addEventListener('click', resetTimer);
+        document.getElementById('liveTimerAdd30Btn').addEventListener('click', () => {
+          state.timerSeconds += 30;
+          updateTimerDisplay();
+          reportMetrics();
+        });
+
+        document.getElementById('liveSoundToggleBtn').addEventListener('click', () => {
+          state.isSoundEnabled = !state.isSoundEnabled;
+          const icon = document.getElementById('liveSoundIcon');
+          if (icon) icon.setAttribute('data-lucide', state.isSoundEnabled ? 'volume-2' : 'volume-x');
+          renderIcons();
+          showToast(state.isSoundEnabled ? '🔊 Sonido activado' : '🔇 Sonido silenciado', 'cyan');
+        });
+
+        document.getElementById('liveFullscreenBtn').addEventListener('click', () => {
+          setPisteMode(!state.isPisteMode);
+          if (state.isPisteMode) {
+            showToast('🏟️ Modo Pista Activo (preview local)', 'cyan');
+          }
+        });
+
+        document.getElementById('liveFinishAndSaveBtn').addEventListener('click', simulateFinishAndSave);
+
+        document.querySelectorAll('[data-mock-tab]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const tab = btn.getAttribute('data-mock-tab');
+            if (tab !== 'En Directo') {
+              showToast(`Vista aislada: solo está activo el Marcador en Directo (${tab} deshabilitado)`, 'amber');
+            }
+          });
+        });
+
+        // Listen for commands from Desktop Simulator Shell
+        window.addEventListener('message', (event) => {
+          const data = event.data || {};
+          if (data.type === 'SET_PISTE_MODE') {
+            setPisteMode(!!data.value);
+          } else if (data.type === 'REQUEST_METRICS') {
+            reportMetrics();
+          } else if (data.type === 'APPLY_PRESET') {
+            pauseTimer();
+            state.timerStarted = false;
+            state.timerSeconds = 90;
+            if (data.preset === 'tie') {
+              state.liveFighterAId = 'mock-1';
+              state.liveFighterBId = 'mock-2';
+              state.liveScoreA = 2;
+              state.liveScoreB = 2;
+            } else if (data.preset === 'alfa') {
+              state.liveFighterAId = 'mock-3';
+              state.liveFighterBId = 'mock-4';
+              state.liveScoreA = 4;
+              state.liveScoreB = 1;
+            } else if (data.preset === 'beta') {
+              state.liveFighterAId = 'mock-5';
+              state.liveFighterBId = 'mock-6';
+              state.liveScoreA = 1;
+              state.liveScoreB = 3;
+            } else {
+              state.liveFighterAId = 'mock-1';
+              state.liveFighterBId = 'mock-2';
+              state.liveScoreA = 0;
+              state.liveScoreB = 0;
+            }
+            selA.value = state.liveFighterAId;
+            selB.value = state.liveFighterBId;
+            updateFightersUI();
+            updateScoreDisplays();
+            updateTimerDisplay();
+          }
+        });
+
+        window.addEventListener('resize', reportMetrics);
+
+        // Initial render (Modo Pista active by default unless ?piste=0)
+        renderSelectOptions();
+        updateFightersUI();
+        updateScoreDisplays();
+        updateTimerDisplay();
+        setPisteMode(state.isPisteMode);
+        renderIcons();
+        reportMetrics();
+      }
+
+      function renderIcons() {
+        if (window.lucide && typeof window.lucide.createIcons === 'function') {
+          try {
+            window.lucide.createIcons();
+          } catch (e) {}
+        }
+      }
+    })();
+  </script>
+</body>
+</html>
