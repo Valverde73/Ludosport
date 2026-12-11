@@ -192,10 +192,12 @@ app.adjustLiveCard('B', 'blancas', 1);
 assert.strictEqual(app.liveCardsB.blancas, 0, 'Cards must be blocked while timer is running');
 app.timerRunning = false;
 
-// Reset clears cards
+// Reset clears cards and OH scores
 app.resetLiveTimer();
 assert.deepStrictEqual(app.liveCardsA, { blancas: 0, amarillas: 0 });
 assert.deepStrictEqual(app.liveCardsB, { blancas: 0, amarillas: 0 });
+assert.strictEqual(app.liveScoreA, 0, 'Reset must clear OH score A');
+assert.strictEqual(app.liveScoreB, 0, 'Reset must clear OH score B');
 console.log('✓ 3. Live card logic (White/Yellow/+1 OH rival/Undo/Timer guard/Reset) verified');
 
 // 4. finishAndSaveLiveCombat saves null when 0 cards and JSONB when cards exist

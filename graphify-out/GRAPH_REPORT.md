@@ -1,17 +1,17 @@
 # Graph Report - LudoSport  (2026-12-11)
 
 ## Corpus Check
-- 25 files · ~147,321 words
+- 25 files · ~147,372 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 4 file(s) not represented in the graph (top: (none) 1, .gs 1, .toml 1)
 
 ## Summary
-- 715 nodes · 1002 edges · 43 communities (14 shown, 29 thin omitted)
+- 715 nodes · 1003 edges · 43 communities (14 shown, 29 thin omitted)
 - Extraction: 100% EXTRACTED · 0% INFERRED · 0% AMBIGUOUS · INFERRED: 1 edges (avg confidence: 0.85)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `c41e06aa`
+- Built from commit: `84257fcb`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -62,9 +62,9 @@
 3. `MockElement` - 11 edges
 4. `MockElement` - 10 edges
 5. `TestFencerAcademySupabaseSync` - 10 edges
-6. `TestResponsiveLayout` - 9 edges
-7. `TestR1NameWrappingAdversarial` - 9 edges
-8. `TestScoreButtonsTimerContracts` - 9 edges
+6. `TestR1NameWrappingAdversarial` - 9 edges
+7. `TestScoreButtonsTimerContracts` - 9 edges
+8. `TestResponsiveLayout` - 9 edges
 9. `TestR2OfficialTimerLogic` - 9 edges
 10. `ClassListMock` - 8 edges
 
@@ -142,7 +142,7 @@ _Questions this graph is uniquely positioned to answer:_
 - **Why does `TestFencerAcademySupabaseSync` connect `TestFencerAcademySupabaseSync` to `test_challenger_marcador_ui.py`?**
   _High betweenness centrality (0.022) - this node is a cross-community bridge._
 - **Should `LudoSportApp` be split into smaller, more focused modules?**
-  _Cohesion score 0.07069320521619767 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.07092198581560284 - nodes in this community are weakly interconnected._
 - **Why does `TestR1NameWrappingAdversarial` connect `TestR1NameWrappingAdversarial` to `test_challenger_marcador_ui.py`?**
   _High betweenness centrality (0.019) - this node is a cross-community bridge._
 - **Should `test_challenger_marcador_ui.py` be split into smaller, more focused modules?**

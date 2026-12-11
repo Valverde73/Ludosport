@@ -2732,8 +2732,17 @@ class LudoSportApp {
     this.pauseLiveTimer();
     this.timerStarted = false;
     this.timerSeconds = Math.max(90, this.timerBaseSeconds || 90);
+    this.liveScoreA = 0;
+    this.liveScoreB = 0;
+    const dispA = document.getElementById('liveScoreADisplay');
+    const dispB = document.getElementById('liveScoreBDisplay');
+    if (dispA) dispA.textContent = '0';
+    if (dispB) dispB.textContent = '0';
     if (typeof this.resetLiveCards === 'function') {
       this.resetLiveCards();
+    }
+    if (typeof this.updateLiveOutcomeBanner === 'function') {
+      this.updateLiveOutcomeBanner();
     }
     this.updateLiveTimerDisplay();
     this.playBeep(500, 0.1);
