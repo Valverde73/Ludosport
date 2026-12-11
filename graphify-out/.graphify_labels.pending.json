@@ -23,7 +23,7 @@
   "21": "TestFencerAcademySupabaseSync",
   "22": "TestTableRenderingStressHarness",
   "23": "TestR1ShooterCardWrapping",
-  "24": "TestR6TactileHitAreas",
+  "24": "test_challenger_marcador_ui.js",
   "25": "test_challenger_marcador_ui.py",
   "26": "TestR1NameWrappingAdversarial",
   "27": "TestR4VisualHierarchyAdversarial",
@@ -40,5 +40,6 @@
   "38": "getOrCreateMockElement",
   "39": "TestAdversarialEdgeCases",
   "40": "TestFencerAcademyModalUI",
+  "41": "TestResponsiveLayout",
   "82": "config.js"
 }

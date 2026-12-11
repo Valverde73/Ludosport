@@ -66,6 +66,16 @@ class TestResponsiveLayout(unittest.TestCase):
         self.assertIn("podium-card podium-silver min-w-0 overflow-hidden", self.js)
         self.assertIn("badge-card relative min-w-0 max-w-full", self.js)
 
+    def test_piste_mode_prevents_vertical_collapse_and_overlap(self):
+        portrait_block = self.css.split("@media (max-width: 767px) and (orientation: portrait)")[1]
+        self.assertNotIn("max-height: 100dvh", portrait_block)
+        self.assertIn("grid-template-rows: auto minmax(auto, 1fr) auto !important;", portrait_block)
+        self.assertIn("flex: 1 0 auto !important;", portrait_block)
+        self.assertIn("min-height: auto !important;", portrait_block)
+        score_panel = portrait_block.split("body.piste-mode .live-score-panel {")[1].split("}")[0]
+        self.assertIn("flex: 1 0 auto !important;", score_panel)
+        self.assertNotIn("min-height: 0", score_panel)
+
 
 if __name__ == "__main__":
     unittest.main()
