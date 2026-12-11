@@ -1,8 +1,16 @@
 /* Custom LudoSport Arena Styles */
 
-* {
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
   -webkit-tap-highlight-color: transparent;
   touch-action: manipulation;
+}
+
+html {
+  max-width: 100%;
+  overflow-x: clip;
 }
 
 body {
@@ -11,6 +19,225 @@ body {
   background-image: 
     radial-gradient(circle at 50% 0%, rgba(211, 115, 43, 0.08) 0%, transparent 60%);
   background-attachment: fixed;
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+header,
+main,
+nav,
+section,
+article,
+aside {
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+main,
+.tab-content {
+  width: 100%;
+  min-width: 0;
+}
+
+img,
+svg,
+video,
+canvas {
+  max-width: 100%;
+}
+
+input,
+select,
+textarea,
+button {
+  max-width: 100%;
+}
+
+/* Responsive Header & Brand Sizing */
+.app-header-brand-title {
+  font-size: clamp(0.85rem, 3.6vw, 1rem);
+  line-height: 1.1;
+}
+
+.app-header-brand-subtitle {
+  font-size: clamp(0.56rem, 2.3vw, 0.625rem);
+  line-height: 1.2;
+}
+
+@media (max-width: 639px) {
+  .app-header-actions {
+    width: 100%;
+    justify-content: flex-start;
+    gap: 0.375rem;
+  }
+
+  #testModeToggleBtn,
+  #monthSelectorBtn,
+  #adminAuthBtn {
+    font-size: clamp(0.68rem, 2.8vw, 0.75rem);
+    padding: 0.25rem 0.5rem;
+    white-space: nowrap;
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  #monthDropdown {
+    left: 0;
+    right: auto;
+    max-width: calc(100vw - 1.5rem);
+  }
+}
+
+/* Table Horizontal Scroll Containment */
+.ranking-table-scroll {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Duel Scoreboard Responsive Grid & Inputs */
+.duel-score-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.duel-score-card {
+  min-width: 0;
+  max-width: 100%;
+}
+
+@media (max-width: 420px) {
+  #btnScoreADec,
+  #btnScoreAInc,
+  #btnScoreBDec,
+  #btnScoreBInc {
+    width: clamp(28px, 8.5vw, 36px);
+    height: clamp(28px, 8.5vw, 36px);
+    font-size: 1rem;
+  }
+
+  #scoreAInput,
+  #scoreBInput {
+    width: clamp(38px, 12vw, 56px);
+    height: clamp(36px, 10vw, 44px);
+    font-size: clamp(1.1rem, 4.5vw, 1.5rem);
+  }
+}
+
+/* Live Scoreboard Grid & Fluid Sizing (Normal Mode) */
+.live-fighters-bar > *,
+.live-arena-grid > *,
+.live-corner-card,
+.live-center-console,
+.live-timer-box,
+.live-cards-row > *,
+.live-card-chip {
+  min-width: 0;
+  max-width: 100%;
+}
+
+@media (min-width: 768px) {
+  body:not(.piste-mode) .live-arena-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr) minmax(0, 1fr);
+    gap: 0.75rem;
+  }
+
+  body:not(.piste-mode) .live-corner-card {
+    padding: 0.75rem;
+  }
+
+  body:not(.piste-mode) .live-center-console {
+    padding: 0.75rem;
+  }
+
+  body:not(.piste-mode) .live-timer-box {
+    padding: 0.625rem;
+  }
+
+  body:not(.piste-mode) #liveScoreADisplay,
+  body:not(.piste-mode) #liveScoreBDisplay {
+    font-size: clamp(3.25rem, 7vw, 5.5rem);
+    line-height: 1;
+  }
+
+  body:not(.piste-mode) #liveTimerDisplay {
+    font-size: clamp(2rem, 4.5vw, 3.25rem);
+    line-height: 1.05;
+  }
+
+  body:not(.piste-mode) #liveTimerResetBtn,
+  body:not(.piste-mode) #liveTimerAdd30Btn {
+    padding-left: 0.35rem;
+    padding-right: 0.35rem;
+    font-size: 0.7rem;
+  }
+
+  body:not(.piste-mode) .live-card-chip > button:first-child {
+    min-width: 0;
+    padding-left: 0.25rem;
+    padding-right: 0.25rem;
+  }
+
+  body:not(.piste-mode) .live-card-chip > button:last-child {
+    min-width: 22px;
+    padding-left: 0.25rem;
+    padding-right: 0.25rem;
+  }
+}
+
+@media (max-width: 767px) {
+  body:not(.piste-mode) #liveScoreADisplay,
+  body:not(.piste-mode) #liveScoreBDisplay {
+    font-size: clamp(3.75rem, 18vw, 5rem);
+    line-height: 1;
+  }
+
+  body:not(.piste-mode) #liveTimerDisplay {
+    font-size: clamp(2.5rem, 12vw, 3.5rem);
+    line-height: 1.05;
+  }
+}
+
+/* Non-Piste Landscape Mobile */
+@media (orientation: landscape) and (max-height: 550px) and (min-width: 560px) {
+  body:not(.piste-mode) .live-fighters-bar {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  body:not(.piste-mode) .live-arena-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr) minmax(0, 1fr);
+  }
+}
+
+/* Bottom Nav & Profile Modal Responsive Containment */
+nav {
+  padding-bottom: max(0.375rem, env(safe-area-inset-bottom, 0px));
+}
+
+nav .nav-tab {
+  min-width: 0;
+}
+
+@media (max-width: 420px) {
+  nav .nav-tab {
+    padding-left: 0.2rem;
+    padding-right: 0.2rem;
+  }
+
+  nav .nav-tab span {
+    font-size: 9px;
+    line-height: 1.1;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 360px) {
+  #fencerProfileModal .profile-stats-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 /* Animations */
@@ -120,9 +347,26 @@ input[type=number] {
 }
 
 /* Podium Styling */
+#podiumContainer {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
 .podium-card {
   position: relative;
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
   transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+@media (max-width: 400px) {
+  #podiumContainer {
+    gap: 0.375rem;
+  }
+
+  .podium-card {
+    padding: 0.5rem 0.35rem;
+  }
 }
 
 .podium-card:hover {
@@ -281,13 +525,41 @@ body.piste-mode #tab-live {
   display: block !important;
 }
 
+@media (min-width: 768px) {
+  body.piste-mode .live-fighters-bar {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  body.piste-mode .live-arena-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+
 /* Landscape Mobile Tweaks for Refereeing */
 @media (orientation: landscape) and (max-height: 550px) {
+  html:has(body.piste-mode),
+  body.piste-mode {
+    height: 100dvh !important;
+    max-height: 100dvh !important;
+    overflow: hidden !important;
+  }
   body.piste-mode main {
+    height: 100dvh !important;
     padding: 0.35rem 0.5rem !important;
+    display: flex !important;
+    flex-direction: column !important;
+    overflow: hidden !important;
+  }
+  body.piste-mode #tab-live {
+    display: flex !important;
+    flex-direction: column !important;
+    height: 100% !important;
+    min-height: 0 !important;
+    overflow: hidden !important;
   }
   body.piste-mode .live-arbiter-header {
     margin: 0 0 0.25rem 0 !important;
+    flex-shrink: 0 !important;
   }
   body.piste-mode .live-arbiter-header h2 {
     font-size: 0.95rem !important;
@@ -295,21 +567,39 @@ body.piste-mode #tab-live {
   body.piste-mode .live-arbiter-subtitle {
     display: none !important;
   }
-  #liveArenaContainer {
+  body.piste-mode #liveArenaContainer {
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    overflow: hidden !important;
     padding: 0.45rem !important;
   }
   body.piste-mode .live-fighters-bar {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
     padding: 0.35rem 0.5rem !important;
     margin-bottom: 0.4rem !important;
     gap: 0.5rem !important;
+    flex-shrink: 0 !important;
   }
   body.piste-mode #liveFighterASelect,
   body.piste-mode #liveFighterBSelect {
     padding: 0.3rem 0.5rem !important;
+    min-width: 0 !important;
   }
   body.piste-mode .live-arena-grid {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr) minmax(0, 1fr) !important;
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
     gap: 0.5rem !important;
     align-items: stretch !important;
+  }
+  body.piste-mode .live-corner-card,
+  body.piste-mode .live-center-console {
+    min-width: 0 !important;
+    min-height: 0 !important;
   }
   .live-corner-card {
     padding: 0.45rem !important;
@@ -325,9 +615,9 @@ body.piste-mode #tab-live {
   body.piste-mode .live-score-panel {
     margin: 0.15rem 0 !important;
   }
-  #liveScoreADisplay,
-  #liveScoreBDisplay {
-    font-size: 3.25rem !important;
+  body.piste-mode #liveScoreADisplay,
+  body.piste-mode #liveScoreBDisplay {
+    font-size: clamp(2.25rem, 9vh, 3.25rem) !important;
     line-height: 1 !important;
   }
   body.piste-mode .live-cards-row {
@@ -335,10 +625,12 @@ body.piste-mode #tab-live {
   }
   body.piste-mode .live-card-chip > button:first-child {
     min-height: 28px !important;
-    padding: 2px 6px !important;
+    min-width: 0 !important;
+    padding: 2px 4px !important;
   }
   body.piste-mode .live-score-controls {
     margin-top: 0.25rem !important;
+    grid-template-columns: minmax(48px, 1fr) minmax(48px, 1fr) !important;
   }
   body.piste-mode #liveBtnScoreADec,
   body.piste-mode #liveBtnScoreAInc,
@@ -354,8 +646,8 @@ body.piste-mode #tab-live {
   body.piste-mode .live-timer-box {
     padding: 0.4rem !important;
   }
-  #liveTimerDisplay {
-    font-size: 2.35rem !important;
+  body.piste-mode #liveTimerDisplay {
+    font-size: clamp(1.75rem, 8vh, 2.35rem) !important;
     line-height: 1 !important;
   }
   body.piste-mode .live-timer-box .mt-3 {
@@ -406,6 +698,8 @@ body.piste-mode #tab-live {
 .badge-card {
   position: relative;
   z-index: 1;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .badge-card:hover,
@@ -423,8 +717,9 @@ body.piste-mode #tab-live {
   pointer-events: none;
   transition: opacity 0.2s cubic-bezier(0.16, 1, 0.3, 1), transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
   white-space: normal;
-  min-width: 200px;
-  max-width: 280px;
+  min-width: 0;
+  width: max-content;
+  max-width: min(260px, calc(100vw - 2rem));
   box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.7), 0 8px 10px -6px rgba(0, 0, 0, 0.5);
 }
 
@@ -443,6 +738,9 @@ body.piste-mode #tab-live {
 @media (max-width: 640px) {
   .badge-tooltip {
     left: 0;
+    right: 0;
+    width: auto;
+    max-width: 100%;
     transform: translateY(-6px);
   }
   .badge-card:hover .badge-tooltip,
@@ -550,7 +848,7 @@ body:not(.piste-mode) {
 /* ==========================================================================
    Modo Pista Portrait (<= 767px): Compact 100dvh Zero-Scroll CSS Grid Layout
    ========================================================================== */
-@media (max-width: 767px) {
+@media (max-width: 767px) and (orientation: portrait) {
   html:has(body.piste-mode),
   body.piste-mode {
     height: 100dvh !important;
@@ -609,7 +907,7 @@ body:not(.piste-mode) {
   /* Compact 2-column fighter selectors row */
   body.piste-mode .live-fighters-bar {
     display: grid !important;
-    grid-template-columns: 1fr 1fr !important;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
     gap: 8px !important;
     padding: 6px !important;
     margin: 0 !important;
@@ -631,7 +929,7 @@ body:not(.piste-mode) {
   /* 2-col CSS Grid: Timer (top) -> Alfa & Beta side-by-side -> Bottom actions */
   body.piste-mode .live-arena-grid {
     display: grid !important;
-    grid-template-columns: 1fr 1fr !important;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
     grid-template-rows: auto 1fr auto !important;
     grid-template-areas:
       "timer timer"
@@ -655,7 +953,7 @@ body:not(.piste-mode) {
   }
 
   body.piste-mode #liveTimerDisplay {
-    font-size: 3.5rem !important;
+    font-size: clamp(2.25rem, 11vw, 3.5rem) !important;
     line-height: 1.05 !important;
   }
 
@@ -753,7 +1051,7 @@ body:not(.piste-mode) {
 
   body.piste-mode #liveScoreADisplay,
   body.piste-mode #liveScoreBDisplay {
-    font-size: 5rem !important;
+    font-size: clamp(3rem, 16vw, 5rem) !important;
     line-height: 1 !important;
     margin-bottom: 6px !important;
   }
@@ -774,19 +1072,25 @@ body:not(.piste-mode) {
     gap: 6px !important;
   }
 
+  body.piste-mode .live-card-chip {
+    min-width: 0 !important;
+  }
+
   body.piste-mode .live-card-chip > button:first-child {
     min-height: 36px !important;
-    padding: 2px 4px !important;
+    min-width: 0 !important;
+    gap: 3px !important;
+    padding: 2px 3px !important;
   }
 
   body.piste-mode .live-card-chip > button:last-child {
-    min-width: 24px !important;
-    padding: 0 4px !important;
+    min-width: 20px !important;
+    padding: 0 2px !important;
   }
 
   body.piste-mode .live-score-controls {
     display: grid !important;
-    grid-template-columns: 1fr 1.5fr !important;
+    grid-template-columns: minmax(48px, 1fr) minmax(48px, 1.5fr) !important;
     gap: 6px !important;
     margin-top: 0 !important;
     width: 100% !important;

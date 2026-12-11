@@ -369,7 +369,7 @@ class LudoSportApp {
       if (banner) banner.classList.remove('hidden');
 
       if (headerBtn) {
-        headerBtn.className = 'flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold border transition-all border-amber-500/60 bg-amber-500/15 text-amber-300 shadow-sm shadow-amber-500/20';
+        headerBtn.className = 'flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold border transition-all border-amber-500/60 bg-amber-500/15 text-amber-300 shadow-sm shadow-amber-500/20 min-w-0 max-w-full shrink-0';
       }
       if (navLabel) navLabel.textContent = 'Pruebas';
 
@@ -377,13 +377,13 @@ class LudoSportApp {
         switchBall.className = 'inline-block h-4 w-4 transform rounded-full bg-amber-400 transition-transform translate-x-6';
       }
       if (switchContainer) {
-        switchContainer.className = 'relative inline-flex h-6 w-11 items-center rounded-full bg-amber-500/30 border border-amber-500/50 transition-colors focus:outline-none';
+        switchContainer.className = 'relative inline-flex h-6 w-11 shrink-0 items-center rounded-full bg-amber-500/30 border border-amber-500/50 transition-colors focus:outline-none';
       }
     } else {
       if (banner) banner.classList.add('hidden');
 
       if (headerBtn) {
-        headerBtn.className = 'flex items-center gap-1 px-2 py-1 rounded-full text-xs font-semibold border transition-all border-atlasBorder bg-atlasSurface/80 text-white/70 hover:text-amber-300';
+        headerBtn.className = 'flex items-center gap-1 px-2 py-1 rounded-full text-xs font-semibold border transition-all border-atlasBorder bg-atlasSurface/80 text-white/70 hover:text-amber-300 min-w-0 max-w-full shrink-0';
       }
       if (navLabel) navLabel.textContent = 'Oficial';
 
@@ -391,7 +391,7 @@ class LudoSportApp {
         switchBall.className = 'inline-block h-4 w-4 transform rounded-full bg-slate-400 transition-transform translate-x-1';
       }
       if (switchContainer) {
-        switchContainer.className = 'relative inline-flex h-6 w-11 items-center rounded-full bg-atlasSurface border border-atlasBorder transition-colors focus:outline-none';
+        switchContainer.className = 'relative inline-flex h-6 w-11 shrink-0 items-center rounded-full bg-atlasSurface border border-atlasBorder transition-colors focus:outline-none';
       }
     }
   }
@@ -918,8 +918,8 @@ class LudoSportApp {
         const isActive = btnAcademy === activeAcademy;
         btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
         btn.className = isActive
-          ? 'ranking-academy-btn flex-1 py-1.5 px-2 rounded-lg font-semibold bg-atlasAccent/20 text-white border border-atlasAccent/30 flex items-center justify-center gap-1.5 transition-all'
-          : 'ranking-academy-btn flex-1 py-1.5 px-2 rounded-lg font-semibold text-white/70 hover:text-white border border-transparent flex items-center justify-center gap-1.5 transition-all';
+          ? 'ranking-academy-btn flex-1 min-w-0 py-1.5 px-2 rounded-lg font-semibold bg-atlasAccent/20 text-white border border-atlasAccent/30 flex items-center justify-center gap-1.5 transition-all'
+          : 'ranking-academy-btn flex-1 min-w-0 py-1.5 px-2 rounded-lg font-semibold text-white/70 hover:text-white border border-transparent flex items-center justify-center gap-1.5 transition-all';
       });
     }
 
@@ -943,7 +943,7 @@ class LudoSportApp {
           // ACTIVE PODIUM FORMAT: Highlighted champion card, bouncing gold crown, amber glowing gradients & neon halos
           podiumContainer.innerHTML = `
             <!-- 2nd Place -->
-            <div data-fencer-profile="${second.fencer.id}" title="Ver perfil de ${second.fencer.name}" class="podium-card podium-silver cursor-pointer p-2.5 rounded-2xl bg-atlasSurface/90 border border-atlasBorder flex flex-col items-center justify-end text-center pt-4 hover:border-white/50 transition-all">
+            <div data-fencer-profile="${second.fencer.id}" title="Ver perfil de ${second.fencer.name}" class="podium-card podium-silver min-w-0 overflow-hidden cursor-pointer p-2.5 rounded-2xl bg-atlasSurface/90 border border-atlasBorder flex flex-col items-center justify-end text-center pt-4 hover:border-white/50 transition-all">
               <span class="w-6 h-6 rounded-full bg-slate-400/20 text-white/80 font-bold text-xs flex items-center justify-center mb-1">2</span>
               <div class="mb-1.5 rounded-full">
                 ${this.getFencerAvatarHtml(second.fencer, 'w-10 h-10', true)}
@@ -953,7 +953,7 @@ class LudoSportApp {
             </div>
 
             <!-- 1st Place (Gold / Crown Highlighted Hero) -->
-            <div data-fencer-profile="${first.fencer.id}" title="Ver perfil de ${first.fencer.name}" class="podium-card podium-gold pulse-laser-amber cursor-pointer p-3 rounded-2xl bg-gradient-to-b from-amber-500/15 via-atlasSurface to-atlasSurface border border-amber-500/50 flex flex-col items-center justify-end text-center pt-2 relative shadow-lg shadow-amber-500/10 hover:border-amber-400 transition-all">
+            <div data-fencer-profile="${first.fencer.id}" title="Ver perfil de ${first.fencer.name}" class="podium-card podium-gold pulse-laser-amber min-w-0 overflow-hidden cursor-pointer p-3 rounded-2xl bg-gradient-to-b from-amber-500/15 via-atlasSurface to-atlasSurface border border-amber-500/50 flex flex-col items-center justify-end text-center pt-2 relative shadow-lg shadow-amber-500/10 hover:border-amber-400 transition-all">
               <i data-lucide="crown" class="w-5 h-5 text-amber-400 mb-0.5 animate-bounce"></i>
               <div class="mb-1.5 rounded-full">
                 ${this.getFencerAvatarHtml(first.fencer, 'w-12 h-12', true)}
@@ -964,7 +964,7 @@ class LudoSportApp {
             </div>
 
             <!-- 3rd Place -->
-            <div data-fencer-profile="${third.fencer.id}" title="Ver perfil de ${third.fencer.name}" class="podium-card podium-bronze cursor-pointer p-2.5 rounded-2xl bg-atlasSurface/90 border border-amber-700/40 flex flex-col items-center justify-end text-center pt-4 hover:border-amber-600 transition-all">
+            <div data-fencer-profile="${third.fencer.id}" title="Ver perfil de ${third.fencer.name}" class="podium-card podium-bronze min-w-0 overflow-hidden cursor-pointer p-2.5 rounded-2xl bg-atlasSurface/90 border border-amber-700/40 flex flex-col items-center justify-end text-center pt-4 hover:border-amber-600 transition-all">
               <span class="w-6 h-6 rounded-full bg-amber-800/20 text-amber-500 font-bold text-xs flex items-center justify-center mb-1">3</span>
               <div class="mb-1.5 rounded-full">
                 ${this.getFencerAvatarHtml(third.fencer, 'w-10 h-10', true)}
@@ -977,7 +977,7 @@ class LudoSportApp {
           // ZERO-STATE FORMAT: Attenuated neon colors, uniform non-elevated cards, disabled crown/glows
           podiumContainer.innerHTML = `
             <!-- 2nd Position (Attenuated) -->
-            <div data-fencer-profile="${second.fencer.id}" title="Ver perfil de ${second.fencer.name}" class="podium-card cursor-pointer p-2.5 rounded-2xl bg-atlasSurface/60 border border-atlasBorder flex flex-col items-center justify-end text-center pt-4 opacity-85 hover:opacity-100 hover:border-atlasBorder transition-all">
+            <div data-fencer-profile="${second.fencer.id}" title="Ver perfil de ${second.fencer.name}" class="podium-card min-w-0 overflow-hidden cursor-pointer p-2.5 rounded-2xl bg-atlasSurface/60 border border-atlasBorder flex flex-col items-center justify-end text-center pt-4 opacity-85 hover:opacity-100 hover:border-atlasBorder transition-all">
               <span class="w-6 h-6 rounded-full bg-atlasSurface/60 text-white/70 font-bold text-xs flex items-center justify-center mb-1 border border-atlasBorder">2</span>
               <div class="mb-1.5">
                 ${this.getFencerAvatarHtml(second.fencer, 'w-10 h-10', false)}
@@ -987,7 +987,7 @@ class LudoSportApp {
             </div>
 
             <!-- 1st Position (Attenuated - No Crown, Flat Layout) -->
-            <div data-fencer-profile="${first.fencer.id}" title="Ver perfil de ${first.fencer.name}" class="podium-card cursor-pointer p-2.5 rounded-2xl bg-atlasSurface/60 border border-atlasBorder flex flex-col items-center justify-end text-center pt-4 opacity-85 hover:opacity-100 hover:border-atlasBorder transition-all">
+            <div data-fencer-profile="${first.fencer.id}" title="Ver perfil de ${first.fencer.name}" class="podium-card min-w-0 overflow-hidden cursor-pointer p-2.5 rounded-2xl bg-atlasSurface/60 border border-atlasBorder flex flex-col items-center justify-end text-center pt-4 opacity-85 hover:opacity-100 hover:border-atlasBorder transition-all">
               <span class="w-6 h-6 rounded-full bg-atlasSurface/60 text-white/70 font-bold text-xs flex items-center justify-center mb-1 border border-atlasBorder">1</span>
               <div class="mb-1.5">
                 ${this.getFencerAvatarHtml(first.fencer, 'w-10 h-10', false)}
@@ -997,7 +997,7 @@ class LudoSportApp {
             </div>
 
             <!-- 3rd Position (Attenuated) -->
-            <div data-fencer-profile="${third.fencer.id}" title="Ver perfil de ${third.fencer.name}" class="podium-card cursor-pointer p-2.5 rounded-2xl bg-atlasSurface/60 border border-atlasBorder flex flex-col items-center justify-end text-center pt-4 opacity-85 hover:opacity-100 hover:border-atlasBorder transition-all">
+            <div data-fencer-profile="${third.fencer.id}" title="Ver perfil de ${third.fencer.name}" class="podium-card min-w-0 overflow-hidden cursor-pointer p-2.5 rounded-2xl bg-atlasSurface/60 border border-atlasBorder flex flex-col items-center justify-end text-center pt-4 opacity-85 hover:opacity-100 hover:border-atlasBorder transition-all">
               <span class="w-6 h-6 rounded-full bg-atlasSurface/60 text-white/70 font-bold text-xs flex items-center justify-center mb-1 border border-atlasBorder">3</span>
               <div class="mb-1.5">
                 ${this.getFencerAvatarHtml(third.fencer, 'w-10 h-10', false)}
@@ -1049,9 +1049,9 @@ class LudoSportApp {
           <tr data-fencer-profile="${item.fencer.id}" title="Clic para ver perfil y estadísticas de ${item.fencer.name}" class="hover:bg-atlasSurface/40 transition-colors cursor-pointer">
             <td class="py-2.5 pl-3 pr-2 text-center">${posBadge}</td>
             <td class="py-2.5 px-2">
-              <div class="flex items-center gap-2">
+              <div class="flex items-center gap-2 min-w-0">
                 ${this.getFencerAvatarHtml(item.fencer, 'w-7 h-7', true)}
-                <div>
+                <div class="min-w-0">
                   <div class="font-bold text-white flex items-center gap-1.5 hover:text-atlasAccentLight transition-colors">
                     ${item.fencer.name}
                   </div>
@@ -1207,7 +1207,7 @@ class LudoSportApp {
         }
       } else {
         winnersHtml = `
-          <div class="mt-2.5 py-1.5 px-2 rounded-lg bg-atlasSurface/70 border border-atlasBorder text-[10px] text-white/70 italic flex items-center gap-1.5" title="${badge.emptyStateText}">
+          <div class="mt-2.5 py-1.5 px-2 rounded-lg bg-atlasSurface/70 border border-atlasBorder text-[10px] text-white/70 italic flex items-center gap-1.5 min-w-0" title="${badge.emptyStateText}">
             <i data-lucide="clock" class="w-3 h-3 text-white/60 shrink-0"></i>
             <span class="truncate">${badge.emptyStateText}</span>
           </div>
@@ -1216,7 +1216,7 @@ class LudoSportApp {
       }
 
       return `
-        <div class="badge-card relative p-3 rounded-2xl bg-gradient-to-br ${colorScheme.bg} border ${colorScheme.border} shadow-lg transition-all flex flex-col justify-between"
+        <div class="badge-card relative min-w-0 max-w-full p-3 rounded-2xl bg-gradient-to-br ${colorScheme.bg} border ${colorScheme.border} shadow-lg transition-all flex flex-col justify-between"
              tabindex="0"
              role="region"
              aria-label="${badge.title}">
@@ -1248,14 +1248,14 @@ class LudoSportApp {
     }).join('');
 
     container.innerHTML = `
-      <div class="bg-atlasSurface border border-atlasBorder rounded-2xl p-3.5 shadow-xl relative">
+      <div class="bg-atlasSurface border border-atlasBorder rounded-2xl p-3.5 shadow-xl relative max-w-full">
         <div class="flex items-center justify-between mb-3 flex-wrap gap-2">
-          <div class="flex items-center gap-2">
-            <div class="w-7 h-7 rounded-lg bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-400">
+          <div class="flex items-center gap-2 min-w-0 flex-1">
+            <div class="w-7 h-7 rounded-lg bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-400 shrink-0">
               <i data-lucide="medal" class="w-4 h-4"></i>
             </div>
-            <div>
-              <h3 class="font-display text-xs sm:text-sm font-bold text-white tracking-wide flex items-center gap-1.5">
+            <div class="min-w-0">
+              <h3 class="font-display text-xs sm:text-sm font-bold text-white tracking-wide flex flex-wrap items-center gap-1.5">
                 <span>Medallero & Títulos del Mes</span>
                 <span class="text-[10px] font-semibold text-atlasAccentLight bg-atlasAccent/10 px-2 py-0.5 rounded-full border border-atlasAccent/20">
                   ${monthLabel}
@@ -1264,7 +1264,7 @@ class LudoSportApp {
               <p class="text-[10px] text-white/70">Premios automáticos calculados en vivo según rendimiento de la liga</p>
             </div>
           </div>
-          <span class="text-[10px] text-white/60 font-combat">${badges.length} Categorías</span>
+          <span class="text-[10px] text-white/60 font-combat shrink-0">${badges.length} Categorías</span>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5">
@@ -1319,7 +1319,7 @@ class LudoSportApp {
     }
 
     container.innerHTML = pending.map(item => `
-      <button type="button" data-fa="${item.fencerA.id}" data-fb="${item.fencerB.id}" class="quick-pair-btn px-2.5 py-1 rounded-lg bg-atlasSurface border border-atlasBorder hover:border-atlasAccentLight text-[11px] text-white/80 hover:text-atlasAccentLight transition-colors flex items-center gap-1.5">
+      <button type="button" data-fa="${item.fencerA.id}" data-fb="${item.fencerB.id}" class="quick-pair-btn max-w-full min-w-0 px-2.5 py-1 rounded-lg bg-atlasSurface border border-atlasBorder hover:border-atlasAccentLight text-[11px] text-white/80 hover:text-atlasAccentLight transition-colors flex items-center gap-1.5">
         <span>${item.fencerA.name.split(' ')[0]}</span>
         <span class="text-white/60 font-bold text-[9px]">vs</span>
         <span>${item.fencerB.name.split(' ')[0]}</span>
@@ -1573,24 +1573,24 @@ class LudoSportApp {
       }
 
       return `
-        <div class="bg-atlasSurface border border-atlasBorder rounded-xl p-3 flex items-center justify-between gap-3 shadow-md hover:border-atlasBorder transition-colors">
+        <div class="bg-atlasSurface border border-atlasBorder rounded-xl p-3 flex items-center justify-between gap-2.5 sm:gap-3 shadow-md hover:border-atlasBorder transition-colors max-w-full">
           <div class="flex-1 min-w-0">
-            <div class="flex items-center gap-2 mb-1">
+            <div class="flex flex-wrap items-center gap-1.5 sm:gap-2 mb-1">
               <span class="text-[10px] text-white/60 font-semibold">${m.date}</span>
-              ${m.notes ? `<span class="text-[10px] text-white/70 bg-atlasSurface px-1.5 py-0.2 rounded border border-atlasBorder">${m.notes}</span>` : ''}
+              ${m.notes ? `<span class="text-[10px] text-white/70 bg-atlasSurface px-1.5 py-0.2 rounded border border-atlasBorder truncate max-w-full">${m.notes}</span>` : ''}
             </div>
-            <div class="flex items-center justify-between text-xs font-bold text-white">
-              <span class="${m.result === 'VICTORY_A' ? 'text-cyan-300' : 'text-white/80'} truncate">
+            <div class="flex items-center justify-between gap-1 min-w-0 text-xs font-bold text-white">
+              <span class="${m.result === 'VICTORY_A' ? 'text-cyan-300' : 'text-white/80'} truncate min-w-0 flex-1">
                 ${m.fighterAName}
               </span>
-              <span class="text-white/60 px-2 font-display text-[10px]">VS</span>
-              <span class="${m.result === 'VICTORY_B' ? 'text-rose-300' : 'text-white/80'} truncate text-right">
+              <span class="text-white/60 px-1.5 sm:px-2 font-display text-[10px] shrink-0">VS</span>
+              <span class="${m.result === 'VICTORY_B' ? 'text-rose-300' : 'text-white/80'} truncate min-w-0 flex-1 text-right">
                 ${m.fighterBName}
               </span>
             </div>
           </div>
 
-          <div class="flex flex-col items-end gap-1 shrink-0 border-l border-atlasBorder pl-3">
+          <div class="flex flex-col items-end gap-1 shrink-0 border-l border-atlasBorder pl-2.5 sm:pl-3">
             ${resultBadge}
             ${canDelete ? `
               <button data-match-id="${m.id}" class="delete-match-btn text-[10px] text-rose-400/80 hover:text-rose-400 mt-1 transition-colors flex items-center gap-0.5 p-0.5 rounded hover:bg-rose-500/10">
@@ -1750,13 +1750,13 @@ class LudoSportApp {
     container.innerHTML = this.fencers.map(f => {
       const saberColorLabel = this.getSaberColorName(f.color);
       return `
-        <div class="bg-atlasSurface border border-atlasBorder rounded-xl p-3 flex items-center justify-between gap-3 shadow-md hover:border-atlasBorder transition-all">
+        <div class="bg-atlasSurface border border-atlasBorder rounded-xl p-3 flex items-center justify-between gap-3 shadow-md hover:border-atlasBorder transition-all min-w-0 max-w-full">
           <div data-fencer-profile="${f.id}" title="Ver perfil de ${f.name}" class="flex items-center gap-3 min-w-0 flex-1 cursor-pointer group">
             ${this.getFencerAvatarHtml(f, 'w-10 h-10', true)}
-            <div class="min-w-0">
+            <div class="min-w-0 flex-1">
               <div class="font-bold text-xs text-white truncate group-hover:text-atlasAccentLight transition-colors flex items-center gap-1.5">
-                <span>${f.name}</span>
-                <i data-lucide="chevron-right" class="w-3 h-3 text-white/60 opacity-0 group-hover:opacity-100 transition-opacity"></i>
+                <span class="truncate">${f.name}</span>
+                <i data-lucide="chevron-right" class="w-3 h-3 text-white/60 opacity-0 group-hover:opacity-100 transition-opacity shrink-0"></i>
               </div>
               <div class="mt-1 flex items-center gap-1.5 flex-wrap">
                 ${this.getRankBadge(f.rank, f.color)}
@@ -1887,12 +1887,12 @@ class LudoSportApp {
     if (this.isAdmin) {
       if (text) text.textContent = 'Rector Activo';
       if (btn) {
-        btn.className = 'flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold transition-all border border-atlasAccent/50 bg-atlasAccent/15 text-atlasAccentLight hover:border-atlasAccentLight shadow-sm shadow-atlasAccent/20';
+        btn.className = 'flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold transition-all border border-atlasAccent/50 bg-atlasAccent/15 text-atlasAccentLight hover:border-atlasAccentLight shadow-sm shadow-atlasAccent/20 min-w-0 max-w-full';
         btn.title = 'Modo Rector Activo (clic para cerrar sesión)';
         btn.innerHTML = `
-          <i data-lucide="shield-check" class="w-3.5 h-3.5 text-atlasAccentLight"></i>
-          <span id="adminStatusText">Rector Activo</span>
-          <i data-lucide="log-out" class="w-3 h-3 text-atlasAccentLight/80 ml-0.5"></i>
+          <i data-lucide="shield-check" class="w-3.5 h-3.5 text-atlasAccentLight shrink-0"></i>
+          <span id="adminStatusText" class="truncate">Rector Activo</span>
+          <i data-lucide="log-out" class="w-3 h-3 text-atlasAccentLight/80 ml-0.5 shrink-0"></i>
         `;
       }
       // Reveal restricted navigation tabs for Rector
@@ -1902,11 +1902,11 @@ class LudoSportApp {
     } else {
       if (text) text.textContent = 'Acceso Rector';
       if (btn) {
-        btn.className = 'flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold transition-all border border-atlasBorder bg-atlasSurface/80 text-white/80 hover:border-white/50 hover:text-white';
+        btn.className = 'flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold transition-all border border-atlasBorder bg-atlasSurface/80 text-white/80 hover:border-white/50 hover:text-white min-w-0 max-w-full';
         btn.title = 'Acceso para Rectores / Administración';
         btn.innerHTML = `
-          <i data-lucide="shield" class="w-3.5 h-3.5 text-white/70"></i>
-          <span id="adminStatusText">Acceso Rector</span>
+          <i data-lucide="shield" class="w-3.5 h-3.5 text-white/70 shrink-0"></i>
+          <span id="adminStatusText" class="truncate">Acceso Rector</span>
         `;
       }
       // Hide restricted navigation tabs from Tiradores
@@ -2277,7 +2277,7 @@ class LudoSportApp {
           badgesListEl.innerHTML = earnedBadges.map(b => {
             const isCur = b.isCurrentMonth;
             return `
-              <div class="badge-item relative group p-2.5 rounded-xl bg-atlasSurface/80 border border-atlasBorder hover:border-atlasBorder flex items-center justify-between gap-2 shadow-sm transition-all"
+              <div class="badge-item relative group min-w-0 max-w-full p-2.5 rounded-xl bg-atlasSurface/80 border border-atlasBorder hover:border-atlasBorder flex items-center justify-between gap-2 shadow-sm transition-all"
                    tabindex="0"
                    role="article"
                    title="${b.tooltip}">
@@ -2296,8 +2296,8 @@ class LudoSportApp {
                   <span class="text-base shrink-0 select-none">${b.emoji}</span>
                   <div class="min-w-0">
                     <div class="text-xs font-bold text-white truncate flex items-center gap-1.5">
-                      <span>${b.title}</span>
-                      ${isCur ? '<span class="px-1.5 py-0.2 rounded text-[9px] bg-atlasAccent/20 text-white border border-atlasAccent/30 uppercase font-black">Activo</span>' : ''}
+                      <span class="truncate">${b.title}</span>
+                      ${isCur ? '<span class="px-1.5 py-0.2 rounded text-[9px] bg-atlasAccent/20 text-white border border-atlasAccent/30 uppercase font-black shrink-0">Activo</span>' : ''}
                     </div>
                     <div class="text-[10px] text-white/70 truncate">
                       ${b.monthLabel} &bull; <span class="text-white/80 font-semibold">${b.formattedValue}</span>
@@ -2351,7 +2351,7 @@ class LudoSportApp {
           }
 
           return `
-            <div class="p-2.5 rounded-xl bg-atlasSurface/80 border border-atlasBorder flex items-center justify-between gap-2 shadow-sm">
+            <div class="min-w-0 max-w-full p-2.5 rounded-xl bg-atlasSurface/80 border border-atlasBorder flex items-center justify-between gap-2 shadow-sm">
               <div class="flex items-center gap-2 min-w-0">
                 ${this.getFencerAvatarHtml(oppFencer, 'w-7 h-7', false)}
                 <div class="min-w-0">

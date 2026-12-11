@@ -48,41 +48,41 @@
 <body class="bg-atlasBg text-white font-sans min-h-screen pb-28 sm:pb-32 selection:bg-atlasAccent selection:text-black">
 
   <!-- Top App Bar -->
-  <header class="sticky top-0 z-40 bg-atlasBg/90 backdrop-blur-md border-b border-atlasBorder px-4 py-3">
-    <div class="max-w-2xl mx-auto flex items-center justify-between gap-2">
+  <header class="sticky top-0 z-40 w-full max-w-full bg-atlasBg/90 backdrop-blur-md border-b border-atlasBorder px-3 sm:px-4 py-2.5 sm:py-3">
+    <div class="max-w-2xl mx-auto flex flex-wrap items-center justify-between gap-x-2 gap-y-2 min-w-0">
       
       <!-- Brand & Saber Icon -->
-      <div class="flex items-center gap-2.5">
-        <div class="relative w-9 h-9 rounded-lg bg-gradient-to-tr from-atlasAccent to-atlasAccentLight flex items-center justify-center shadow-lg shadow-atlasAccent/20 text-black font-black text-lg">
+      <div class="flex items-center gap-2 sm:gap-2.5 min-w-0 flex-1 sm:flex-initial">
+        <div class="relative w-9 h-9 shrink-0 rounded-lg bg-gradient-to-tr from-atlasAccent to-atlasAccentLight flex items-center justify-center shadow-lg shadow-atlasAccent/20 text-black font-black text-lg">
           <i data-lucide="swords" class="w-5 h-5 text-black"></i>
           <span class="absolute -bottom-1 -right-1 w-2.5 h-2.5 rounded-full bg-atlasAccent animate-ping"></span>
         </div>
-        <div>
-          <h1 class="font-display font-bold text-base tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-white via-orange-200 to-atlasAccentLight uppercase leading-none">
+        <div class="min-w-0">
+          <h1 class="app-header-brand-title font-display font-bold text-base tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-white via-orange-200 to-atlasAccentLight uppercase leading-none truncate">
             LudoSport ATLAS
           </h1>
-          <span class="text-[10px] font-combat tracking-widest text-atlasAccentLight/80 font-bold uppercase">Liga Mensual Oficial</span>
+          <span class="app-header-brand-subtitle block text-[10px] font-combat tracking-widest text-atlasAccentLight/80 font-bold uppercase truncate">Liga Mensual Oficial</span>
         </div>
       </div>
 
       <!-- Action Area: Test Mode + Month Selector + Admin Toggle -->
-      <div class="flex items-center gap-1.5 sm:gap-2">
+      <div class="app-header-actions flex flex-wrap items-center justify-between sm:justify-end gap-1.5 sm:gap-2 w-full sm:w-auto min-w-0">
         <!-- Test Mode Toggle Button -->
-        <button id="testModeToggleBtn" title="Activar/Desactivar Modo Pruebas" class="flex items-center gap-1 px-2 py-1 rounded-full text-xs font-semibold border transition-all border-atlasBorder bg-atlasSurface/80 text-white/70 hover:text-amber-300">
-          <i data-lucide="flask-conical" class="w-3.5 h-3.5" id="testFlaskIcon"></i>
-          <span id="testModeNavLabel" class="hidden xs:inline">Oficial</span>
+        <button id="testModeToggleBtn" title="Activar/Desactivar Modo Pruebas" class="flex items-center gap-1 px-2 py-1 rounded-full text-xs font-semibold border transition-all border-atlasBorder bg-atlasSurface/80 text-white/70 hover:text-amber-300 min-w-0 max-w-full shrink-0">
+          <i data-lucide="flask-conical" class="w-3.5 h-3.5 shrink-0" id="testFlaskIcon"></i>
+          <span id="testModeNavLabel">Oficial</span>
         </button>
 
         <!-- Month Badge / Selector -->
-        <div class="relative">
-          <button id="monthSelectorBtn" class="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-atlasSurface border border-atlasBorder hover:border-atlasAccent/50 text-xs font-semibold text-white/80 transition-all">
-            <i data-lucide="calendar" class="w-3.5 h-3.5 text-atlasAccentLight"></i>
-            <span id="currentMonthLabel">Cargando...</span>
-            <i data-lucide="chevron-down" class="w-3 h-3 text-white/70"></i>
+        <div class="relative min-w-0 max-w-full">
+          <button id="monthSelectorBtn" class="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-atlasSurface border border-atlasBorder hover:border-atlasAccent/50 text-xs font-semibold text-white/80 transition-all min-w-0 max-w-full">
+            <i data-lucide="calendar" class="w-3.5 h-3.5 text-atlasAccentLight shrink-0"></i>
+            <span id="currentMonthLabel" class="truncate">Cargando...</span>
+            <i data-lucide="chevron-down" class="w-3 h-3 text-white/70 shrink-0"></i>
           </button>
 
           <!-- Month Dropdown Modal/Menu -->
-          <div id="monthDropdown" class="hidden absolute right-0 mt-2 w-48 bg-atlasSurface border border-atlasBorder rounded-xl shadow-2xl py-1 z-50 overflow-hidden">
+          <div id="monthDropdown" class="hidden absolute right-0 mt-2 w-48 max-w-[calc(100vw-1.5rem)] bg-atlasSurface border border-atlasBorder rounded-xl shadow-2xl py-1 z-50 overflow-hidden">
             <div class="px-3 py-1.5 text-[10px] font-semibold text-white/70 uppercase tracking-wider border-b border-atlasBorder">
               Seleccionar Mes
             </div>
@@ -98,9 +98,9 @@
         </div>
 
         <!-- Admin Mode Button -->
-        <button id="adminAuthBtn" title="Acceso para Rectores / Administración" class="flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold transition-all border border-atlasBorder bg-atlasSurface/80 text-white/80 hover:border-white/50 hover:text-white">
-          <i data-lucide="shield" class="w-3.5 h-3.5" id="adminShieldIcon"></i>
-          <span id="adminStatusText">Acceso Rector</span>
+        <button id="adminAuthBtn" title="Acceso para Rectores / Administración" class="flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold transition-all border border-atlasBorder bg-atlasSurface/80 text-white/80 hover:border-white/50 hover:text-white min-w-0 max-w-full">
+          <i data-lucide="shield" class="w-3.5 h-3.5 shrink-0" id="adminShieldIcon"></i>
+          <span id="adminStatusText" class="truncate">Acceso Rector</span>
         </button>
       </div>
 
@@ -108,8 +108,8 @@
   </header>
 
   <!-- TEST MODE WARNING BANNER (Shows when test mode is active) -->
-  <div id="testModeBanner" class="hidden max-w-2xl mx-auto px-4 py-2 mt-2">
-    <div class="p-2.5 rounded-xl bg-gradient-to-r from-amber-500/15 via-purple-500/15 to-amber-500/15 border border-amber-500/40 flex items-center justify-between gap-2 shadow-lg shadow-amber-500/5">
+  <div id="testModeBanner" class="hidden max-w-2xl mx-auto px-3 sm:px-4 py-2 mt-2">
+    <div class="p-2.5 rounded-xl bg-gradient-to-r from-amber-500/15 via-purple-500/15 to-amber-500/15 border border-amber-500/40 flex flex-wrap sm:flex-nowrap items-center justify-between gap-2 shadow-lg shadow-amber-500/5">
       <div class="flex items-center gap-2 min-w-0">
         <span class="relative flex h-2.5 w-2.5 shrink-0">
           <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75"></span>
@@ -136,33 +136,33 @@
   </div>
 
   <!-- Live Sync Bar / Toast Alert -->
-  <div id="syncBar" class="max-w-2xl mx-auto px-4 py-1.5 text-[11px] flex items-center justify-between text-white/70">
-    <div class="flex items-center gap-1.5">
-      <span id="syncIndicatorDot" class="w-2 h-2 rounded-full bg-emerald-400"></span>
-      <span id="syncStatusLabel">Conectado (Local)</span>
+  <div id="syncBar" class="max-w-2xl mx-auto px-3 sm:px-4 py-1.5 text-[11px] flex flex-wrap items-center justify-between gap-x-2 gap-y-1 text-white/70">
+    <div class="flex items-center gap-1.5 min-w-0">
+      <span id="syncIndicatorDot" class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
+      <span id="syncStatusLabel" class="truncate">Conectado (Local)</span>
     </div>
-    <div id="quickStatsBar" class="text-white/70 font-combat tracking-wider text-xs">
+    <div id="quickStatsBar" class="text-white/70 font-combat tracking-wider text-xs min-w-0">
       <!-- Injected by JS: ej: 14 Combates | 8 Tiradores -->
     </div>
   </div>
 
   <!-- Main Container -->
-  <main class="max-w-2xl mx-auto px-4 mt-2">
+  <main class="max-w-2xl w-full mx-auto px-3 sm:px-4 mt-2 min-w-0">
     
     <!-- TAB 1: RANKING (PÚBLICO) -->
     <section id="tab-ranking" class="tab-content block animate-fadeIn">
       <!-- Section Header -->
-      <div class="flex items-center justify-between mb-3 mt-1">
-        <div>
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3 mt-1">
+        <div class="min-w-0 flex-1">
           <h2 class="font-display text-lg font-bold tracking-wide text-white flex items-center gap-2">
-            <i data-lucide="trophy" class="w-5 h-5 text-amber-400"></i>
+            <i data-lucide="trophy" class="w-5 h-5 text-amber-400 shrink-0"></i>
             Clasificación
           </h2>
           <p class="text-xs text-white/70">Victoria: 3 pts | Empate: 1 pt | Derrota: 0 pts</p>
         </div>
-        <div class="flex items-center gap-2">
+        <div class="flex items-center gap-2 shrink-0">
           <button id="openLiveFromRankingBtn" title="Abrir Marcador en Directo para arbitraje" class="px-2.5 py-1.5 rounded-lg bg-atlasAccent/10 hover:bg-atlasAccent/20 border border-atlasAccent/30 text-white font-bold text-xs flex items-center gap-1.5 transition-colors">
-            <i data-lucide="timer" class="w-3.5 h-3.5"></i>
+            <i data-lucide="timer" class="w-3.5 h-3.5 shrink-0"></i>
             <span class="hidden sm:inline">Arbitraje</span> En Directo
           </button>
           <button id="refreshDataBtn" title="Recargar datos" class="p-2 rounded-lg bg-atlasSurface hover:bg-atlasSurface border border-atlasBorder text-white/70 hover:text-atlasAccentLight transition-colors">
@@ -173,13 +173,13 @@
 
       <!-- Ranking Academy Switcher -->
       <div id="rankingAcademySelector" role="group" aria-label="Filtrar clasificación por academia" class="flex items-center gap-1.5 mb-3 bg-atlasSurface/90 p-1 rounded-xl border border-atlasBorder text-xs">
-        <button type="button" data-ranking-academy="all" aria-pressed="true" class="ranking-academy-btn flex-1 py-1.5 px-2 rounded-lg font-semibold bg-atlasAccent/20 text-white border border-atlasAccent/30 flex items-center justify-center gap-1.5 transition-all">
+        <button type="button" data-ranking-academy="all" aria-pressed="true" class="ranking-academy-btn flex-1 min-w-0 py-1.5 px-2 rounded-lg font-semibold bg-atlasAccent/20 text-white border border-atlasAccent/30 flex items-center justify-center gap-1.5 transition-all">
           <span>Mixto</span>
         </button>
-        <button type="button" data-ranking-academy="Almería" aria-pressed="false" class="ranking-academy-btn flex-1 py-1.5 px-2 rounded-lg font-semibold text-white/70 hover:text-white border border-transparent flex items-center justify-center gap-1.5 transition-all">
+        <button type="button" data-ranking-academy="Almería" aria-pressed="false" class="ranking-academy-btn flex-1 min-w-0 py-1.5 px-2 rounded-lg font-semibold text-white/70 hover:text-white border border-transparent flex items-center justify-center gap-1.5 transition-all">
           <span>Almería</span>
         </button>
-        <button type="button" data-ranking-academy="Granada" aria-pressed="false" class="ranking-academy-btn flex-1 py-1.5 px-2 rounded-lg font-semibold text-white/70 hover:text-white border border-transparent flex items-center justify-center gap-1.5 transition-all">
+        <button type="button" data-ranking-academy="Granada" aria-pressed="false" class="ranking-academy-btn flex-1 min-w-0 py-1.5 px-2 rounded-lg font-semibold text-white/70 hover:text-white border border-transparent flex items-center justify-center gap-1.5 transition-all">
           <span>Granada</span>
         </button>
       </div>
@@ -201,8 +201,8 @@
       </div>
 
       <!-- Ranking Table / Cards -->
-      <div class="bg-atlasSurface border border-atlasBorder rounded-2xl overflow-hidden shadow-xl">
-        <div class="overflow-x-auto">
+      <div class="bg-atlasSurface border border-atlasBorder rounded-2xl overflow-hidden shadow-xl max-w-full">
+        <div class="ranking-table-scroll overflow-x-auto w-full max-w-full">
           <table class="ranking-table w-full text-left border-separate border-spacing-0">
             <thead>
               <tr class="border-b border-atlasBorder bg-atlasSurface/60 text-[11px] font-bold text-white/70 uppercase tracking-wider">
@@ -233,13 +233,13 @@
     <section id="tab-duel" class="tab-content hidden animate-fadeIn">
       
       <!-- Live Scoreboard Quick Banner Callout -->
-      <div class="mb-3 p-3 rounded-2xl bg-gradient-to-r from-atlasAccent/15 via-atlasSurface to-atlasSurface border border-atlasAccent/30 flex items-center justify-between gap-3 shadow-lg">
-        <div class="flex items-center gap-2.5 min-w-0">
+      <div class="mb-3 p-3 rounded-2xl bg-gradient-to-r from-atlasAccent/15 via-atlasSurface to-atlasSurface border border-atlasAccent/30 flex flex-wrap sm:flex-nowrap items-center justify-between gap-2.5 sm:gap-3 shadow-lg">
+        <div class="flex items-center gap-2.5 min-w-0 flex-1">
           <div class="w-9 h-9 rounded-xl bg-atlasAccent/10 border border-atlasAccent/30 flex items-center justify-center text-atlasAccentLight shrink-0">
             <i data-lucide="timer" class="w-5 h-5"></i>
           </div>
           <div class="min-w-0">
-            <h4 class="font-bold text-xs text-white flex items-center gap-1.5">
+            <h4 class="font-bold text-xs text-white flex flex-wrap items-center gap-1.5">
               <span>Marcador en Directo para Pista</span>
               <span class="px-1.5 py-0.2 rounded text-[9px] bg-atlasAccent/20 text-white font-extrabold uppercase">Nuevo</span>
             </h4>
@@ -255,9 +255,9 @@
       <div id="duelFormContainer" class="space-y-4">
         
         <div class="flex items-center justify-between flex-wrap gap-2">
-          <div>
+          <div class="min-w-0">
             <h2 class="font-display text-lg font-bold tracking-wide text-white flex items-center gap-2">
-              <i data-lucide="swords" class="w-5 h-5 text-atlasAccentLight"></i>
+              <i data-lucide="swords" class="w-5 h-5 text-atlasAccentLight shrink-0"></i>
               Registrar Combate
             </h2>
             <p class="text-xs text-white/70">Introduce el resultado del asalto diario &bull; Mes: <span id="duelFormMonthBadge" class="font-bold text-atlasAccentLight"></span></p>
@@ -276,21 +276,21 @@
         </div>
 
         <!-- Combat Card Arena -->
-        <div class="bg-atlasSurface border border-atlasBorder rounded-2xl p-4 shadow-xl relative overflow-hidden">
+        <div class="bg-atlasSurface border border-atlasBorder rounded-2xl p-3 sm:p-4 shadow-xl relative overflow-hidden max-w-full">
           <div class="absolute -top-10 -right-10 w-32 h-32 bg-atlasAccent/5 rounded-full blur-2xl pointer-events-none"></div>
 
           <!-- Fighter Selection Section -->
           <div class="grid grid-cols-1 md:grid-cols-2 gap-3 relative">
             
             <!-- Tirador A (Cyan Corner) -->
-            <div class="p-3.5 rounded-xl bg-atlasSurface/80 border border-cyan-500/30 hover:border-cyan-500/60 transition-colors">
-              <div class="flex items-center justify-between mb-2">
+            <div class="p-3.5 rounded-xl bg-atlasSurface/80 border border-cyan-500/30 hover:border-cyan-500/60 transition-colors min-w-0">
+              <div class="flex flex-wrap items-center justify-between gap-1.5 mb-2">
                 <span class="text-[11px] font-bold text-cyan-400 uppercase tracking-wider flex items-center gap-1.5">
-                  <span class="w-2 h-2 rounded-full bg-cyan-400"></span> Tirador A (Lado Alfa)
+                  <span class="w-2 h-2 rounded-full bg-cyan-400 shrink-0"></span> Tirador A (Lado Alfa)
                 </span>
                 <span id="fighterAStatsPreview" class="text-[10px] text-white/70">0 pts</span>
               </div>
-              <select id="fighterASelect" class="w-full bg-atlasBg border border-neutral-500 rounded-lg p-2.5 text-xs text-white focus:outline-none focus:border-cyan-400 transition-colors">
+              <select id="fighterASelect" class="w-full min-w-0 max-w-full bg-atlasBg border border-neutral-500 rounded-lg p-2.5 text-xs text-white focus:outline-none focus:border-cyan-400 transition-colors">
                 <option value="">-- Seleccionar Tirador A --</option>
               </select>
             </div>
@@ -303,14 +303,14 @@
             </div>
 
             <!-- Tirador B (Amber/Red Corner) -->
-            <div class="p-3.5 rounded-xl bg-atlasSurface/80 border border-amber-500/30 hover:border-amber-500/60 transition-colors">
-              <div class="flex items-center justify-between mb-2">
+            <div class="p-3.5 rounded-xl bg-atlasSurface/80 border border-amber-500/30 hover:border-amber-500/60 transition-colors min-w-0">
+              <div class="flex flex-wrap items-center justify-between gap-1.5 mb-2">
                 <span class="text-[11px] font-bold text-amber-400 uppercase tracking-wider flex items-center gap-1.5">
-                  <span class="w-2 h-2 rounded-full bg-amber-400"></span> Tirador B (Lado Beta)
+                  <span class="w-2 h-2 rounded-full bg-amber-400 shrink-0"></span> Tirador B (Lado Beta)
                 </span>
                 <span id="fighterBStatsPreview" class="text-[10px] text-white/70">0 pts</span>
               </div>
-              <select id="fighterBSelect" class="w-full bg-atlasBg border border-neutral-500 rounded-lg p-2.5 text-xs text-white focus:outline-none focus:border-amber-400 transition-colors">
+              <select id="fighterBSelect" class="w-full min-w-0 max-w-full bg-atlasBg border border-neutral-500 rounded-lg p-2.5 text-xs text-white focus:outline-none focus:border-amber-400 transition-colors">
                 <option value="">-- Seleccionar Tirador B --</option>
               </select>
             </div>
@@ -320,39 +320,39 @@
           <!-- Duel Repeat / Conflict Warning Banner -->
           <div id="duelConflictBanner" class="hidden mt-3 p-2.5 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-300 text-xs flex items-center gap-2">
             <i data-lucide="alert-triangle" class="w-4 h-4 shrink-0 text-rose-400"></i>
-            <span id="duelConflictText">Este combate ya se ha disputado este mes.</span>
+            <span id="duelConflictText" class="min-w-0 break-words">Este combate ya se ha disputado este mes.</span>
           </div>
 
           <!-- Marcador Deportivo de Puntos / Tocados (Scoreboard) -->
-          <div class="mt-4 p-3 rounded-2xl bg-atlasSurface/90 border border-atlasBorder">
-            <div class="flex items-center justify-between mb-2">
+          <div class="mt-4 p-2.5 sm:p-3 rounded-2xl bg-atlasSurface/90 border border-atlasBorder max-w-full">
+            <div class="flex flex-wrap items-center justify-between gap-1 mb-2">
               <label class="text-[11px] font-bold text-white/80 uppercase tracking-wider flex items-center gap-1.5">
-                <i data-lucide="calculator" class="w-3.5 h-3.5 text-atlasAccentLight"></i>
+                <i data-lucide="calculator" class="w-3.5 h-3.5 text-atlasAccentLight shrink-0"></i>
                 Marcador del Duelo (Puntos / Tocados)
               </label>
               <span class="text-[10px] text-white/70">Cálculo automático de resultado</span>
             </div>
 
             <!-- Interactive Counter Row -->
-            <div class="grid grid-cols-2 gap-3 items-center py-1">
+            <div class="duel-score-grid grid grid-cols-2 gap-2 sm:gap-3 items-center py-1">
               
               <!-- Corner Alfa (Tirador A) Counter -->
-              <div class="flex flex-col items-center p-2.5 rounded-xl bg-atlasBg/60 border border-cyan-500/25">
+              <div class="duel-score-card flex flex-col items-center p-2 sm:p-2.5 rounded-xl bg-atlasBg/60 border border-cyan-500/25 min-w-0">
                 <span id="scoreCardLabelA" class="text-[11px] font-bold text-cyan-400 mb-1.5 truncate max-w-full">Tirador Alfa</span>
-                <div class="flex items-center gap-1.5">
-                  <button type="button" id="btnScoreADec" class="w-9 h-9 rounded-xl bg-atlasSurface hover:bg-white/15 active:scale-95 text-white font-black text-lg border border-atlasBorder flex items-center justify-center select-none transition-transform">−</button>
-                  <input type="number" id="scoreAInput" min="0" max="99" value="0" class="w-14 h-11 text-center text-2xl font-combat font-black rounded-xl bg-atlasBg border-2 border-cyan-500/60 text-cyan-300 focus:outline-none focus:border-cyan-400">
-                  <button type="button" id="btnScoreAInc" class="w-9 h-9 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/30 active:scale-95 text-cyan-300 font-black text-lg border border-cyan-500/40 flex items-center justify-center select-none transition-transform">+</button>
+                <div class="flex items-center gap-1 sm:gap-1.5 max-w-full justify-center">
+                  <button type="button" id="btnScoreADec" class="w-8 h-8 sm:w-9 sm:h-9 shrink-0 rounded-xl bg-atlasSurface hover:bg-white/15 active:scale-95 text-white font-black text-lg border border-atlasBorder flex items-center justify-center select-none transition-transform">−</button>
+                  <input type="number" id="scoreAInput" min="0" max="99" value="0" class="w-11 sm:w-14 min-w-0 h-10 sm:h-11 text-center text-xl sm:text-2xl font-combat font-black rounded-xl bg-atlasBg border-2 border-cyan-500/60 text-cyan-300 focus:outline-none focus:border-cyan-400">
+                  <button type="button" id="btnScoreAInc" class="w-8 h-8 sm:w-9 sm:h-9 shrink-0 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/30 active:scale-95 text-cyan-300 font-black text-lg border border-cyan-500/40 flex items-center justify-center select-none transition-transform">+</button>
                 </div>
               </div>
 
               <!-- Corner Beta (Tirador B) Counter -->
-              <div class="flex flex-col items-center p-2.5 rounded-xl bg-atlasBg/60 border border-amber-500/25">
+              <div class="duel-score-card flex flex-col items-center p-2 sm:p-2.5 rounded-xl bg-atlasBg/60 border border-amber-500/25 min-w-0">
                 <span id="scoreCardLabelB" class="text-[11px] font-bold text-amber-400 mb-1.5 truncate max-w-full">Tirador Beta</span>
-                <div class="flex items-center gap-1.5">
-                  <button type="button" id="btnScoreBDec" class="w-9 h-9 rounded-xl bg-atlasSurface hover:bg-white/15 active:scale-95 text-white font-black text-lg border border-atlasBorder flex items-center justify-center select-none transition-transform">−</button>
-                  <input type="number" id="scoreBInput" min="0" max="99" value="0" class="w-14 h-11 text-center text-2xl font-combat font-black rounded-xl bg-atlasBg border-2 border-amber-500/60 text-amber-300 focus:outline-none focus:border-amber-400">
-                  <button type="button" id="btnScoreBInc" class="w-9 h-9 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 active:scale-95 text-amber-300 font-black text-lg border border-amber-500/40 flex items-center justify-center select-none transition-transform">+</button>
+                <div class="flex items-center gap-1 sm:gap-1.5 max-w-full justify-center">
+                  <button type="button" id="btnScoreBDec" class="w-8 h-8 sm:w-9 sm:h-9 shrink-0 rounded-xl bg-atlasSurface hover:bg-white/15 active:scale-95 text-white font-black text-lg border border-atlasBorder flex items-center justify-center select-none transition-transform">−</button>
+                  <input type="number" id="scoreBInput" min="0" max="99" value="0" class="w-11 sm:w-14 min-w-0 h-10 sm:h-11 text-center text-xl sm:text-2xl font-combat font-black rounded-xl bg-atlasBg border-2 border-amber-500/60 text-amber-300 focus:outline-none focus:border-amber-400">
+                  <button type="button" id="btnScoreBInc" class="w-8 h-8 sm:w-9 sm:h-9 shrink-0 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 active:scale-95 text-amber-300 font-black text-lg border border-amber-500/40 flex items-center justify-center select-none transition-transform">+</button>
                 </div>
               </div>
 
@@ -376,12 +376,12 @@
             </div>
 
             <!-- Auto-Calculated Outcome Live Banner -->
-            <div id="duelCalculatedOutcomeBadge" class="mt-3 p-2.5 rounded-xl border flex items-center justify-between text-xs font-semibold transition-all bg-amber-500/10 border-amber-500/30 text-amber-300">
-              <div class="flex items-center gap-2">
-                <span id="outcomeIconContainer" class="flex items-center justify-center">
+            <div id="duelCalculatedOutcomeBadge" class="mt-3 p-2.5 rounded-xl border flex flex-wrap items-center justify-between gap-1.5 text-xs font-semibold transition-all bg-amber-500/10 border-amber-500/30 text-amber-300">
+              <div class="flex items-center gap-2 min-w-0">
+                <span id="outcomeIconContainer" class="flex items-center justify-center shrink-0">
                   <i data-lucide="scale" class="w-4 h-4 text-amber-400"></i>
                 </span>
-                <span id="outcomeTitleText">Empate (0 - 0)</span>
+                <span id="outcomeTitleText" class="truncate">Empate (0 - 0)</span>
               </div>
               <span id="outcomePointsText" class="text-[10px] text-amber-200/80 font-normal">+1 pt cada uno</span>
             </div>
@@ -389,14 +389,14 @@
           </div>
 
           <!-- Notes / Optional Style & Date -->
-          <div class="mt-3 grid grid-cols-2 gap-2 text-xs">
-            <div>
+          <div class="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+            <div class="min-w-0">
               <label class="block text-[10px] text-white/70 uppercase tracking-wider mb-1">Fecha</label>
-              <input type="date" id="duelDateInput" class="w-full bg-atlasBg border border-neutral-500 rounded-lg p-2 text-white/80 text-xs focus:outline-none focus:border-atlasAccentLight">
+              <input type="date" id="duelDateInput" class="w-full min-w-0 max-w-full bg-atlasBg border border-neutral-500 rounded-lg p-2 text-white/80 text-xs focus:outline-none focus:border-atlasAccentLight">
             </div>
-            <div>
+            <div class="min-w-0">
               <label class="block text-[10px] text-white/70 uppercase tracking-wider mb-1">Detalle / Arma (Opcional)</label>
-              <input type="text" id="duelWeaponInput" placeholder="Ej: Forma 1, Daga..." class="w-full bg-atlasBg border border-neutral-500 rounded-lg p-2 text-white/80 text-xs focus:outline-none focus:border-atlasAccentLight">
+              <input type="text" id="duelWeaponInput" placeholder="Ej: Forma 1, Daga..." class="w-full min-w-0 max-w-full bg-atlasBg border border-neutral-500 rounded-lg p-2 text-white/80 text-xs focus:outline-none focus:border-atlasAccentLight">
             </div>
           </div>
 
@@ -409,8 +409,8 @@
         </div>
 
         <!-- Pending Duels Matrix Suggester -->
-        <div class="bg-atlasSurface border border-atlasBorder rounded-2xl p-4">
-          <div class="flex items-center justify-between mb-2">
+        <div class="bg-atlasSurface border border-atlasBorder rounded-2xl p-3 sm:p-4 max-w-full">
+          <div class="flex flex-wrap items-center justify-between gap-1.5 mb-2">
             <h4 class="font-bold text-xs text-white/80 flex items-center gap-1.5">
               <i data-lucide="sparkles" class="w-4 h-4 text-atlasAccentLight"></i>
               Sugerencia de Cruces Pendientes
@@ -431,15 +431,15 @@
       
       <!-- Live Arbiter Header -->
       <div class="live-arbiter-header flex items-center justify-between mb-3 mt-1 flex-wrap gap-2">
-        <div>
+        <div class="min-w-0 flex-1">
           <h2 class="font-display text-lg font-bold tracking-wide text-white flex items-center gap-2">
-            <i data-lucide="timer" class="w-5 h-5 text-atlasAccentLight"></i>
+            <i data-lucide="timer" class="w-5 h-5 text-atlasAccentLight shrink-0"></i>
             Marcador en Directo
           </h2>
           <p class="live-arbiter-subtitle text-xs text-white/70">Arbitraje táctil de asaltos a 01:30 &bull; Ideal en horizontal</p>
         </div>
 
-        <div class="flex items-center gap-2">
+        <div class="flex items-center gap-2 shrink-0">
           <!-- Audio Beep Toggle -->
           <button id="liveSoundToggleBtn" type="button" class="p-2 rounded-xl bg-atlasSurface hover:bg-atlasSurface border border-atlasBorder text-atlasAccentLight hover:text-atlasAccentLight transition-colors" title="Sonido del cronómetro">
             <i data-lucide="volume-2" class="w-4 h-4" id="liveSoundIcon"></i>
@@ -454,21 +454,21 @@
       </div>
 
       <!-- Arena Scoreboard Container -->
-      <div id="liveArenaContainer" class="bg-atlasSurface border border-atlasBorder rounded-3xl p-3 sm:p-5 shadow-2xl relative overflow-hidden">
+      <div id="liveArenaContainer" class="bg-atlasSurface border border-atlasBorder rounded-3xl p-3 sm:p-5 shadow-2xl relative overflow-hidden max-w-full">
         <div class="absolute -top-12 -left-12 w-48 h-48 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none"></div>
         <div class="absolute -bottom-12 -right-12 w-48 h-48 bg-amber-500/10 rounded-full blur-3xl pointer-events-none"></div>
 
         <!-- Top live fighters bar & selectors -->
-        <div class="live-fighters-bar grid grid-cols-1 md:grid-cols-2 gap-2.5 mb-4 p-3 rounded-2xl bg-atlasBg/70 border border-atlasBorder">
+        <div class="live-fighters-bar grid grid-cols-1 md:grid-cols-2 gap-2.5 mb-4 p-3 rounded-2xl bg-atlasBg/70 border border-atlasBorder max-w-full">
           <div class="flex items-center gap-2 min-w-0">
             <span class="w-2.5 h-2.5 rounded-full bg-cyan-400 shrink-0"></span>
-            <select id="liveFighterASelect" class="flex-1 min-w-0 bg-atlasBg border border-cyan-500/40 rounded-xl p-2 text-xs text-white focus:outline-none focus:border-cyan-400">
+            <select id="liveFighterASelect" class="flex-1 w-full min-w-0 max-w-full bg-atlasBg border border-cyan-500/40 rounded-xl p-2 text-xs text-white focus:outline-none focus:border-cyan-400">
               <option value="">-- Tirador Alfa (Lado Azul) --</option>
             </select>
           </div>
           <div class="flex items-center gap-2 min-w-0">
             <span class="w-2.5 h-2.5 rounded-full bg-amber-400 shrink-0"></span>
-            <select id="liveFighterBSelect" class="flex-1 min-w-0 bg-atlasBg border border-amber-500/40 rounded-xl p-2 text-xs text-white focus:outline-none focus:border-amber-400">
+            <select id="liveFighterBSelect" class="flex-1 w-full min-w-0 max-w-full bg-atlasBg border border-amber-500/40 rounded-xl p-2 text-xs text-white focus:outline-none focus:border-amber-400">
               <option value="">-- Tirador Beta (Lado Ámbar/Rojo) --</option>
             </select>
           </div>
@@ -478,14 +478,14 @@
         <div class="live-arena-grid grid grid-cols-1 md:grid-cols-3 gap-3 sm:gap-4 items-center">
           
           <!-- CORNER ALFA (TIRADOR A) -->
-          <div class="live-corner-card live-corner-alfa p-4 rounded-2xl bg-atlasSurface/90 border-2 border-cyan-500/40 shadow-xl flex flex-col items-center justify-between text-center relative">
-            <div class="flex items-center gap-2 mb-2 w-full justify-center">
+          <div class="live-corner-card live-corner-alfa p-4 rounded-2xl bg-atlasSurface/90 border-2 border-cyan-500/40 shadow-xl flex flex-col items-center justify-between text-center relative min-w-0 max-w-full">
+            <div class="flex items-center gap-2 mb-2 w-full justify-center min-w-0">
               <div id="liveAvatarContainerA" class="w-10 h-10 rounded-full border-2 border-cyan-400 bg-atlasBg flex items-center justify-center font-bold text-xs text-cyan-300 shadow-md shadow-atlasAccent/20 shrink-0">
                 A
               </div>
               <div class="min-w-0 text-left">
                 <h3 id="liveFighterAName" class="font-display font-bold text-sm text-cyan-300 whitespace-normal leading-tight line-clamp-2">Tirador Alfa</h3>
-                <div id="liveFighterARank" class="text-[10px] text-white/70">Seleccionar alumno</div>
+                <div id="liveFighterARank" class="text-[10px] text-white/70 truncate">Seleccionar alumno</div>
               </div>
             </div>
 
@@ -501,15 +501,15 @@
             <div class="live-cards-section w-full">
               <span class="live-cards-label hidden">Tarjetas</span>
               <div class="live-cards-row w-full grid grid-cols-2 gap-1.5 my-1">
-                <div class="live-card-chip flex items-stretch rounded-xl bg-white/10 border border-white/30 overflow-hidden">
-                  <button type="button" id="liveCardAWhiteBtn" class="flex-1 min-h-[36px] px-2 py-1 flex items-center justify-center gap-1.5 text-[11px] font-bold text-white hover:bg-white/15 active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed disabled:pointer-events-none transition-all" title="Tarjeta Blanca (sin punto)">
+                <div class="live-card-chip flex items-stretch rounded-xl bg-white/10 border border-white/30 overflow-hidden min-w-0 max-w-full">
+                  <button type="button" id="liveCardAWhiteBtn" class="flex-1 min-w-0 min-h-[36px] px-2 py-1 flex items-center justify-center gap-1.5 text-[11px] font-bold text-white hover:bg-white/15 active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed disabled:pointer-events-none transition-all" title="Tarjeta Blanca (sin punto)">
                     <span class="w-2.5 h-3.5 rounded-[2px] bg-white border border-black/30 shadow-sm shrink-0"></span>
                     <span id="liveCardAWhiteCount" class="font-combat text-sm leading-none">0</span>
                   </button>
                   <button type="button" id="liveCardAWhiteDec" class="hidden min-w-[28px] px-1.5 bg-black/35 hover:bg-black/55 text-white/80 font-black text-xs border-l border-white/20 flex items-center justify-center disabled:opacity-40 disabled:pointer-events-none" title="Deshacer Tarjeta Blanca">−</button>
                 </div>
-                <div class="live-card-chip flex items-stretch rounded-xl bg-yellow-400/15 border border-yellow-400/45 overflow-hidden">
-                  <button type="button" id="liveCardAYellowBtn" class="flex-1 min-h-[36px] px-2 py-1 flex items-center justify-center gap-1.5 text-[11px] font-bold text-yellow-300 hover:bg-yellow-400/20 active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed disabled:pointer-events-none transition-all" title="Tarjeta Amarilla (+1 OH automático al rival)">
+                <div class="live-card-chip flex items-stretch rounded-xl bg-yellow-400/15 border border-yellow-400/45 overflow-hidden min-w-0 max-w-full">
+                  <button type="button" id="liveCardAYellowBtn" class="flex-1 min-w-0 min-h-[36px] px-2 py-1 flex items-center justify-center gap-1.5 text-[11px] font-bold text-yellow-300 hover:bg-yellow-400/20 active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed disabled:pointer-events-none transition-all" title="Tarjeta Amarilla (+1 OH automático al rival)">
                     <span class="w-2.5 h-3.5 rounded-[2px] bg-yellow-400 border border-black/30 shadow-sm shrink-0"></span>
                     <span id="liveCardAYellowCount" class="font-combat text-sm leading-none">0</span>
                   </button>
@@ -530,12 +530,12 @@
           </div>
 
           <!-- CENTER CONSOLE: TIMER & ARBITER CONTROL -->
-          <div class="live-center-console p-4 rounded-2xl bg-atlasBg/80 border border-atlasBorder flex flex-col items-center justify-between text-center gap-3">
+          <div class="live-center-console p-4 rounded-2xl bg-atlasBg/80 border border-atlasBorder flex flex-col items-center justify-between text-center gap-3 min-w-0 max-w-full">
             
             <!-- Timer Box -->
-            <div class="live-timer-box w-full p-3 rounded-2xl bg-atlasSurface border border-atlasBorder shadow-inner">
+            <div class="live-timer-box w-full p-3 rounded-2xl bg-atlasSurface border border-atlasBorder shadow-inner min-w-0 max-w-full">
               <span class="block text-[10px] font-bold uppercase tracking-widest text-white/70 mb-1 flex items-center justify-center gap-1">
-                <i data-lucide="clock" class="w-3.5 h-3.5 text-atlasAccentLight"></i>
+                <i data-lucide="clock" class="w-3.5 h-3.5 text-atlasAccentLight shrink-0"></i>
                 Tiempo Oficial (01:30)
               </span>
               <div id="liveTimerDisplay" class="font-combat font-black text-5xl sm:text-6xl text-white tracking-wider tabular-nums select-none">
@@ -555,12 +555,12 @@
 
                 <!-- Secondary Actions Row: Ghost / Outline style underneath INICIAR -->
                 <div class="grid grid-cols-2 gap-2 w-full">
-                  <button type="button" id="liveTimerResetBtn" class="py-2 px-2.5 rounded-xl bg-transparent hover:bg-atlasSurface/60 text-white/70 hover:text-white text-xs font-semibold border border-neutral-500 hover:border-white/50 active:scale-95 transition-all flex items-center justify-center gap-1.5" title="Reiniciar a 01:30">
-                    <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                  <button type="button" id="liveTimerResetBtn" class="py-2 px-2.5 rounded-xl bg-transparent hover:bg-atlasSurface/60 text-white/70 hover:text-white text-xs font-semibold border border-neutral-500 hover:border-white/50 active:scale-95 transition-all flex items-center justify-center gap-1.5 min-w-0" title="Reiniciar a 01:30">
+                    <i data-lucide="rotate-ccw" class="w-3.5 h-3.5 shrink-0"></i>
                     <span>Reset</span>
                   </button>
-                  <button type="button" id="liveTimerAdd30Btn" class="py-2 px-2.5 rounded-xl bg-transparent hover:bg-atlasSurface/60 text-white/70 hover:text-white text-xs font-combat font-semibold border border-neutral-500 hover:border-white/50 active:scale-95 transition-all flex items-center justify-center gap-1" title="Añadir 30 segundos">
-                    <i data-lucide="plus" class="w-3 h-3 text-atlasAccentLight"></i>
+                  <button type="button" id="liveTimerAdd30Btn" class="py-2 px-2.5 rounded-xl bg-transparent hover:bg-atlasSurface/60 text-white/70 hover:text-white text-xs font-combat font-semibold border border-neutral-500 hover:border-white/50 active:scale-95 transition-all flex items-center justify-center gap-1 min-w-0" title="Añadir 30 segundos">
+                    <i data-lucide="plus" class="w-3 h-3 text-atlasAccentLight shrink-0"></i>
                     <span>+30s</span>
                   </button>
                 </div>
@@ -568,29 +568,29 @@
             </div>
 
             <!-- Live Score Status Preview Banner & Finalize Action -->
-            <div class="live-bottom-actions w-full flex flex-col gap-3">
-              <div id="liveOutcomeBanner" class="w-full p-2.5 rounded-xl border text-xs font-bold transition-all bg-amber-500/10 border-amber-500/30 text-amber-300 flex items-center justify-center gap-2">
-                <i data-lucide="scale" class="w-4 h-4"></i>
-                <span id="liveOutcomeText">Empate Técnico (0 - 0)</span>
+            <div class="live-bottom-actions w-full flex flex-col gap-3 min-w-0">
+              <div id="liveOutcomeBanner" class="w-full min-w-0 max-w-full p-2.5 rounded-xl border text-xs font-bold transition-all bg-amber-500/10 border-amber-500/30 text-amber-300 flex items-center justify-center gap-2">
+                <i data-lucide="scale" class="w-4 h-4 shrink-0"></i>
+                <span id="liveOutcomeText" class="truncate">Empate Técnico (0 - 0)</span>
               </div>
 
               <!-- Finalize & Save Combat Button -->
-              <button type="button" id="liveFinishAndSaveBtn" class="w-full py-3 px-4 rounded-xl bg-atlasAccent hover:bg-atlasAccentLight hover:brightness-110 disabled:opacity-40 disabled:cursor-not-allowed disabled:pointer-events-none disabled:shadow-none disabled:brightness-75 text-black font-display font-bold text-xs uppercase tracking-wider shadow-lg shadow-atlasAccent/20 active:scale-95 transition-all flex items-center justify-center gap-2">
-                <i data-lucide="check-circle-2" class="w-4 h-4"></i>
-                Finalizar y Guardar Combate
+              <button type="button" id="liveFinishAndSaveBtn" class="w-full min-w-0 max-w-full py-3 px-4 rounded-xl bg-atlasAccent hover:bg-atlasAccentLight hover:brightness-110 disabled:opacity-40 disabled:cursor-not-allowed disabled:pointer-events-none disabled:shadow-none disabled:brightness-75 text-black font-display font-bold text-xs uppercase tracking-wider shadow-lg shadow-atlasAccent/20 active:scale-95 transition-all flex items-center justify-center gap-2">
+                <i data-lucide="check-circle-2" class="w-4 h-4 shrink-0"></i>
+                <span>Finalizar y Guardar Combate</span>
               </button>
             </div>
           </div>
 
           <!-- CORNER BETA (TIRADOR B) -->
-          <div class="live-corner-card live-corner-beta p-4 rounded-2xl bg-atlasSurface/90 border-2 border-amber-500/40 shadow-xl flex flex-col items-center justify-between text-center relative">
-            <div class="flex items-center gap-2 mb-2 w-full justify-center">
+          <div class="live-corner-card live-corner-beta p-4 rounded-2xl bg-atlasSurface/90 border-2 border-amber-500/40 shadow-xl flex flex-col items-center justify-between text-center relative min-w-0 max-w-full">
+            <div class="flex items-center gap-2 mb-2 w-full justify-center min-w-0">
               <div id="liveAvatarContainerB" class="w-10 h-10 rounded-full border-2 border-amber-400 bg-atlasBg flex items-center justify-center font-bold text-xs text-amber-300 shadow-md shadow-amber-500/20 shrink-0">
                 B
               </div>
               <div class="min-w-0 text-left">
                 <h3 id="liveFighterBName" class="font-display font-bold text-sm text-amber-300 whitespace-normal leading-tight line-clamp-2">Tirador Beta</h3>
-                <div id="liveFighterBRank" class="text-[10px] text-white/70">Seleccionar alumno</div>
+                <div id="liveFighterBRank" class="text-[10px] text-white/70 truncate">Seleccionar alumno</div>
               </div>
             </div>
 
@@ -606,15 +606,15 @@
             <div class="live-cards-section w-full">
               <span class="live-cards-label hidden">Tarjetas</span>
               <div class="live-cards-row w-full grid grid-cols-2 gap-1.5 my-1">
-                <div class="live-card-chip flex items-stretch rounded-xl bg-white/10 border border-white/30 overflow-hidden">
-                  <button type="button" id="liveCardBWhiteBtn" class="flex-1 min-h-[36px] px-2 py-1 flex items-center justify-center gap-1.5 text-[11px] font-bold text-white hover:bg-white/15 active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed disabled:pointer-events-none transition-all" title="Tarjeta Blanca (sin punto)">
+                <div class="live-card-chip flex items-stretch rounded-xl bg-white/10 border border-white/30 overflow-hidden min-w-0 max-w-full">
+                  <button type="button" id="liveCardBWhiteBtn" class="flex-1 min-w-0 min-h-[36px] px-2 py-1 flex items-center justify-center gap-1.5 text-[11px] font-bold text-white hover:bg-white/15 active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed disabled:pointer-events-none transition-all" title="Tarjeta Blanca (sin punto)">
                     <span class="w-2.5 h-3.5 rounded-[2px] bg-white border border-black/30 shadow-sm shrink-0"></span>
                     <span id="liveCardBWhiteCount" class="font-combat text-sm leading-none">0</span>
                   </button>
                   <button type="button" id="liveCardBWhiteDec" class="hidden min-w-[28px] px-1.5 bg-black/35 hover:bg-black/55 text-white/80 font-black text-xs border-l border-white/20 flex items-center justify-center disabled:opacity-40 disabled:pointer-events-none" title="Deshacer Tarjeta Blanca">−</button>
                 </div>
-                <div class="live-card-chip flex items-stretch rounded-xl bg-yellow-400/15 border border-yellow-400/45 overflow-hidden">
-                  <button type="button" id="liveCardBYellowBtn" class="flex-1 min-h-[36px] px-2 py-1 flex items-center justify-center gap-1.5 text-[11px] font-bold text-yellow-300 hover:bg-yellow-400/20 active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed disabled:pointer-events-none transition-all" title="Tarjeta Amarilla (+1 OH automático al rival)">
+                <div class="live-card-chip flex items-stretch rounded-xl bg-yellow-400/15 border border-yellow-400/45 overflow-hidden min-w-0 max-w-full">
+                  <button type="button" id="liveCardBYellowBtn" class="flex-1 min-w-0 min-h-[36px] px-2 py-1 flex items-center justify-center gap-1.5 text-[11px] font-bold text-yellow-300 hover:bg-yellow-400/20 active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed disabled:pointer-events-none transition-all" title="Tarjeta Amarilla (+1 OH automático al rival)">
                     <span class="w-2.5 h-3.5 rounded-[2px] bg-yellow-400 border border-black/30 shadow-sm shrink-0"></span>
                     <span id="liveCardBYellowCount" class="font-combat text-sm leading-none">0</span>
                   </button>
@@ -641,34 +641,34 @@
 
     <!-- TAB 3: HISTORIAL (PÚBLICO) -->
     <section id="tab-history" class="tab-content hidden animate-fadeIn">
-      <div class="flex items-center justify-between mb-3 mt-1">
-        <div>
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3 mt-1">
+        <div class="min-w-0 flex-1">
           <h2 class="font-display text-lg font-bold tracking-wide text-white flex items-center gap-2">
-            <i data-lucide="history" class="w-5 h-5 text-atlasAccentLight"></i>
+            <i data-lucide="history" class="w-5 h-5 text-atlasAccentLight shrink-0"></i>
             Historial de Combates
           </h2>
           <p class="text-xs text-white/70">Duelos en <span id="historyMonthLabel" class="text-atlasAccentLight font-bold">este mes</span></p>
         </div>
-        <div class="text-xs font-combat font-bold text-white/70">
+        <div class="text-xs font-combat font-bold text-white/70 shrink-0">
           Total: <span id="historyMatchCount" class="text-atlasAccentLight">0</span>
         </div>
       </div>
 
       <!-- Scope Switcher: Duelos Actuales vs Histórico de Meses Pasados -->
       <div class="flex items-center gap-1.5 mb-3 bg-atlasSurface/90 p-1 rounded-xl border border-atlasBorder text-xs">
-        <button id="historyCurrentMonthPill" type="button" class="flex-1 py-1.5 px-2 rounded-lg font-semibold bg-atlasAccent/20 text-white border border-atlasAccent/30 flex items-center justify-center gap-1.5 transition-all">
-          <i data-lucide="calendar" class="w-3.5 h-3.5 text-atlasAccentLight"></i>
-          <span>Mes Actual</span>
+        <button id="historyCurrentMonthPill" type="button" class="flex-1 min-w-0 py-1.5 px-2 rounded-lg font-semibold bg-atlasAccent/20 text-white border border-atlasAccent/30 flex items-center justify-center gap-1.5 transition-all">
+          <i data-lucide="calendar" class="w-3.5 h-3.5 text-atlasAccentLight shrink-0"></i>
+          <span class="truncate">Mes Actual</span>
         </button>
-        <button id="historyPastMonthsPill" type="button" class="flex-1 py-1.5 px-2 rounded-lg font-semibold text-white/70 hover:text-white border border-transparent flex items-center justify-center gap-1.5 transition-all">
-          <i data-lucide="archive" class="w-3.5 h-3.5"></i>
-          <span>Meses Pasados</span>
+        <button id="historyPastMonthsPill" type="button" class="flex-1 min-w-0 py-1.5 px-2 rounded-lg font-semibold text-white/70 hover:text-white border border-transparent flex items-center justify-center gap-1.5 transition-all">
+          <i data-lucide="archive" class="w-3.5 h-3.5 shrink-0"></i>
+          <span class="truncate">Meses Pasados</span>
         </button>
       </div>
 
       <!-- Past Months Quick Selector (Visible when 'Meses Pasados' is active) -->
-      <div id="historyPastMonthsContainer" class="hidden mb-3 p-2.5 rounded-xl bg-atlasSurface border border-atlasBorder">
-        <div class="flex items-center justify-between mb-1.5">
+      <div id="historyPastMonthsContainer" class="hidden mb-3 p-2.5 rounded-xl bg-atlasSurface border border-atlasBorder max-w-full">
+        <div class="flex flex-wrap items-center justify-between gap-1 mb-1.5">
           <span class="text-[10px] text-white/70 uppercase tracking-wider font-semibold">Seleccionar mes del histórico:</span>
           <span id="historyPastMonthsCount" class="text-[10px] text-atlasAccentLight"></span>
         </div>
@@ -691,17 +691,17 @@
 
     <!-- TAB 4: TIRADORES (DIRECTORIO & GESTIÓN) -->
     <section id="tab-fencers" class="tab-content hidden animate-fadeIn">
-      <div class="flex items-center justify-between mb-3 mt-1">
-        <div>
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3 mt-1">
+        <div class="min-w-0 flex-1">
           <h2 class="font-display text-lg font-bold tracking-wide text-white flex items-center gap-2">
-            <i data-lucide="users" class="w-5 h-5 text-indigo-400"></i>
+            <i data-lucide="users" class="w-5 h-5 text-indigo-400 shrink-0"></i>
             Tiradores de la Escuela
           </h2>
           <p class="text-xs text-white/70">Listado de alumnos fijos que participan en la liga</p>
         </div>
         
-        <button id="addFencerModalOpenBtn" class="px-2.5 py-1.5 rounded-xl bg-atlasAccent/10 hover:bg-atlasAccent/20 text-white border border-atlasAccent/30 text-xs font-bold flex items-center gap-1.5 transition-colors">
-          <i data-lucide="user-plus" class="w-3.5 h-3.5"></i>
+        <button id="addFencerModalOpenBtn" class="shrink-0 px-2.5 py-1.5 rounded-xl bg-atlasAccent/10 hover:bg-atlasAccent/20 text-white border border-atlasAccent/30 text-xs font-bold flex items-center gap-1.5 transition-colors">
+          <i data-lucide="user-plus" class="w-3.5 h-3.5 shrink-0"></i>
           <span>Nuevo Tirador</span>
         </button>
       </div>
@@ -716,7 +716,7 @@
     <section id="tab-settings" class="tab-content hidden animate-fadeIn">
       <div class="mb-3 mt-1">
         <h2 class="font-display text-lg font-bold tracking-wide text-white flex items-center gap-2">
-          <i data-lucide="settings" class="w-5 h-5 text-white/70"></i>
+          <i data-lucide="settings" class="w-5 h-5 text-white/70 shrink-0"></i>
           Configuración & Persistencia
         </h2>
         <p class="text-xs text-white/70">Conexión con base de datos Supabase (PostgreSQL) y opciones de la escuela</p>
@@ -725,12 +725,12 @@
       <div class="space-y-4">
         
         <!-- Supabase Integration Card -->
-        <div class="bg-atlasSurface border border-atlasBorder rounded-2xl p-4 shadow-xl">
-          <div class="flex items-center gap-2.5 mb-2">
-            <div class="w-8 h-8 rounded-lg bg-emerald-500/10 text-emerald-400 flex items-center justify-center">
+        <div class="bg-atlasSurface border border-atlasBorder rounded-2xl p-4 shadow-xl max-w-full">
+          <div class="flex items-center gap-2.5 mb-2 min-w-0">
+            <div class="w-8 h-8 rounded-lg bg-emerald-500/10 text-emerald-400 flex items-center justify-center shrink-0">
               <i data-lucide="database" class="w-4 h-4"></i>
             </div>
-            <div>
+            <div class="min-w-0">
               <h3 class="font-bold text-xs text-white">Supabase Backend (PostgreSQL)</h3>
               <p class="text-[11px] text-white/70">Base de datos en la nube para tiradores y combates</p>
             </div>
@@ -739,12 +739,12 @@
           <div class="space-y-2.5 mt-3">
             <div>
               <label class="block text-[10px] text-white/70 uppercase tracking-wider font-semibold mb-1">Project URL o Dashboard URL</label>
-              <input type="text" id="supabaseUrlInput" placeholder="https://tu-proyecto.supabase.co" class="w-full bg-atlasBg border border-neutral-500 rounded-lg p-2.5 text-xs text-white focus:outline-none focus:border-atlasAccentLight">
+              <input type="text" id="supabaseUrlInput" placeholder="https://tu-proyecto.supabase.co" class="w-full min-w-0 max-w-full bg-atlasBg border border-neutral-500 rounded-lg p-2.5 text-xs text-white focus:outline-none focus:border-atlasAccentLight">
             </div>
 
             <div>
               <label class="block text-[10px] text-white/70 uppercase tracking-wider font-semibold mb-1">Anon / Publishable API Key</label>
-              <input type="password" id="supabaseKeyInput" placeholder="Tu API Key pública (anon / publishable)" class="w-full bg-atlasBg border border-neutral-500 rounded-lg p-2.5 text-xs text-white focus:outline-none focus:border-atlasAccentLight">
+              <input type="password" id="supabaseKeyInput" placeholder="Tu API Key pública (anon / publishable)" class="w-full min-w-0 max-w-full bg-atlasBg border border-neutral-500 rounded-lg p-2.5 text-xs text-white focus:outline-none focus:border-atlasAccentLight">
             </div>
 
             <p class="text-[10px] text-white/60">
@@ -752,8 +752,8 @@
             </p>
           </div>
 
-          <div class="mt-3 flex gap-2">
-            <button id="saveSupabaseBtn" class="flex-1 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-600 text-black font-bold text-xs uppercase tracking-wider transition-colors shadow-md">
+          <div class="mt-3 flex flex-wrap sm:flex-nowrap gap-2">
+            <button id="saveSupabaseBtn" class="flex-1 min-w-0 py-2 px-3 rounded-lg bg-emerald-500 hover:bg-emerald-600 text-black font-bold text-xs uppercase tracking-wider transition-colors shadow-md">
               Guardar y Conectar
             </button>
             <button id="testSupabaseBtn" class="px-3 py-2 rounded-lg bg-atlasSurface hover:bg-white/15 text-white/80 font-bold text-xs transition-colors">
@@ -764,10 +764,10 @@
           <!-- Supabase Schema Instructions Dropdown -->
           <details class="mt-4 text-xs bg-atlasSurface/50 p-3 rounded-xl border border-atlasBorder">
             <summary class="font-bold text-atlasAccentLight cursor-pointer flex items-center gap-1.5 select-none">
-              <i data-lucide="help-circle" class="w-3.5 h-3.5"></i>
-              ¿Cómo inicializar las tablas 'fencers' y 'matches' en Supabase?
+              <i data-lucide="help-circle" class="w-3.5 h-3.5 shrink-0"></i>
+              <span>¿Cómo inicializar las tablas 'fencers' y 'matches' en Supabase?</span>
             </summary>
-            <div class="mt-2.5 space-y-2 text-white/80 text-[11px] leading-relaxed">
+            <div class="mt-2.5 space-y-2 text-white/80 text-[11px] leading-relaxed break-words">
               <p>1. Entra en tu panel de <a href="https://supabase.com/dashboard" target="_blank" class="text-atlasAccentLight underline font-semibold">Dashboard de Supabase</a> y selecciona tu proyecto.</p>
               <p>2. En el menú lateral izquierdo, haz clic en <b>SQL Editor</b>.</p>
               <p>3. Abre o copia el archivo <code class="text-atlasAccentLight bg-atlasSurface px-1 py-0.5 rounded">supabase_schema.sql</code> de este repositorio y pulsa <b>Run</b>.</p>
@@ -777,20 +777,20 @@
         </div>
 
         <!-- Security / PIN Management -->
-        <div class="bg-atlasSurface border border-atlasBorder rounded-2xl p-4 shadow-xl">
-          <div class="flex items-center gap-2.5 mb-2">
-            <div class="w-8 h-8 rounded-lg bg-amber-500/10 text-amber-400 flex items-center justify-center">
+        <div class="bg-atlasSurface border border-atlasBorder rounded-2xl p-4 shadow-xl max-w-full">
+          <div class="flex items-center gap-2.5 mb-2 min-w-0">
+            <div class="w-8 h-8 rounded-lg bg-amber-500/10 text-amber-400 flex items-center justify-center shrink-0">
               <i data-lucide="key" class="w-4 h-4"></i>
             </div>
-            <div>
+            <div class="min-w-0">
               <h3 class="font-bold text-xs text-white">Seguridad & PIN de Administración</h3>
               <p class="text-[11px] text-white/70">PIN requerido para registrar resultados y modificar alumnos</p>
             </div>
           </div>
 
-          <div class="mt-3 flex items-center gap-2">
-            <input type="password" id="changePinInput" placeholder="Nuevo PIN (ej: 1234)" maxlength="8" class="flex-1 bg-atlasBg border border-neutral-500 rounded-lg p-2.5 text-xs text-white focus:outline-none focus:border-atlasAccentLight">
-            <button id="savePinBtn" class="px-4 py-2.5 rounded-lg bg-atlasSurface hover:bg-white/15 text-white font-bold text-xs transition-colors">
+          <div class="mt-3 flex flex-wrap sm:flex-nowrap items-center gap-2">
+            <input type="password" id="changePinInput" placeholder="Nuevo PIN (ej: 1234)" maxlength="8" class="flex-1 min-w-0 w-full sm:w-auto bg-atlasBg border border-neutral-500 rounded-lg p-2.5 text-xs text-white focus:outline-none focus:border-atlasAccentLight">
+            <button id="savePinBtn" class="w-full sm:w-auto shrink-0 px-4 py-2.5 rounded-lg bg-atlasSurface hover:bg-white/15 text-white font-bold text-xs transition-colors">
               Cambiar PIN
             </button>
           </div>
@@ -798,20 +798,20 @@
         </div>
 
         <!-- Modo Pruebas / Sandbox Card -->
-        <div class="bg-atlasSurface border border-amber-500/30 rounded-2xl p-4 shadow-xl relative overflow-hidden">
-          <div class="flex items-center justify-between mb-2">
-            <div class="flex items-center gap-2.5">
-              <div class="w-8 h-8 rounded-lg bg-amber-500/10 text-amber-400 flex items-center justify-center">
+        <div class="bg-atlasSurface border border-amber-500/30 rounded-2xl p-4 shadow-xl relative overflow-hidden max-w-full">
+          <div class="flex items-center justify-between gap-2 mb-2 min-w-0">
+            <div class="flex items-center gap-2.5 min-w-0 flex-1">
+              <div class="w-8 h-8 rounded-lg bg-amber-500/10 text-amber-400 flex items-center justify-center shrink-0">
                 <i data-lucide="flask-conical" class="w-4 h-4"></i>
               </div>
-              <div>
+              <div class="min-w-0">
                 <h3 class="font-bold text-xs text-white">Modo Pruebas (Sandbox)</h3>
                 <p class="text-[11px] text-white/70">Testea la app sin modificar datos oficiales de la escuela</p>
               </div>
             </div>
 
             <!-- Switch pill button -->
-            <button id="testModeSettingsToggleBtn" type="button" class="relative inline-flex h-6 w-11 items-center rounded-full bg-atlasSurface transition-colors focus:outline-none">
+            <button id="testModeSettingsToggleBtn" type="button" class="relative inline-flex h-6 w-11 shrink-0 items-center rounded-full bg-atlasSurface transition-colors focus:outline-none">
               <span id="testModeSwitchBall" class="inline-block h-4 w-4 transform rounded-full bg-slate-400 transition-transform translate-x-1"></span>
             </button>
           </div>
@@ -821,20 +821,20 @@
           </p>
 
           <div class="mt-3 flex gap-2">
-            <button id="loadSampleDataSettingsBtn" type="button" class="flex-1 py-2 px-3 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/30 text-amber-300 font-bold text-xs flex items-center justify-center gap-1.5 transition-colors">
-              <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
-              Cargar Duelos de Prueba
+            <button id="loadSampleDataSettingsBtn" type="button" class="flex-1 min-w-0 py-2 px-3 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/30 text-amber-300 font-bold text-xs flex items-center justify-center gap-1.5 transition-colors">
+              <i data-lucide="sparkles" class="w-3.5 h-3.5 shrink-0"></i>
+              <span>Cargar Duelos de Prueba</span>
             </button>
           </div>
         </div>
 
         <!-- Zona de Peligro / Reset de Liga -->
-        <div class="bg-atlasSurface border border-rose-500/30 rounded-2xl p-4 shadow-xl">
-          <div class="flex items-center gap-2.5 mb-2">
-            <div class="w-8 h-8 rounded-lg bg-rose-500/10 text-rose-400 flex items-center justify-center">
+        <div class="bg-atlasSurface border border-rose-500/30 rounded-2xl p-4 shadow-xl max-w-full">
+          <div class="flex items-center gap-2.5 mb-2 min-w-0">
+            <div class="w-8 h-8 rounded-lg bg-rose-500/10 text-rose-400 flex items-center justify-center shrink-0">
               <i data-lucide="alert-triangle" class="w-4 h-4"></i>
             </div>
-            <div>
+            <div class="min-w-0">
               <h3 class="font-bold text-xs text-rose-300">Zona de Administración Crítica</h3>
               <p class="text-[11px] text-white/70">Limpieza y reinicio de la competición mensual</p>
             </div>
@@ -844,26 +844,26 @@
             Permite reiniciar la clasificación y borrar los combates registrados en el mes actual manteniendo la lista de alumnos intacta.
           </p>
 
-          <button id="resetCurrentMonthDataBtn" type="button" class="w-full mt-3 py-2.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/40 text-xs font-bold transition-colors flex items-center justify-center gap-2">
-            <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
-            Resetear Liga del Mes Activo
+          <button id="resetCurrentMonthDataBtn" type="button" class="w-full mt-3 py-2.5 px-3 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/40 text-xs font-bold transition-colors flex items-center justify-center gap-2">
+            <i data-lucide="rotate-ccw" class="w-4 h-4 shrink-0"></i>
+            <span>Resetear Liga del Mes Activo</span>
           </button>
         </div>
 
         <!-- Backup & Data Export -->
-        <div class="bg-atlasSurface border border-atlasBorder rounded-2xl p-4 shadow-xl">
+        <div class="bg-atlasSurface border border-atlasBorder rounded-2xl p-4 shadow-xl max-w-full">
           <h3 class="font-bold text-xs text-white mb-2 flex items-center gap-1.5">
-            <i data-lucide="database" class="w-4 h-4 text-purple-400"></i>
+            <i data-lucide="database" class="w-4 h-4 text-purple-400 shrink-0"></i>
             Copia de Seguridad Local
           </h3>
           <div class="grid grid-cols-2 gap-2 mt-3">
-            <button id="exportDataJsonBtn" class="py-2 px-3 rounded-lg bg-atlasSurface hover:bg-white/15 text-white text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors">
-              <i data-lucide="download" class="w-3.5 h-3.5"></i>
-              Exportar JSON
+            <button id="exportDataJsonBtn" class="min-w-0 py-2 px-2.5 sm:px-3 rounded-lg bg-atlasSurface hover:bg-white/15 text-white text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors">
+              <i data-lucide="download" class="w-3.5 h-3.5 shrink-0"></i>
+              <span class="truncate">Exportar JSON</span>
             </button>
-            <label class="py-2 px-3 rounded-lg bg-atlasSurface hover:bg-white/15 text-white text-xs font-semibold flex items-center justify-center gap-1.5 cursor-pointer transition-colors">
-              <i data-lucide="upload" class="w-3.5 h-3.5"></i>
-              Importar JSON
+            <label class="min-w-0 py-2 px-2.5 sm:px-3 rounded-lg bg-atlasSurface hover:bg-white/15 text-white text-xs font-semibold flex items-center justify-center gap-1.5 cursor-pointer transition-colors">
+              <i data-lucide="upload" class="w-3.5 h-3.5 shrink-0"></i>
+              <span class="truncate">Importar JSON</span>
               <input type="file" id="importDataInput" accept=".json" class="hidden">
             </label>
           </div>
@@ -875,44 +875,44 @@
   </main>
 
   <!-- Mobile Bottom Navigation Bar (App Dock) -->
-  <nav class="fixed bottom-0 left-0 right-0 z-40 bg-atlasBg/95 backdrop-blur-lg border-t border-atlasBorder px-2 py-1.5">
-    <div class="max-w-2xl mx-auto flex items-center justify-around">
+  <nav class="fixed bottom-0 left-0 right-0 z-40 w-full max-w-full bg-atlasBg/95 backdrop-blur-lg border-t border-atlasBorder px-1 sm:px-2 py-1.5">
+    <div class="max-w-2xl mx-auto flex items-center justify-around gap-0.5 sm:gap-1 w-full">
       
       <!-- Tab 1: Ranking -->
-      <button data-tab="tab-ranking" class="nav-tab active flex flex-col items-center justify-center py-1 px-2.5 rounded-xl text-white/70 hover:text-atlasAccentLight transition-all">
-        <i data-lucide="trophy" class="w-5 h-5 mb-0.5"></i>
+      <button data-tab="tab-ranking" class="nav-tab active flex-1 min-w-0 flex flex-col items-center justify-center py-1 px-1 sm:px-2.5 rounded-xl text-white/70 hover:text-atlasAccentLight transition-all">
+        <i data-lucide="trophy" class="w-5 h-5 mb-0.5 shrink-0"></i>
         <span class="text-[10px] font-semibold">Ranking</span>
       </button>
 
       <!-- Tab 2: Duelo (Registrar) -->
-      <button data-tab="tab-duel" class="nav-tab flex flex-col items-center justify-center py-1 px-2.5 rounded-xl text-white/70 hover:text-atlasAccentLight transition-all relative">
-        <div class="w-9 h-9 -mt-4 rounded-full bg-gradient-to-tr from-atlasAccent to-atlasAccentLight text-black flex items-center justify-center shadow-lg shadow-atlasAccent/30 pulse-laser-accent border border-atlasAccentLight/50">
+      <button data-tab="tab-duel" class="nav-tab flex-1 min-w-0 flex flex-col items-center justify-center py-1 px-1 sm:px-2.5 rounded-xl text-white/70 hover:text-atlasAccentLight transition-all relative">
+        <div class="w-9 h-9 -mt-4 rounded-full bg-gradient-to-tr from-atlasAccent to-atlasAccentLight text-black flex items-center justify-center shadow-lg shadow-atlasAccent/30 pulse-laser-accent border border-atlasAccentLight/50 shrink-0">
           <i data-lucide="swords" class="w-4 h-4"></i>
         </div>
         <span class="text-[10px] font-semibold mt-0.5">Duelo</span>
       </button>
 
       <!-- Tab Live: En Directo (Marcador) -->
-      <button data-tab="tab-live" class="nav-tab flex flex-col items-center justify-center py-1 px-2.5 rounded-xl text-white/70 hover:text-atlasAccentLight transition-all">
-        <i data-lucide="timer" class="w-5 h-5 mb-0.5"></i>
+      <button data-tab="tab-live" class="nav-tab flex-1 min-w-0 flex flex-col items-center justify-center py-1 px-1 sm:px-2.5 rounded-xl text-white/70 hover:text-atlasAccentLight transition-all">
+        <i data-lucide="timer" class="w-5 h-5 mb-0.5 shrink-0"></i>
         <span class="text-[10px] font-semibold">En Directo</span>
       </button>
 
       <!-- Tab 3: Historial -->
-      <button data-tab="tab-history" class="nav-tab flex flex-col items-center justify-center py-1 px-2.5 rounded-xl text-white/70 hover:text-atlasAccentLight transition-all">
-        <i data-lucide="history" class="w-5 h-5 mb-0.5"></i>
+      <button data-tab="tab-history" class="nav-tab flex-1 min-w-0 flex flex-col items-center justify-center py-1 px-1 sm:px-2.5 rounded-xl text-white/70 hover:text-atlasAccentLight transition-all">
+        <i data-lucide="history" class="w-5 h-5 mb-0.5 shrink-0"></i>
         <span class="text-[10px] font-semibold">Historial</span>
       </button>
 
       <!-- Tab 4: Tiradores (Solo Rector) -->
-      <button id="navTabFencers" data-tab="tab-fencers" class="nav-tab hidden flex flex-col items-center justify-center py-1 px-2.5 rounded-xl text-white/70 hover:text-atlasAccentLight transition-all">
-        <i data-lucide="users" class="w-5 h-5 mb-0.5"></i>
+      <button id="navTabFencers" data-tab="tab-fencers" class="nav-tab hidden flex-1 min-w-0 flex flex-col items-center justify-center py-1 px-1 sm:px-2.5 rounded-xl text-white/70 hover:text-atlasAccentLight transition-all">
+        <i data-lucide="users" class="w-5 h-5 mb-0.5 shrink-0"></i>
         <span class="text-[10px] font-semibold">Tiradores</span>
       </button>
 
       <!-- Tab 5: Ajustes (Solo Rector) -->
-      <button id="navTabSettings" data-tab="tab-settings" class="nav-tab hidden flex flex-col items-center justify-center py-1 px-2.5 rounded-xl text-white/70 hover:text-atlasAccentLight transition-all">
-        <i data-lucide="settings" class="w-5 h-5 mb-0.5"></i>
+      <button id="navTabSettings" data-tab="tab-settings" class="nav-tab hidden flex-1 min-w-0 flex flex-col items-center justify-center py-1 px-1 sm:px-2.5 rounded-xl text-white/70 hover:text-atlasAccentLight transition-all">
+        <i data-lucide="settings" class="w-5 h-5 mb-0.5 shrink-0"></i>
         <span class="text-[10px] font-semibold">Ajustes</span>
       </button>
 
@@ -921,7 +921,7 @@
 
   <!-- MODAL: ADMIN PIN LOGIN -->
   <div id="pinModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-atlasSurface border border-atlasBorder rounded-2xl p-5 max-w-xs w-full shadow-2xl animate-scaleUp">
+    <div class="bg-atlasSurface border border-atlasBorder rounded-2xl p-5 max-w-xs w-full max-h-[90dvh] overflow-y-auto shadow-2xl animate-scaleUp">
       <div class="text-center mb-4">
         <div class="w-12 h-12 mx-auto rounded-full bg-atlasAccent/10 border border-atlasAccent/30 flex items-center justify-center text-atlasAccentLight mb-2">
           <i data-lucide="lock" class="w-6 h-6"></i>
@@ -950,7 +950,7 @@
 
   <!-- MODAL: ADD / EDIT FENCER -->
   <div id="fencerModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-atlasSurface border border-atlasBorder rounded-2xl p-5 max-w-sm w-full shadow-2xl animate-scaleUp">
+    <div class="bg-atlasSurface border border-atlasBorder rounded-2xl p-5 max-w-sm w-full max-h-[90dvh] overflow-y-auto shadow-2xl animate-scaleUp">
       <div class="flex items-center justify-between mb-3">
         <h3 id="fencerModalTitle" class="font-display font-bold text-sm text-white flex items-center gap-1.5">
           <i data-lucide="user-plus" class="w-4 h-4 text-atlasAccentLight"></i>
@@ -1019,7 +1019,7 @@
 
   <!-- MODAL: CONFIRM RESET CURRENT MONTH -->
   <div id="resetMonthModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-atlasSurface border border-rose-500/40 rounded-2xl p-5 max-w-sm w-full shadow-2xl animate-scaleUp">
+    <div class="bg-atlasSurface border border-rose-500/40 rounded-2xl p-5 max-w-sm w-full max-h-[90dvh] overflow-y-auto shadow-2xl animate-scaleUp">
       <div class="text-center mb-3">
         <div class="w-12 h-12 mx-auto rounded-full bg-rose-500/10 border border-rose-500/30 flex items-center justify-center text-rose-400 mb-2">
           <i data-lucide="alert-triangle" class="w-6 h-6"></i>
@@ -1045,7 +1045,7 @@
 
   <!-- MODAL: CONFIRM DELETE INDIVIDUAL MATCH -->
   <div id="deleteMatchModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-atlasSurface border border-rose-500/30 rounded-2xl p-5 max-w-xs w-full shadow-2xl animate-scaleUp">
+    <div class="bg-atlasSurface border border-rose-500/30 rounded-2xl p-5 max-w-xs w-full max-h-[90dvh] overflow-y-auto shadow-2xl animate-scaleUp">
       <div class="text-center mb-3">
         <div class="w-12 h-12 mx-auto rounded-full bg-rose-500/10 border border-rose-500/30 flex items-center justify-center text-rose-400 mb-2">
           <i data-lucide="trash-2" class="w-5 h-5"></i>
@@ -1105,37 +1105,37 @@
             Rendimiento en Liga
           </h4>
           
-          <div class="grid grid-cols-4 gap-2 text-center">
-            <div class="p-2 rounded-xl bg-atlasSurface/80 border border-atlasBorder">
-              <span class="block text-[10px] text-white/70 font-semibold uppercase">PJ</span>
+          <div class="profile-stats-4 grid grid-cols-4 gap-2 text-center">
+            <div class="min-w-0 p-2 rounded-xl bg-atlasSurface/80 border border-atlasBorder">
+              <span class="block text-[9px] sm:text-[10px] leading-tight text-white/70 font-semibold uppercase">PJ</span>
               <span id="statPJ" class="font-combat font-bold text-base text-white">0</span>
             </div>
-            <div class="p-2 rounded-xl bg-emerald-500/10 border border-emerald-500/25">
-              <span class="block text-[10px] text-emerald-400 font-semibold uppercase">Victorias</span>
+            <div class="min-w-0 p-2 rounded-xl bg-emerald-500/10 border border-emerald-500/25">
+              <span class="block text-[9px] sm:text-[10px] leading-tight text-emerald-400 font-semibold uppercase">Victorias</span>
               <span id="statV" class="font-combat font-bold text-base text-emerald-300">0</span>
             </div>
-            <div class="p-2 rounded-xl bg-rose-500/10 border border-rose-500/25">
-              <span class="block text-[10px] text-rose-400 font-semibold uppercase">Derrotas</span>
+            <div class="min-w-0 p-2 rounded-xl bg-rose-500/10 border border-rose-500/25">
+              <span class="block text-[9px] sm:text-[10px] leading-tight text-rose-400 font-semibold uppercase">Derrotas</span>
               <span id="statD" class="font-combat font-bold text-base text-rose-300">0</span>
             </div>
-            <div class="p-2 rounded-xl bg-atlasAccent/10 border border-atlasAccent/25">
-              <span class="block text-[10px] text-atlasAccentLight font-semibold uppercase">% Victoria</span>
+            <div class="min-w-0 p-2 rounded-xl bg-atlasAccent/10 border border-atlasAccent/25">
+              <span class="block text-[9px] sm:text-[10px] leading-tight text-atlasAccentLight font-semibold uppercase">% Victoria</span>
               <span id="statWinrate" class="font-combat font-bold text-base text-atlasAccentLight">0%</span>
             </div>
           </div>
 
           <!-- OHs Realizados, Recibidos y Diferencial -->
           <div class="grid grid-cols-3 gap-2 text-center mt-2">
-            <div class="p-2 rounded-xl bg-atlasSurface/90 border border-atlasBorder">
-              <span class="block text-[10px] text-white/70 font-semibold">OHs Realizados</span>
+            <div class="min-w-0 p-2 rounded-xl bg-atlasSurface/90 border border-atlasBorder">
+              <span class="block text-[9px] sm:text-[10px] leading-tight text-white/70 font-semibold">OHs Realizados</span>
               <span id="statOHRealizados" class="font-combat font-bold text-base text-emerald-400">0</span>
             </div>
-            <div class="p-2 rounded-xl bg-atlasSurface/90 border border-atlasBorder">
-              <span class="block text-[10px] text-white/70 font-semibold">OHs Recibidos</span>
+            <div class="min-w-0 p-2 rounded-xl bg-atlasSurface/90 border border-atlasBorder">
+              <span class="block text-[9px] sm:text-[10px] leading-tight text-white/70 font-semibold">OHs Recibidos</span>
               <span id="statOHRecibidos" class="font-combat font-bold text-base text-rose-400">0</span>
             </div>
-            <div class="p-2 rounded-xl bg-atlasSurface/90 border border-atlasBorder">
-              <span class="block text-[10px] text-white/70 font-semibold">Diferencial OHs</span>
+            <div class="min-w-0 p-2 rounded-xl bg-atlasSurface/90 border border-atlasBorder">
+              <span class="block text-[9px] sm:text-[10px] leading-tight text-white/70 font-semibold">Diferencial OHs</span>
               <span id="statOHDiff" class="font-combat font-bold text-base text-atlasAccentLight">0</span>
             </div>
           </div>
@@ -1186,7 +1186,7 @@
   </div>
 
   <!-- TOAST NOTIFICATION CONTAINER -->
-  <div id="toastContainer" class="fixed top-4 right-4 z-50 space-y-2 pointer-events-none"></div>
+  <div id="toastContainer" class="fixed top-4 right-3 left-3 sm:left-auto sm:right-4 sm:max-w-sm z-50 space-y-2 pointer-events-none"></div>
 
   <!-- Scripts -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
